@@ -104,9 +104,10 @@ section{padding:88px 0;scroll-margin-top:72px}
 .chip{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#D6D6DE}
 
 /* ticker */
-.ticker{background:var(--grad);overflow:hidden;border-block:1px solid rgba(255,255,255,.12)}
-.track{display:flex;width:max-content;animation:tick 38s linear infinite}
-.ticker:hover .track{animation-play-state:paused}
+.ticker{background:var(--grad);overflow-x:auto;overflow-y:hidden;border-block:1px solid rgba(255,255,255,.12);scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none}
+.ticker::-webkit-scrollbar{display:none}
+.ticker.drag{cursor:grabbing}
+.track{display:flex;width:max-content}
 .track ul{display:flex;list-style:none;margin:0;padding:0}
 .track li{display:flex;align-items:center;gap:18px;padding:16px 18px;font-family:var(--head);font-weight:800;font-style:italic;text-transform:uppercase;font-size:22px;letter-spacing:.6px;white-space:nowrap}
 .track li::after{content:"";width:9px;height:9px;background:var(--yellow);transform:rotate(45deg);margin-left:18px}
@@ -556,7 +557,7 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
     </div>
   </div>
 
-  <div class="ticker" aria-label="Especiales">
+  <div class="ticker" aria-label="Especiales (desliza para ver más)" tabindex="0">
     <div class="track">
       <ul>
         <li>Lechón asado del país <b>$13 lb</b></li>
@@ -1034,6 +1035,33 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
 
   window.__ol=orderLink;
   render();
+
+  /* ticker: auto-scroll + swipe/drag */
+  (function(){
+    var t=document.querySelector('.ticker'); if(!t) return;
+    var tr=t.querySelector('.track'), paused=false, resumeT, pos=0, last=0;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function half(){return tr.scrollWidth/2;}
+    function wrap(){var h=half(); if(t.scrollLeft>=h) t.scrollLeft-=h; else if(t.scrollLeft<=0) t.scrollLeft+=h; pos=t.scrollLeft;}
+    function pause(){paused=true;clearTimeout(resumeT);}
+    function resume(ms){clearTimeout(resumeT);resumeT=setTimeout(function(){pos=t.scrollLeft;paused=false;},ms||1800);}
+    function step(ts){var dt=last?Math.min(ts-last,50):16;last=ts;
+      if(!paused&&!reduce&&!document.hidden){pos+=dt*0.045;t.scrollLeft=pos;if(t.scrollLeft>=half()){t.scrollLeft-=half();pos=t.scrollLeft;}}
+      requestAnimationFrame(step);}
+    t.scrollLeft=1; pos=1;
+    t.addEventListener('scroll',function(){if(paused)wrap();},{passive:true});
+    t.addEventListener('touchstart',pause,{passive:true});
+    t.addEventListener('touchend',function(){resume();},{passive:true});
+    t.addEventListener('wheel',function(){pause();resume();},{passive:true});
+    t.addEventListener('mouseenter',pause); t.addEventListener('mouseleave',function(){if(!drag)resume(400);});
+    var drag=false,sx=0,sl=0;
+    t.addEventListener('mousedown',function(e){drag=true;sx=e.pageX;sl=t.scrollLeft;t.classList.add('drag');pause();e.preventDefault();});
+    window.addEventListener('mousemove',function(e){if(!drag)return;t.scrollLeft=sl-(e.pageX-sx);wrap();sl=t.scrollLeft;sx=e.pageX;});
+    window.addEventListener('mouseup',function(){if(!drag)return;drag=false;t.classList.remove('drag');resume();});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){pause();t.scrollLeft+=e.key==='ArrowRight'?160:-160;wrap();resume(2500);e.preventDefault();}});
+    requestAnimationFrame(step);
+  })();
+
   /* views */
   var views={'parrilla':document.getElementById('parrilla'),'club-brava':document.getElementById('club-brava')};
   var current='parrilla';
