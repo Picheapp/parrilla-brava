@@ -78,8 +78,8 @@ section{padding:88px 0;scroll-margin-top:72px}
 .top{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:72px;gap:16px}
 .links{display:flex;gap:22px;font-weight:600;font-size:15px}
-.links button{background:none;border:0;padding:6px 0;cursor:pointer;color:var(--mute)}
-.links button:hover{color:var(--text)}
+.links button,.links a{background:none;border:0;padding:6px 0;cursor:pointer;color:var(--mute);text-decoration:none;font:inherit;font-weight:600}
+.links button:hover,.links a:hover{color:var(--text)}
 .mark img{width:54px;height:auto}
 .right{display:flex;justify-content:flex-end;align-items:center;gap:12px}
 .switch{display:flex;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:4px}
@@ -427,6 +427,108 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
   .svc-ic{width:38px;height:38px}
   .svc-t{white-space:normal;font-size:18px}
 }
+
+/* menu product cards */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pcard{background:var(--s1);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pcard img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--s2)}
+.pcard .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard h3{font-size:24px;font-style:italic;overflow-wrap:anywhere}
+.pcard small{color:var(--mute);font-size:13px;margin-top:-4px}
+.opts{display:grid;gap:8px;margin-top:auto}
+.opt{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:var(--s2);cursor:pointer;font:inherit;color:var(--text);text-decoration:none;text-align:left}
+.opt span{font-weight:600;font-size:14px;color:#D6D6DE}
+.opt b{font-family:var(--head);font-weight:900;font-size:22px;color:var(--yellow);margin-left:auto;line-height:1}
+.opt i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;flex:none}
+.opt:hover{border-color:rgba(123,47,247,.7)}
+.thumbs{display:flex;margin:0 0 12px;position:relative;z-index:1}
+.thumbs img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #0C0C11;margin-left:-12px}
+.thumbs img:first-child{margin-left:0}
+/* eventos teaser */
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ev{position:relative;display:flex;align-items:flex-end;min-height:360px;border-radius:22px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.ev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ev:hover img{transform:scale(1.04)}
+.ev::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.92))}
+.ev .in{position:relative;z-index:1;padding:26px}
+.ev h3{font-size:clamp(34px,4vw,50px);font-style:italic}
+.ev p{color:#D6D6DE;margin:6px 0 16px;max-width:36ch}
+/* form pages */
+.fp-hero{padding:48px 0 28px;text-align:center;background:radial-gradient(60% 80% at 50% 0%,rgba(30,91,255,.25),transparent 70%),radial-gradient(40% 60% at 80% 40%,rgba(123,47,247,.2),transparent 70%)}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;margin-bottom:14px}
+.back:hover{color:var(--text)}
+.fp-hero h1{font-size:clamp(60px,11vw,128px);font-style:italic;line-height:.88;background:linear-gradient(100deg,#fff 10%,#7FA2FF 45%,#8E4DFF 75%,#FFD21A);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em}
+.fp-hero p{color:#D6D6DE;max-width:46ch;margin:14px auto 0}
+.fp{max-width:860px;margin:0 auto 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.step{border:1px solid var(--line);background:var(--s1);border-radius:22px;padding:24px 24px 26px;margin:0;min-width:0}
+.step legend{float:left;width:100%;display:flex;align-items:center;gap:12px;padding:0;margin:0 0 18px;font-family:var(--head);font-weight:800;font-style:italic;text-transform:uppercase;font-size:28px;line-height:1}
+.step legend span{width:38px;height:38px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:20px;font-style:normal;flex:none}
+.step legend~*{clear:both}
+.step-sub{color:var(--mute);margin:-8px 0 14px;font-size:14px}
+.seg.big{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.seg.big button{min-height:76px;font-size:30px;border-radius:16px;padding:0 6px;min-width:0}
+.seg.big button:last-child{font-size:18px;line-height:1.05}
+.seg.big.words{grid-template-columns:repeat(3,1fr)}
+.seg.big.words button{font-family:var(--body);font-size:17px;font-weight:700;min-height:62px}
+.seg.big.words button:last-child{font-size:17px}
+.pick.chipsbig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pick.chipsbig button{min-height:62px;border-radius:16px;font-size:16px;padding:0 12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tiles.areas{grid-template-columns:repeat(2,1fr)}
+.pick .tile{position:relative;display:flex;align-items:flex-end;padding:0;border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.12);background:var(--s2);aspect-ratio:4/3.2;text-align:left;color:#fff}
+.tiles.areas .tile{aspect-ratio:16/10}
+.pick .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pick .tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.88))}
+.pick .tile .tl{position:relative;z-index:1;padding:12px 14px;font-family:var(--head);font-weight:800;font-style:italic;text-transform:uppercase;font-size:22px;line-height:1}
+.pick .tile::after{content:"";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.35);z-index:2}
+.pick .tile[aria-pressed="true"]{border-color:#8E4DFF;box-shadow:0 0 0 3px rgba(123,47,247,.45);background:var(--s2)}
+.pick .tile[aria-pressed="true"]::after{border-color:transparent;background:#7B2FF7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/16px no-repeat}
+.pick .tile.noimg{background:radial-gradient(circle at 30% 30%,rgba(255,210,26,.25),transparent 55%),radial-gradient(circle at 70% 70%,rgba(123,47,247,.45),transparent 60%),#12121A}
+.ti-ic{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;padding-bottom:30px}
+.fp .row2{gap:14px}
+.fp input,.fp select{min-height:54px;font-size:17px}
+.fp-send{position:sticky;bottom:16px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 14px 14px 22px;border-radius:22px;background:rgba(10,10,16,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 40px -12px rgba(0,0,0,.8)}
+.fp-send .sum{min-width:0;flex:1}
+.fp-send small{display:block;color:var(--mute);font-weight:600;font-size:13px}
+.fp-send b{display:block;font-family:var(--head);font-weight:800;font-style:italic;text-transform:uppercase;font-size:22px;color:var(--yellow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp-send .btn{min-height:56px;flex:none}
+@media (min-width:761px) and (max-width:1100px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){
+  .pgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .pcard .in{padding:12px}
+  .pcard h3{font-size:19px}
+  .opt{padding:8px 10px;gap:6px}
+  .opt span{font-size:12.5px}
+  .opt b{font-size:18px}
+  .opt i{width:22px;height:22px}
+  .thumbs img{width:34px;height:34px;margin-left:-10px}
+  .ev-grid{gap:10px}
+  .ev{min-height:260px;border-radius:18px}
+  .ev .in{padding:14px}
+  .ev h3{font-size:24px}
+  .ev p{font-size:13px;margin:4px 0 10px}
+  .ev .btn{min-height:40px;padding:0 14px;font-size:13px;width:100%}
+  .fp-hero{padding:28px 0 18px}
+  .fp-hero h1{font-size:clamp(46px,14vw,68px)}
+  .step{padding:18px 16px 20px;border-radius:20px}
+  .step legend{font-size:22px;margin-bottom:14px}
+  .step legend span{width:32px;height:32px;font-size:17px}
+  .seg.big{grid-template-columns:repeat(3,1fr)}
+  .seg.big button{min-height:64px;font-size:26px}
+  .seg.big.words button{font-size:15px;min-height:56px}
+  .pick.chipsbig{grid-template-columns:1fr}
+  .tiles,.tiles.areas{grid-template-columns:1fr 1fr;gap:10px}
+  .pick .tile .tl{font-size:18px;padding:10px}
+  .pick .tile::after{width:26px;height:26px}
+  .tiles.areas .tile{aspect-ratio:4/3.4}
+  .fp-send{bottom:96px;padding:10px 10px 10px 16px;border-radius:18px}
+  .fp-send b{font-size:17px}
+  .fp-send .btn{min-height:48px;padding:0 16px;font-size:14px}
+  .fp-send .btn svg{width:18px;height:18px}
+}
+body.onform .cartbtn,body.onform .wa{display:none}
+.bl-s{display:none}
+@media (max-width:760px){.bl-l{display:none}.bl-s{display:inline}}
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.btn,.combo,.card{transition:none}}
 
@@ -519,8 +621,8 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
     <nav class="links" aria-label="Secciones">
       <button type="button" data-go="menu">Menú</button>
       <button type="button" data-go="temporada">Especiales</button>
-      <button type="button" data-go="catering">Catering</button>
-      <button type="button" data-go="salon">Salón</button>
+      <a href="#catering">Catering</a>
+      <a href="#salon">Salón</a>
       <button type="button" data-go="visitanos">Visítanos</button>
     </nav>
     <a class="mark" href="#parrilla" aria-label="Inicio, La Parrilla Brava"><img src="img/logo.png" alt="Lechonera La Parrilla Brava"></a>
@@ -552,7 +654,7 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
         <a class="btn grad" href="https://wa.me/19392312872?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20La%20Parrilla%20Brava"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Pide por WhatsApp</a>
         <button class="btn ghost" type="button" data-go="menu">Ver el menú</button>
       </div>
-      <nav class="svc-row" aria-label="Servicios"><button class="svc-card" type="button" data-go="menu"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="svc-t">Ordenar comida</span><span class="svc-d">Almuerzos y por libra</span></button><button class="svc-card" type="button" data-go="catering"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span class="svc-t">Catering</span><span class="svc-d">De 10 a 50 personas</span></button><button class="svc-card" type="button" data-go="salon"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="svc-t">Salón de eventos</span><span class="svc-d">Alquílalo para tu actividad</span></button><button class="svc-card" type="button" data-go="visitanos"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="svc-t">Cómo llegar</span><span class="svc-d">Carr. 31, Peña Pobre</span></button><button class="svc-card" type="button" data-go="temporada"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.8 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="svc-t">Especiales</span><span class="svc-d">Cena Navideña y más</span></button><a class="svc-card" href="#club-brava"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3z"/><path d="M12 14v6M8 21h8"/></svg></span><span class="svc-t">Club Brava</span><span class="svc-d">Restaurant, lounge y bar</span></a></nav>
+      <nav class="svc-row" aria-label="Servicios"><button class="svc-card" type="button" data-go="menu"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="svc-t">Ordenar comida</span><span class="svc-d">Almuerzos y por libra</span></button><a class="svc-card" href="#catering"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span class="svc-t">Catering</span><span class="svc-d">De 10 a 50 personas</span></a><a class="svc-card" href="#salon"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="svc-t">Salón de eventos</span><span class="svc-d">Alquílalo para tu actividad</span></a><button class="svc-card" type="button" data-go="visitanos"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="svc-t">Cómo llegar</span><span class="svc-d">Carr. 31, Peña Pobre</span></button><button class="svc-card" type="button" data-go="temporada"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.8 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="svc-t">Especiales</span><span class="svc-d">Cena Navideña y más</span></button><a class="svc-card" href="#club-brava"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3z"/><path d="M12 14v6M8 21h8"/></svg></span><span class="svc-t">Club Brava</span><span class="svc-d">Restaurant, lounge y bar</span></a></nav>
       <div class="chips"><span class="chip">Salón comedor</span><span class="chip">Carry out</span><span class="chip">Delivery</span><span class="chip">ATH Móvil</span></div>
     </div>
   </div>
@@ -603,49 +705,15 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
       </div>
 
       <div class="panel" id="p-lb" role="tabpanel" aria-labelledby="t-lb" hidden>
-        <div class="table">
-          <div class="trow h"><b>Producto</b><span>½ libra</span><span>1 libra</span></div>
-          <div class="trow"><b>Lechón asado del país</b><span><button class="add-p" data-add="Lechón asado del país (½ lb)" data-price="7" aria-label="Agregar Lechón asado del país media libra, $7">$7</button></span><span><button class="add-p" data-add="Lechón asado del país (1 lb)" data-price="13" aria-label="Agregar Lechón asado del país una libra, $13">$13</button></span></div>
-          <div class="trow"><b>Morcillas</b><span><button class="add-p" data-add="Morcillas (½ lb)" data-price="7" aria-label="Agregar Morcillas media libra, $7">$7</button></span><span><button class="add-p" data-add="Morcillas (1 lb)" data-price="13" aria-label="Agregar Morcillas una libra, $13">$13</button></span></div>
-          <div class="trow"><b>Arroz con gandules</b><span><button class="add-p" data-add="Arroz con gandules (½ lb)" data-price="3" aria-label="Agregar Arroz con gandules media libra, $3">$3</button></span><span><button class="add-p" data-add="Arroz con gandules (1 lb)" data-price="6" aria-label="Agregar Arroz con gandules una libra, $6">$6</button></span></div>
-          <div class="trow"><b>Batata</b><span><button class="add-p" data-add="Batata (½ lb)" data-price="5" aria-label="Agregar Batata media libra, $5">$5</button></span><span><button class="add-p" data-add="Batata (1 lb)" data-price="10" aria-label="Agregar Batata una libra, $10">$10</button></span></div>
-          <div class="trow"><b>Escabeches</b><span><button class="add-p" data-add="Escabeches (½ lb)" data-price="3.5" aria-label="Agregar Escabeches media libra, $3.50">$3.50</button></span><span><button class="add-p" data-add="Escabeches (1 lb)" data-price="7" aria-label="Agregar Escabeches una libra, $7">$7</button></span></div>
-          <div class="trow"><b>Verduras hervidas</b><span><button class="add-p" data-add="Verduras hervidas (½ lb)" data-price="3.5" aria-label="Agregar Verduras hervidas media libra, $3.50">$3.50</button></span><span><button class="add-p" data-add="Verduras hervidas (1 lb)" data-price="7" aria-label="Agregar Verduras hervidas una libra, $7">$7</button></span></div>
-          <div class="trow h"><b>Por pieza</b><span></span><span></span></div>
-          <div class="trow"><b>Pasteles</b><span><button class="add-p" data-add="Pastel (1)" data-price="3">$3 c/u</button></span><span><button class="add-p" data-add="Pasteles (yunta)" data-price="6">$6 yunta</button></span></div>
-          <div class="trow"><b>Guineos hervidos</b><span></span><span><button class="add-p" data-add="Guineos hervidos (3)" data-price="2">3 por $2</button></span></div>
-          <div class="trow"><b>Maduros</b><span></span><span><button class="add-p" data-add="Maduro" data-price="3">$3 c/u</button></span></div>
-        </div>
+        <div class="pgrid"><article class="pcard"><img src="img/m/lechon.jpg" alt="Lechón asado del país" loading="lazy"><div class="in"><h3>Lechón asado del país</h3><div class="opts"><button class="opt" type="button" data-add="Lechón asado del país (½ lb)" data-price="7" aria-label="Agregar Lechón asado del país ½ lb, $7"><span>½ lb</span><b>$7</b><i aria-hidden="true">+</i></button><button class="opt" type="button" data-add="Lechón asado del país (1 lb)" data-price="13" aria-label="Agregar Lechón asado del país 1 lb, $13"><span>1 lb</span><b>$13</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/morcilla.jpg" alt="Morcillas" loading="lazy"><div class="in"><h3>Morcillas</h3><div class="opts"><button class="opt" type="button" data-add="Morcillas (½ lb)" data-price="7" aria-label="Agregar Morcillas ½ lb, $7"><span>½ lb</span><b>$7</b><i aria-hidden="true">+</i></button><button class="opt" type="button" data-add="Morcillas (1 lb)" data-price="13" aria-label="Agregar Morcillas 1 lb, $13"><span>1 lb</span><b>$13</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/arroz.jpg" alt="Arroz con gandules" loading="lazy"><div class="in"><h3>Arroz con gandules</h3><div class="opts"><button class="opt" type="button" data-add="Arroz con gandules (½ lb)" data-price="3" aria-label="Agregar Arroz con gandules ½ lb, $3"><span>½ lb</span><b>$3</b><i aria-hidden="true">+</i></button><button class="opt" type="button" data-add="Arroz con gandules (1 lb)" data-price="6" aria-label="Agregar Arroz con gandules 1 lb, $6"><span>1 lb</span><b>$6</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/batata.jpg" alt="Batata" loading="lazy"><div class="in"><h3>Batata</h3><div class="opts"><button class="opt" type="button" data-add="Batata (½ lb)" data-price="5" aria-label="Agregar Batata ½ lb, $5"><span>½ lb</span><b>$5</b><i aria-hidden="true">+</i></button><button class="opt" type="button" data-add="Batata (1 lb)" data-price="10" aria-label="Agregar Batata 1 lb, $10"><span>1 lb</span><b>$10</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/pasteles.jpg" alt="Pasteles" loading="lazy"><div class="in"><h3>Pasteles</h3><div class="opts"><button class="opt" type="button" data-add="Pasteles (1 pastel)" data-price="3" aria-label="Agregar Pasteles 1 pastel, $3"><span>1 pastel</span><b>$3</b><i aria-hidden="true">+</i></button><button class="opt" type="button" data-add="Pasteles (yunta)" data-price="6" aria-label="Agregar Pasteles yunta, $6"><span>yunta</span><b>$6</b><i aria-hidden="true">+</i></button></div></div></article></div>
       </div>
 
       <div class="panel" id="p-comp" role="tabpanel" aria-labelledby="t-comp" hidden>
-        <div class="split">
-          <div>
-            <div class="group">
-              <h3>Regulares</h3>
-              <p>Elige tu favorito para los almuerzos #2, #4, #5 y #7. Toca un precio para añadirlo a tu orden.</p>
-              <div class="table">
-                <div class="trow"><b>Escabeches</b><span></span><span><button class="add-p" data-add="Escabeches (1 lb)" data-price="7">$7 lb</button></span></div>
-                <div class="trow"><b>Verduras hervidas</b><span></span><span><button class="add-p" data-add="Verduras hervidas (1 lb)" data-price="7">$7 lb</button></span></div>
-                <div class="trow"><b>Guineos hervidos</b><span></span><span><button class="add-p" data-add="Guineos hervidos (3)" data-price="2">3 por $2</button></span></div>
-                <div class="trow"><b>Maduros</b><span></span><span><button class="add-p" data-add="Maduro" data-price="3">$3</button></span></div>
-                <div class="trow"><b>Ensalada fría de coditos o papa</b><span><button class="add-p" data-add="Ensalada fría (3 oz)" data-price="2.5">3 oz $2.50</button></span><span><button class="add-p" data-add="Ensalada fría (8 oz)" data-price="5">8 oz $5</button></span></div>
-                <div class="trow"><b></b><span></span><span><button class="add-p" data-add="Ensalada fría (16 oz)" data-price="10">16 oz $10</button></span></div>
-              </div>
-            </div>
-            <div class="group">
-              <h3>Premium</h3>
-              <p>Los favoritos de nuestros clientes: batata, morcilla y pastel.</p>
-            </div>
-          </div>
-          <div class="photo"><img src="img/complementos.jpg" alt="Maduros, escabeche, guineos y verduras en la vitrina"></div>
-        </div>
+        <p class="sub" style="margin:0 0 18px">Regulares para los almuerzos #2, #4, #5 y #7. Premium (#3): batata, morcilla o pastel.</p><div class="pgrid"><article class="pcard"><img src="img/m/escabeche.jpg" alt="Escabeches" loading="lazy"><div class="in"><h3>Escabeches</h3><div class="opts"><button class="opt" type="button" data-add="Escabeches (½ lb)" data-price="3.5" aria-label="Agregar Escabeches ½ lb, $3.5"><span>½ lb</span><b>$3.50</b><i aria-hidden="true">+</i></button><button class="opt" type="button" data-add="Escabeches (1 lb)" data-price="7" aria-label="Agregar Escabeches 1 lb, $7"><span>1 lb</span><b>$7</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/verduras.jpg" alt="Verduras hervidas" loading="lazy"><div class="in"><h3>Verduras hervidas</h3><div class="opts"><button class="opt" type="button" data-add="Verduras hervidas (½ lb)" data-price="3.5" aria-label="Agregar Verduras hervidas ½ lb, $3.5"><span>½ lb</span><b>$3.50</b><i aria-hidden="true">+</i></button><button class="opt" type="button" data-add="Verduras hervidas (1 lb)" data-price="7" aria-label="Agregar Verduras hervidas 1 lb, $7"><span>1 lb</span><b>$7</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/guineos.jpg" alt="Guineos hervidos" loading="lazy"><div class="in"><h3>Guineos hervidos</h3><div class="opts"><button class="opt" type="button" data-add="Guineos hervidos (3 guineos)" data-price="2" aria-label="Agregar Guineos hervidos 3 guineos, $2"><span>3 guineos</span><b>$2</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/maduros.jpg" alt="Maduros" loading="lazy"><div class="in"><h3>Maduros</h3><div class="opts"><button class="opt" type="button" data-add="Maduros (1 pieza)" data-price="3" aria-label="Agregar Maduros 1 pieza, $3"><span>1 pieza</span><b>$3</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/ensalada.jpg" alt="Ensalada fría" loading="lazy"><div class="in"><h3>Ensalada fría</h3><small>Coditos o papa</small><div class="opts"><button class="opt" type="button" data-add="Ensalada fría (3 oz)" data-price="2.5" aria-label="Agregar Ensalada fría 3 oz, $2.5"><span>3 oz</span><b>$2.50</b><i aria-hidden="true">+</i></button><button class="opt" type="button" data-add="Ensalada fría (8 oz)" data-price="5" aria-label="Agregar Ensalada fría 8 oz, $5"><span>8 oz</span><b>$5</b><i aria-hidden="true">+</i></button><button class="opt" type="button" data-add="Ensalada fría (16 oz)" data-price="10" aria-label="Agregar Ensalada fría 16 oz, $10"><span>16 oz</span><b>$10</b><i aria-hidden="true">+</i></button></div></div></article></div>
       </div>
 
       <div class="panel" id="p-post" role="tabpanel" aria-labelledby="t-post" hidden>
-        <div class="sweets"><div class="sweet"><h3>Tembleque</h3><div class="price">$2.50</div><button class="btn add sm" type="button" data-add="Tembleque" data-price="2.50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div><div class="sweet"><h3>Majarete</h3><div class="price">$2.50</div><button class="btn add sm" type="button" data-add="Majarete" data-price="2.50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div><div class="sweet"><h3>Arroz con dulce</h3><div class="price">$2.50</div><button class="btn add sm" type="button" data-add="Arroz con dulce" data-price="2.50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div><div class="sweet"><h3>Flan de queso</h3><div class="price">$2.50</div><button class="btn add sm" type="button" data-add="Flan de queso" data-price="2.50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div></div>
-        <h3 class="subh">Familiares, con coco natural</h3>
-        <div class="sweets"><div class="sweet"><h3>Tembleque familiar</h3><div class="price">$10</div><button class="btn add sm" type="button" data-add="Tembleque familiar" data-price="10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div><div class="sweet"><h3>Arroz con dulce familiar</h3><div class="price">$10</div><button class="btn add sm" type="button" data-add="Arroz con dulce familiar" data-price="10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div><div class="sweet"><h3>Flan familiar</h3><div class="price" style="font-size:18px;color:var(--mute)">Pregunta el precio</div><a class="btn ghost sm" style="margin-top:14px;width:100%" href="https://wa.me/19392312872?text=Hola%2C%20quiero%20un%20flan%20familiar">Preguntar</a></div><div class="sweet"><h3>Majarete familiar</h3><div class="price" style="font-size:18px;color:var(--mute)">Pregunta el precio</div><a class="btn ghost sm" style="margin-top:14px;width:100%" href="https://wa.me/19392312872?text=Hola%2C%20quiero%20un%20majarete%20familiar">Preguntar</a></div></div>
+        <div class="pgrid"><article class="pcard"><img src="img/m/tembleque.jpg" alt="Tembleque" loading="lazy"><div class="in"><h3>Tembleque</h3><div class="opts"><button class="opt" type="button" data-add="Tembleque (Individual)" data-price="2.5" aria-label="Agregar Tembleque Individual, $2.5"><span>Individual</span><b>$2.50</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/majarete.jpg" alt="Majarete" loading="lazy"><div class="in"><h3>Majarete</h3><div class="opts"><button class="opt" type="button" data-add="Majarete (Individual)" data-price="2.5" aria-label="Agregar Majarete Individual, $2.5"><span>Individual</span><b>$2.50</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/arrozdulce.jpg" alt="Arroz con dulce" loading="lazy"><div class="in"><h3>Arroz con dulce</h3><div class="opts"><button class="opt" type="button" data-add="Arroz con dulce (Individual)" data-price="2.5" aria-label="Agregar Arroz con dulce Individual, $2.5"><span>Individual</span><b>$2.50</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/flan.jpg" alt="Flan de queso" loading="lazy"><div class="in"><h3>Flan de queso</h3><div class="opts"><button class="opt" type="button" data-add="Flan de queso (Individual)" data-price="2.5" aria-label="Agregar Flan de queso Individual, $2.5"><span>Individual</span><b>$2.50</b><i aria-hidden="true">+</i></button></div></div></article></div><h3 class="subh">Familiares, con coco natural</h3><div class="pgrid"><article class="pcard"><img src="img/m/tembleque.jpg" alt="Tembleque familiar" loading="lazy"><div class="in"><h3>Tembleque familiar</h3><div class="opts"><button class="opt" type="button" data-add="Tembleque familiar (Familiar)" data-price="10" aria-label="Agregar Tembleque familiar Familiar, $10"><span>Familiar</span><b>$10</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/arrozdulce.jpg" alt="Arroz con dulce familiar" loading="lazy"><div class="in"><h3>Arroz con dulce familiar</h3><div class="opts"><button class="opt" type="button" data-add="Arroz con dulce familiar (Familiar)" data-price="10" aria-label="Agregar Arroz con dulce familiar Familiar, $10"><span>Familiar</span><b>$10</b><i aria-hidden="true">+</i></button></div></div></article><article class="pcard"><img src="img/m/flan.jpg" alt="Flan familiar" loading="lazy"><div class="in"><h3>Flan familiar</h3><small>Pregunta el precio</small><div class="opts"><a class="opt" href="https://wa.me/19392312872?text=Hola%2C%20quiero%20un%20flan%20familiar"><span>Preguntar por WhatsApp</span></a></div></div></article><article class="pcard"><img src="img/m/majarete.jpg" alt="Majarete familiar" loading="lazy"><div class="in"><h3>Majarete familiar</h3><small>Pregunta el precio</small><div class="opts"><a class="opt" href="https://wa.me/19392312872?text=Hola%2C%20quiero%20un%20majarete%20familiar"><span>Preguntar por WhatsApp</span></a></div></div></article></div>
       </div>
     </div>
   </section>
@@ -681,75 +749,12 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
     </div>
   </section>
 
-  <section class="cater" id="catering">
+  <section id="eventos">
     <div class="wrap">
-      <div class="head-row"><div><h2 class="big" data-t="Catering">Catering</h2><p class="sub">Bodas, cumpleaños, empresas o la fiesta en casa. Escoge cuántas personas y qué quieres servir, y te enviamos la cotización por WhatsApp.</p></div></div>
-      <div class="box">
-        <div>
-          <h3 class="boxh">Lo que hacemos</h3>
-          <ul class="svc">
-            <li>Paellas</li><li>Parrilladas</li><li>Lechonera</li><li>Estación de pastas</li><li>Estación mexicana</li><li>Actividades privadas</li><li>Chef privado y mozos</li><li>Barra</li><li>Cocktails</li>
-          </ul>
-          <p class="hint">¿Más de 50 personas? Escríbenos igual y lo cuadramos.</p>
-        </div>
-        <form class="builder" id="f-cater" onsubmit="return false" aria-label="Pedir cotización de catering">
-          <div class="field"><span class="lbl" id="l-pax">¿Cuántas personas?</span>
-            <div class="seg" role="group" aria-labelledby="l-pax" data-name="pax" data-single>
-              <button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="true">20</button><button type="button" aria-pressed="false">30</button><button type="button" aria-pressed="false">40</button><button type="button" aria-pressed="false">50</button>
-            </div>
-          </div>
-          <div class="field"><span class="lbl" id="l-menu">¿Qué quieres servir?</span>
-            <div class="pick" role="group" aria-labelledby="l-menu" data-name="menu">
-              <button type="button" aria-pressed="true">Lechón asado</button><button type="button" aria-pressed="false">Parrillada</button><button type="button" aria-pressed="false">Paella</button><button type="button" aria-pressed="false">Estación de pastas</button><button type="button" aria-pressed="false">Estación mexicana</button>
-            </div>
-          </div>
-          <div class="field"><span class="lbl" id="l-ext">Servicios adicionales</span>
-            <div class="pick" role="group" aria-labelledby="l-ext" data-name="extras">
-              <button type="button" aria-pressed="false">Chef privado y mozos</button><button type="button" aria-pressed="false">Barra y cocktails</button><button type="button" aria-pressed="false">Postres</button>
-            </div>
-          </div>
-          <div class="row2">
-            <div class="field"><label for="c-fecha">Fecha</label><input id="c-fecha" type="date"></div>
-            <div class="field"><label for="c-pueblo">Pueblo del evento</label><input id="c-pueblo" type="text" placeholder="Ej. Naguabo"></div>
-          </div>
-          <div class="field"><label for="c-nombre">Tu nombre</label><input id="c-nombre" type="text" autocomplete="name"></div>
-          <a class="btn grad" id="c-send" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Pedir cotización por WhatsApp</a>
-          <p class="hint">Se abre WhatsApp con tu pedido escrito. Te respondemos con el precio y la disponibilidad.</p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <section class="salon" id="salon">
-    <div class="wrap">
-      <div class="head-row"><div><h2 class="big" data-t="Salón de eventos">Salón de eventos</h2><p class="sub">Alquila nuestro espacio en Peña Pobre para cumpleaños, baby showers, reuniones de empresa y actividades privadas. Con barra, aire acondicionado y la comida de la casa.</p></div></div>
-      <div class="grid">
-        <div>
-          <div class="pic"><img src="img/salon.jpg" alt="Interior del salón: mesas, barra y área con aire acondicionado"></div>
-          <div class="feats"><span class="chip">Barra</span><span class="chip">Aire acondicionado</span><span class="chip">TV</span><span class="chip">DJ disponible</span><span class="chip">Catering de la casa</span></div>
-        </div>
-        <form class="builder" id="f-salon" onsubmit="return false" aria-label="Reservar el salón">
-          <div class="field"><span class="lbl" id="l-tipo">Tipo de actividad</span>
-            <div class="pick" role="group" aria-labelledby="l-tipo" data-name="tipo" data-single>
-              <button type="button" aria-pressed="true">Cumpleaños</button><button type="button" aria-pressed="false">Baby shower</button><button type="button" aria-pressed="false">Empresa</button><button type="button" aria-pressed="false">Graduación</button><button type="button" aria-pressed="false">Otra</button>
-            </div>
-          </div>
-          <div class="field"><span class="lbl" id="l-spax">Invitados</span>
-            <div class="seg" role="group" aria-labelledby="l-spax" data-name="spax" data-single>
-              <button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="true">20</button><button type="button" aria-pressed="false">30</button><button type="button" aria-pressed="false">40</button><button type="button" aria-pressed="false">50</button>
-            </div>
-          </div>
-          <div class="row2">
-            <div class="field"><label for="s-fecha">Fecha</label><input id="s-fecha" type="date"></div>
-            <div class="field"><label for="s-hora">Hora</label><input id="s-hora" type="time"></div>
-          </div>
-          <div class="field"><label for="s-comida">¿Incluir comida?</label>
-            <select id="s-comida"><option>Sí, con catering de la casa</option><option>Solo el salón</option><option>No sé todavía</option></select>
-          </div>
-          <div class="field"><label for="s-nombre">Tu nombre</label><input id="s-nombre" type="text" autocomplete="name"></div>
-          <a class="btn grad" id="s-send" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Consultar disponibilidad</a>
-          <p class="hint">Te confirmamos fecha y precio por WhatsApp.</p>
-        </form>
+      <div class="head-row"><div><h2 class="big" data-t="Eventos">Eventos</h2><p class="sub">Catering para tu actividad o alquila nuestro salón. Cada uno tiene su formulario.</p></div></div>
+      <div class="ev-grid">
+        <a class="ev" href="#catering"><img src="img/m/paella.jpg" alt="" loading="lazy"><div class="in"><h3>Catering</h3><p>De 10 a 50 personas. Lechonera, parrilladas, paellas y estaciones.</p><span class="btn grad">Cotizar catering</span></div></a>
+        <a class="ev" href="#salon"><img src="img/m/salon-interior.jpg" alt="" loading="lazy"><div class="in"><h3>Salón de eventos</h3><p>Escoge el área: salón, barra y lounge o terraza.</p><span class="btn grad">Reservar el salón</span></div></a>
       </div>
     </div>
   </section>
@@ -781,6 +786,83 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
       </a>
     </div>
   </section>
+</main>
+
+
+<!-- ============ CATERING ============ -->
+<main id="catering" class="view fpage" hidden>
+  <div class="fp-hero"><div class="wrap">
+    <a class="back" href="#parrilla">← Volver al inicio</a>
+    <h1>Catering</h1>
+    <p>Escoge cuántas personas y qué quieres servir. Te enviamos la cotización por WhatsApp.</p>
+  </div></div>
+  <div class="wrap">
+    <form class="fp" id="f-cater" onsubmit="return false" aria-label="Pedir cotización de catering">
+      <fieldset class="step"><legend id="l-pax"><span>1</span>¿Cuántas personas?</legend>
+        <div class="seg big" role="group" aria-labelledby="l-pax" data-name="pax" data-single><button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="true">20</button><button type="button" aria-pressed="false">30</button><button type="button" aria-pressed="false">40</button><button type="button" aria-pressed="false">50</button><button type="button" aria-pressed="false">Más de 50</button></div>
+      </fieldset>
+      <fieldset class="step"><legend id="l-menu"><span>2</span>¿Qué quieres servir?</legend>
+        <p class="step-sub">Puedes escoger más de uno.</p>
+        <div class="pick tiles" role="group" aria-labelledby="l-menu" data-name="menu">
+          <button type="button" class="tile" aria-pressed="true"><img src="img/bandeja.jpg" alt="" loading="lazy"><span class="tl">Lechón asado</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/parrillada.jpg" alt="" loading="lazy"><span class="tl">Parrillada</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/paella.jpg" alt="" loading="lazy"><span class="tl">Paella</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/pastas.jpg" alt="" loading="lazy"><span class="tl">Estación de pastas</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/mofongo.jpg" alt="" loading="lazy"><span class="tl">Mofongos</span></button><button type="button" class="tile noimg" aria-pressed="false"><span class="ti-ic" aria-hidden="true">🌮</span><span class="tl">Estación mexicana</span></button>
+        </div>
+      </fieldset>
+      <fieldset class="step"><legend id="l-extras"><span>3</span>Servicios adicionales</legend>
+        <div class="pick chipsbig" role="group" aria-labelledby="l-extras" data-name="extras"><button type="button" aria-pressed="false">Chef privado y mozos</button><button type="button" aria-pressed="false">Barra y cocktails</button><button type="button" aria-pressed="false">Postres</button></div>
+      </fieldset>
+      <fieldset class="step"><legend><span>4</span>Detalles</legend>
+        <div class="row2">
+          <div class="field"><label for="c-fecha">Fecha del evento</label><input id="c-fecha" type="date"></div>
+          <div class="field"><label for="c-pueblo">Pueblo</label><input id="c-pueblo" type="text" placeholder="Ej. Naguabo"></div>
+        </div>
+        <div class="field"><label for="c-nombre">Tu nombre</label><input id="c-nombre" type="text" autocomplete="name"></div>
+      </fieldset>
+      <div class="fp-send">
+        <div class="sum"><small>Tu cotización</small><b id="c-sum">20 personas</b></div>
+        <a class="btn grad" id="c-send" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span class="bl-l">Pedir cotización</span><span class="bl-s">Cotizar</span></a>
+      </div>
+      <p class="hint" style="text-align:center">Se abre WhatsApp con tu pedido escrito. Te respondemos con precio y disponibilidad.</p>
+    </form>
+  </div>
+</main>
+
+<!-- ============ SALÓN ============ -->
+<main id="salon" class="view fpage" hidden>
+  <div class="fp-hero"><div class="wrap">
+    <a class="back" href="#parrilla">← Volver al inicio</a>
+    <h1>Salón de eventos</h1>
+    <p>Escoge el área que quieres para tu actividad y te confirmamos fecha y precio por WhatsApp.</p>
+  </div></div>
+  <div class="wrap">
+    <form class="fp" id="f-salon" onsubmit="return false" aria-label="Reservar el salón">
+      <fieldset class="step"><legend id="l-area"><span>1</span>Escoge el área</legend>
+        <div class="pick tiles areas" role="group" aria-labelledby="l-area" data-name="area" data-single>
+          <button type="button" class="tile" aria-pressed="true"><img src="img/m/salon-interior.jpg" alt="" loading="lazy"><span class="tl">Salón interior</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/salon-barra.jpg" alt="" loading="lazy"><span class="tl">Barra y lounge</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/terraza.jpg" alt="" loading="lazy"><span class="tl">Terraza exterior</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/club-entrada.jpg" alt="" loading="lazy"><span class="tl">Todo el local</span></button>
+        </div>
+      </fieldset>
+      <fieldset class="step"><legend id="l-tipo"><span>2</span>Tipo de actividad</legend>
+        <div class="seg big words" role="group" aria-labelledby="l-tipo" data-name="tipo" data-single><button type="button" aria-pressed="true">Cumpleaños</button><button type="button" aria-pressed="false">Baby shower</button><button type="button" aria-pressed="false">Empresa</button><button type="button" aria-pressed="false">Graduación</button><button type="button" aria-pressed="false">Boda</button><button type="button" aria-pressed="false">Otra</button></div>
+      </fieldset>
+      <fieldset class="step"><legend id="l-spax"><span>3</span>Invitados</legend>
+        <div class="seg big" role="group" aria-labelledby="l-spax" data-name="spax" data-single><button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="true">20</button><button type="button" aria-pressed="false">30</button><button type="button" aria-pressed="false">40</button><button type="button" aria-pressed="false">50</button><button type="button" aria-pressed="false">Más de 50</button></div>
+      </fieldset>
+      <fieldset class="step"><legend><span>4</span>Detalles</legend>
+        <div class="row2">
+          <div class="field"><label for="s-fecha">Fecha</label><input id="s-fecha" type="date"></div>
+          <div class="field"><label for="s-hora">Hora</label><input id="s-hora" type="time"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="s-comida">¿Incluir comida?</label><select id="s-comida"><option>Sí, con catering de la casa</option><option>Solo el salón</option><option>No sé todavía</option></select></div>
+          <div class="field"><label for="s-nombre">Tu nombre</label><input id="s-nombre" type="text" autocomplete="name"></div>
+        </div>
+      </fieldset>
+      <div class="fp-send">
+        <div class="sum"><small>Tu reserva</small><b id="s-sum">Salón interior</b></div>
+        <a class="btn grad" id="s-send" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span class="bl-l">Consultar disponibilidad</span><span class="bl-s">Reservar</span></a>
+      </div>
+      <p class="hint" style="text-align:center">Te confirmamos fecha y precio por WhatsApp.</p>
+    </form>
+  </div>
 </main>
 
 <!-- ============ CLUB BRAVA ============ -->
@@ -904,9 +986,11 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
   var box=document.getElementById('combos'), html='';
   combos.forEach(function(c,i){
     var n=i+1, desc=c.items.map(function(x){return x.replace('*','');}).join(', ');
+    var TH={'Arroz':'arroz','Lechón':'lechon','Lechón asado':'lechon','1 regular':'maduros','1 premium':'batata','Morcilla':'morcilla','Pastel':'pasteles'};
+    var thumbs='<div class="thumbs" aria-hidden="true">'+c.items.map(function(x){var k=TH[x.replace('*','')];return k?'<img src="img/m/'+k+'.jpg" alt="" loading="lazy">':'';}).join('')+'</div>';
     html+='<article class="combo'+(c.hot?' hot':'')+'"><span class="num" aria-hidden="true">'+n+'</span>'+
       (c.hot?'<span class="flag">El más completo</span>':'')+
-      '<span class="k">Almuerzo #'+n+'</span><h3>'+c.t+'</h3><ul>'+
+      thumbs+'<span class="k">Almuerzo #'+n+'</span><h3>'+c.t+'</h3><ul>'+
       c.items.map(function(x){var pr=x.indexOf('*')>-1;return '<li'+(pr?' class="pr"':'')+'>'+x.replace('*','')+'</li>';}).join('')+
       '</ul><div class="foot"><span class="price">$'+c.p+'</span><button class="btn add sm" type="button" data-add="Almuerzo #'+n+' ('+desc+')" data-price="'+c.p+'" aria-label="Agregar almuerzo '+n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div></article>';
   });
@@ -982,12 +1066,15 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
       (v('c-nombre')?'\n- Nombre: '+v('c-nombre'):'');
     document.getElementById('c-send').href='https://wa.me/19392312872?text='+encodeURIComponent(m);
     var h=v('s-hora'), m2='Hola, quiero alquilar el salón de eventos.\n'+
+      '- Área: '+(vals('f-salon','area')[0]||'')+'\n'+
       '- Actividad: '+(vals('f-salon','tipo')[0]||'')+'\n'+
       '- Invitados: '+(vals('f-salon','spax')[0]||'')+'\n'+
       '- Fecha: '+fdate(v('s-fecha'))+(h?' a las '+h:'')+'\n'+
       '- Comida: '+v('s-comida')+
       (v('s-nombre')?'\n- Nombre: '+v('s-nombre'):'');
     document.getElementById('s-send').href='https://wa.me/19392312872?text='+encodeURIComponent(m2);
+    var pax=vals('f-cater','pax')[0]||''; document.getElementById('c-sum').textContent=(pax==='Más de 50'?'Más de 50':pax)+' personas'+(vals('f-cater','menu').length?' · '+vals('f-cater','menu').length+' menú':'');
+    document.getElementById('s-sum').textContent=(vals('f-salon','area')[0]||'Escoge un área')+' · '+(vals('f-salon','spax')[0]||'')+' invitados';
   }
   document.querySelectorAll('#f-cater input,#f-salon input,#f-salon select').forEach(function(i){i.addEventListener('input',update);i.addEventListener('change',update);});
   update();
@@ -1028,7 +1115,7 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
     var inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]');
     if(inc){cart[+inc.dataset.inc].q++;save();render();return;}
     if(dec){var k=+dec.dataset.dec;cart[k].q--;if(cart[k].q<1)cart.splice(k,1);save();render();return;}
-    var cl=e.target.closest('[data-close]'); if(cl){closeCart();if(cl.dataset.go){var t=document.getElementById(cl.dataset.go);if(t)t.scrollIntoView({block:'start'});}}
+    var cl=e.target.closest('[data-close]'); if(cl){closeCart();if(cl.dataset.go){window.goTo(cl.dataset.go);}}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeCart();});
   ['o-dir','o-nombre','o-nota'].forEach(function(id){document.getElementById(id).addEventListener('input',orderLink);});
@@ -1062,16 +1149,19 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
     requestAnimationFrame(step);
   })();
 
+  function goTo(id){var t=document.getElementById(id); if(!t) return; var vw=t.closest('.view');
+    if(vw&&vw.hidden){location.hash=vw.id; setTimeout(function(){t.scrollIntoView({block:'start'});},80);} else t.scrollIntoView({block:'start'});}
+  window.goTo=goTo;
   /* views */
-  var views={'parrilla':document.getElementById('parrilla'),'club-brava':document.getElementById('club-brava')};
+  var views={'parrilla':document.getElementById('parrilla'),'catering':document.getElementById('catering'),'salon':document.getElementById('salon'),'club-brava':document.getElementById('club-brava')};
   var current='parrilla';
   function show(){
     var h=(location.hash||'').slice(1); current=views[h]?h:'parrilla';
     Object.keys(views).forEach(function(k){views[k].hidden=k!==current;});
-    document.body.classList.toggle('club',current==='club-brava');
-    document.querySelectorAll('.switch a').forEach(function(a){a.dataset.view===current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
-    document.querySelector('.links').style.visibility=current==='parrilla'?'visible':'hidden';
-    document.title=current==='club-brava'?'Club Brava Restaurant · Chef Lando Aponte':'La Parrilla Brava · Lechonera en Naguabo';
+    document.body.classList.toggle('club',current==='club-brava'); document.body.classList.toggle('onform',current==='catering'||current==='salon');
+    var sw=current==='club-brava'?'club-brava':'parrilla'; document.querySelectorAll('.switch a').forEach(function(a){a.dataset.view===sw?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
+    document.querySelector('.links').style.visibility=current==='club-brava'?'hidden':'visible';
+    document.title={'club-brava':'Club Brava Restaurant · Chef Lando Aponte','catering':'Catering · La Parrilla Brava','salon':'Salón de eventos · La Parrilla Brava'}[current]||'La Parrilla Brava · Lechonera en Naguabo';
     window.scrollTo(0,0); setTimeout(function(){window.scrollTo(0,0);},0);
   }
   window.addEventListener('hashchange',show); show();
@@ -1080,7 +1170,7 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
   document.querySelectorAll('[data-go]').forEach(function(b){
     b.addEventListener('click',function(){
       var id=(current==='club-brava'&&b.dataset.goClub)?b.dataset.goClub:b.dataset.go;
-      var t=document.getElementById(id); if(t) t.scrollIntoView({block:'start'});
+      goTo(id);
     });
   });
 })();
