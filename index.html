@@ -697,6 +697,34 @@ body.onform .cartbtn,body.onform .wa{display:none}
   .d-main{grid-area:main}.d-side{grid-area:side;position:sticky;top:96px}.d-orders{grid-area:orders}
   .d-side .medals{grid-template-columns:1fr 1fr}
   .d-orders .hist{display:grid;grid-template-columns:1fr 1fr;gap:14px}.d-orders .hist .horder{margin:0}}
+
+.join{display:grid;gap:18px}
+.join-side{position:relative;overflow:hidden;border-radius:22px;padding:28px;background:linear-gradient(150deg,rgba(30,91,255,.3),rgba(123,47,247,.22) 55%,rgba(12,12,17,.92));border:1px solid rgba(123,47,247,.35);display:flex;flex-direction:column;gap:18px}
+.join-k{margin:0;font-weight:800;color:var(--yellow);font-size:15px}
+.join-side h2{font-family:var(--head);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(32px,4vw,46px);line-height:.95;margin:0}
+.jl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.jl li{display:flex;gap:14px;align-items:center}
+.jl b{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);font-family:var(--head);font-weight:900;font-size:24px;color:var(--yellow)}
+.jl span{color:#C9C9D6;font-size:14.5px;line-height:1.35}.jl strong{display:block;color:#fff;font-size:16px}
+.jcard{margin-top:auto;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.jcard small{color:var(--mute);font-weight:700}.jcard .lv{font-family:var(--head);font-weight:900;font-style:italic;font-size:26px;text-transform:uppercase;line-height:1}
+.jcard .st{display:flex;gap:5px;margin-left:auto;align-items:center}.jcard .st i{width:18px;height:18px;border-radius:50%;border:2px dashed rgba(255,255,255,.3);font-style:normal;font-size:12px;display:grid;place-items:center}.jcard .st i.on{background:var(--yellow);border:0}.jcard .st i.gift{border:0}
+.join-card .auth{height:100%;align-content:start}
+.auth-h{font-family:var(--head);font-weight:900;font-style:italic;text-transform:uppercase;font-size:34px;line-height:1;margin:0}
+.auth-p{color:var(--mute);margin:6px 0 0;font-size:15.5px}
+.auth .btn.big{min-height:58px;font-size:18px}
+.pinbox{display:flex;gap:10px}
+.pinbox input{width:64px;height:70px;text-align:center;font-size:30px;font-weight:800;border-radius:14px;background:var(--s2);border:1px solid rgba(255,255,255,.16);color:var(--text);padding:0}
+.pinbox input:focus{outline:none;border-color:#7B2FF7;box-shadow:0 0 0 3px rgba(123,47,247,.35)}
+.steps-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}.steps-bar i{display:block;height:100%;background:linear-gradient(90deg,#1E5BFF,#7B2FF7);transition:width .3s}
+.step-n{color:var(--mute);font-size:13px;font-weight:700;margin:-6px 0 0}
+.auth-row{display:flex;gap:10px;align-items:center}.auth-row .btn.grad{flex:1}.auth-row .btn.ghost{min-height:58px}
+.lnk{background:none;border:0;color:#A9C1FF;font-weight:700;cursor:pointer;padding:6px 0;font-family:inherit;font-size:15px}
+.auth-links{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0;font-size:15px}.auth-links a{color:#A9C1FF;font-weight:700;text-decoration:none}
+.welcome{display:grid;gap:4px;padding:18px 20px;border-radius:18px;background:linear-gradient(115deg,rgba(34,197,94,.22),rgba(30,91,255,.18));border:1px solid rgba(34,197,94,.45)}.welcome b{font-size:19px}.welcome span{color:#D6D6DE}
+@media (min-width:960px){.join{grid-template-columns:1fr 1fr;align-items:stretch;gap:24px}}
+@media (max-width:959px){.join-card{order:-1}.join-side{padding:20px;gap:14px}.jl{grid-template-columns:1fr 1fr;gap:10px}.jl li{flex-direction:column;align-items:flex-start;gap:8px}.jl b{width:44px;height:44px;font-size:20px}.jl span{font-size:13px}.jcard{display:none}}
+@media (max-width:380px){.pinbox input{width:56px;height:62px}}
 </style>
 </head>
 <body>
@@ -1250,7 +1278,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
   }
   var API=(/vercel\.app$|laparrillabrava/.test(location.hostname))?'':'https://parrillabrava.ample.run', TRACK='https://parrillabrava.ample.run', cfg={open:true,pointsPerDollar:10};
   /* ---------- cuenta del cliente ---------- */
-  var acct=null, me=null, game=null, authMode='login', needCode=false;
+  var acct=null, me=null, game=null, authMode='login', needCode=false, step=1, reg={phone:'',name:'',pin:'',code:''}, authMsg='', justJoined=false;
   try{acct=JSON.parse(localStorage.getItem('pb-acct')||'null');}catch(e){}
   function fmtPhone(p){p=String(p||'');return p.length===10?p.slice(0,3)+'-'+p.slice(3,6)+'-'+p.slice(6):p;}
   function setAcct(a){acct=a;try{a?localStorage.setItem('pb-acct',JSON.stringify(a)):localStorage.removeItem('pb-acct');}catch(e){}document.getElementById('acct-lbl').textContent=a?a.name.split(' ')[0]:'Mi cuenta';}
@@ -1261,18 +1289,14 @@ body.onform .cartbtn,body.onform .wa{display:none}
   var ST={nuevo:'Recibida',preparando:'Preparando',listo:'Lista',completado:'Entregada',cancelado:'Cancelada'};
   function renderAcct(){var el=document.getElementById('acct');
     if(!acct){
-      el.innerHTML='<div class="perks"><div><b>10 pts</b><span>por cada $1</span></div><div><b>$5</b><span>con 500 puntos</span></div><div><b>1 toque</b><span>para repetir tu orden</span></div></div>'+
-      '<form class="auth" id="auth" novalidate><div class="seg" role="group" aria-label="Entrar o crear cuenta"><button type="button" data-mode="login" aria-pressed="'+(authMode==='login')+'">Entrar</button><button type="button" data-mode="register" aria-pressed="'+(authMode==='register')+'">Crear cuenta</button></div>'+
-      (authMode==='register'?'<div class="field"><label for="a-name">Nombre</label><input id="a-name" type="text" autocomplete="name" placeholder="Tu nombre"></div>':'')+
-      '<div class="field"><label for="a-tel">Teléfono</label><input id="a-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="787-000-0000" value="'+esc(v('o-tel'))+'"></div>'+
-      '<div class="field"><label for="a-pin">'+(authMode==='register'?'Crea un PIN de 4 números':'Tu PIN de 4 números')+'</label><input id="a-pin" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="'+(authMode==='register'?'new-password':'current-password')+'"></div>'+
-      (authMode==='register'&&needCode?'<div class="field"><label for="a-code">Número de una orden tuya</label><input id="a-code" type="text" placeholder="Ej. W3MT" maxlength="6" style="text-transform:uppercase"><p class="hint" style="margin:6px 0 0">Ese teléfono ya tiene órdenes. Lo pedimos para que nadie más reclame tus puntos.</p></div>':'')+
-      '<div class="err" id="a-err" role="alert"></div><button class="btn grad" type="submit" style="min-height:58px;font-size:18px">'+(authMode==='register'?'Crear mi cuenta':'Entrar')+'</button></form>';
+      el.innerHTML='<div class="join">'+joinSide()+'<div class="join-card">'+authForm()+'</div></div>';
+      var f=el.querySelector('#auth input:not([type=hidden])');if(f&&location.hash==='#cuenta')setTimeout(function(){try{f.focus({preventScroll:true});}catch(x){}},60);
       return;}
     if(!me){el.innerHTML='<p class="sub" style="text-align:center">Cargando tu cuenta…</p>';loadMe();return;}
     var r=me.rules, nxt=r.redeemPoints-(me.points%r.redeemPoints), rewards=Math.floor(me.points/r.redeemPoints), pct=Math.min(100,(me.points%r.redeemPoints)/r.redeemPoints*100);
     var spent=me.orders.filter(function(o){return o.status!=='cancelado';}).reduce(function(a,o){return a+(o.total!=null?o.total:o.subtotal);},0);
-    el.innerHTML='<div class="dash"><div class="d-main"><div class="pcard-big"><small>Hola '+esc(me.name.split(' ')[0])+', tienes</small><div class="pts">'+me.points.toLocaleString('es-PR')+'<span>puntos Brava</span></div>'+
+    var wb=justJoined?'<div class="welcome" role="status"><b>¡Bienvenido al Club Brava, '+esc(me.name.split(' ')[0])+'!</b><span>Tu cuenta está lista. Cada orden con este teléfono suma puntos, sellos de pizza y medallas.</span></div>':'';justJoined=false;
+    el.innerHTML=wb+'<div class="dash"><div class="d-main"><div class="pcard-big"><small>Hola '+esc(me.name.split(' ')[0])+', tienes</small><div class="pts">'+me.points.toLocaleString('es-PR')+'<span>puntos Brava</span></div>'+
       '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+r.redeemPoints+'" aria-valuenow="'+(me.points%r.redeemPoints)+'"><b style="width:'+(rewards?100:pct)+'%"></b></div>'+
       '<div style="color:#D6D6DE;font-weight:600">'+(rewards?'¡Tienes '+rewards+' descuento'+(rewards>1?'s':'')+' de $'+r.redeemValue+' listo'+(rewards>1?'s':'')+'! Úsalo al ordenar.':'Te faltan <b style="color:#fff">'+nxt.toLocaleString('es-PR')+' puntos</b> para $'+r.redeemValue+' de descuento.')+'</div>'+
       '<div class="row"><span style="color:#D6D6DE;font-size:14px">'+fmtPhone(me.phone)+'</span><button class="btn grad" type="button" data-go="menu">Ordenar ahora</button></div></div>'+
@@ -1294,25 +1318,61 @@ body.onform .cartbtn,body.onform .wa{display:none}
       .then(function(d){toast('¡Pizza gratis pedida! Orden #'+d.order.code);me=null;loadMe();}).catch(function(x){toast(x.message||'No se pudo pedir');b.disabled=false;});});
   window.renderAcct=renderAcct;
   document.addEventListener('click',function(e){
-    var md=e.target.closest('[data-mode]'); if(md){authMode=md.dataset.mode;needCode=false;renderAcct();return;}
+    var md=e.target.closest('[data-mode]'); if(md){if(authMode!==md.dataset.mode){var t=document.getElementById('a-tel');if(t&&t.value)reg.phone=t.value;}authMode=md.dataset.mode;needCode=false;step=1;authMsg='';renderAcct();return;}
+    if(e.target.closest('[data-back]')){step=step===4?3:Math.max(1,step-1);authMsg='';renderAcct();return;}
+    var sp=e.target.closest('[data-showpin]'); if(sp){var on=sp.getAttribute('aria-pressed')!=='true';sp.setAttribute('aria-pressed',on);sp.textContent=on?'Ocultar':'Mostrar';document.querySelectorAll('#auth .pinbox input').forEach(function(i){i.type=on?'text':'password';});return;}
     if(e.target.closest('#logout')){setAcct(null);me=null;renderAcct();orderLink();return;}
     var rp=e.target.closest('[data-repeat]'); if(rp&&me){me.orders[+rp.dataset.repeat].items.forEach(function(i){var f=cart.filter(function(c){return c.n===i.n;})[0];if(f)f.q+=i.q;else cart.push({n:i.n,p:i.p,q:i.q});});save();render();toast('Orden añadida al carrito');openCart();}
   });
-  document.addEventListener('submit',function(e){if(e.target.id!=='auth')return;e.preventDefault();
-    var er=document.getElementById('a-err'); er.textContent='';
-    var body={phone:document.getElementById('a-tel').value,pin:document.getElementById('a-pin').value};
-    if(authMode==='register'){body.name=(document.getElementById('a-name')||{}).value;var c=document.getElementById('a-code');if(c)body.code=c.value;}
-    if(String(body.phone).replace(/\D/g,'').length<10){er.textContent='Escribe tu teléfono de 10 dígitos.';return;}
-    if(!/^\d{4}$/.test(body.pin)){er.textContent='El PIN tiene 4 números.';return;}
-    fetch(API+'/api/account/'+authMode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  function fmtTel(x){var d=String(x||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);d=d.slice(0,10);return d.length>6?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.length>3?d.slice(0,3)+'-'+d.slice(3):d;}
+  function pinBox(id,label){var h='<div class="field"><label id="'+id+'-l">'+label+'</label><div class="pinbox" id="'+id+'" role="group" aria-labelledby="'+id+'-l">';for(var i=0;i<4;i++)h+='<input type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Número '+(i+1)+' de 4">';return h+'</div></div>';}
+  function pinVal(id){return [].map.call(document.querySelectorAll('#'+id+' input'),function(i){return i.value;}).join('');}
+  function joinSide(){var c=cfg||{},pp=c.pointsPerDollar||10,rp=c.redeemPoints||500,rv=c.redeemValue||5;
+    return '<aside class="join-side"><p class="join-k">Club de puntos Brava</p><h2>Cada orden te acerca a algo gratis</h2>'+
+      '<ul class="jl"><li><b>'+pp+'</b><span><strong>puntos por cada $1</strong>en la página, en la mesa o para llevar</span></li><li><b>$'+rv+'</b><span><strong>de descuento con '+rp+' puntos</strong>lo usas cuando ordenas</span></li><li><b aria-hidden="true">🍕</b><span><strong>La 10ma pizza es gratis</strong>cada pizza de Club Brava suma un sello</span></li><li><b aria-hidden="true">🏅</b><span><strong>Niveles y medallas</strong>de Bronce a Leyenda</span></li></ul>'+
+      '<div class="jcard" aria-hidden="true"><div><small>Tu nivel</small><div class="lv">Bronce</div></div><div class="st"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="gift">🎁</i></div></div></aside>';}
+  function authForm(){
+    var seg='<div class="seg" role="group" aria-label="Entrar o crear cuenta"><button type="button" data-mode="login" aria-pressed="'+(authMode==='login')+'">Entrar</button><button type="button" data-mode="register" aria-pressed="'+(authMode==='register')+'">Crear cuenta</button></div>';
+    var err='<div class="err" id="a-err" role="alert">'+esc(authMsg)+'</div>';
+    var tel=function(){return '<div class="field"><label for="a-tel">Teléfono</label><input id="a-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="787-000-0000" value="'+esc(fmtTel(reg.phone||v('o-tel')))+'"></div>';};
+    if(authMode==='login')return '<form class="auth" id="auth" novalidate>'+seg+'<div><h2 class="auth-h">Entra a tu cuenta</h2><p class="auth-p">Tu teléfono y tu PIN de 4 números.</p></div>'+tel()+pinBox('a-pin','Tu PIN')+err+
+      '<button class="btn grad big" type="submit">Entrar</button><p class="auth-links"><a href="https://wa.me/19392312872?text='+encodeURIComponent('Hola, olvidé el PIN de mi cuenta Brava.')+'">¿Olvidaste tu PIN?</a><button type="button" class="lnk" data-mode="register">¿No tienes cuenta? Créala</button></p></form>';
+    var total=needCode?4:3, back=step>1?'<button type="button" class="btn ghost" data-back>Atrás</button>':'', body='';
+    if(step===1)body='<div><h2 class="auth-h">¿Cuál es tu teléfono?</h2><p class="auth-p">Tus puntos se guardan con este número. Si ya ordenaste antes con él, esas órdenes también cuentan.</p></div>'+tel();
+    if(step===2)body='<div><h2 class="auth-h">¿Cómo te llamas?</h2><p class="auth-p">Así te saludamos cuando ordenes.</p></div><div class="field"><label for="a-name">Tu nombre</label><input id="a-name" type="text" autocomplete="name" placeholder="Ej. Ana Rivera" value="'+esc(reg.name)+'"></div>';
+    if(step===3)body='<div><h2 class="auth-h">Crea tu PIN</h2><p class="auth-p">4 números fáciles de recordar. Lo usas para entrar desde cualquier celular.</p></div>'+pinBox('a-pin','Tu PIN')+pinBox('a-pin2','Repítelo')+'<button type="button" class="lnk" data-showpin aria-pressed="false" style="justify-self:start">Mostrar</button>';
+    if(step===4)body='<div><h2 class="auth-h">Confirma que eres tú</h2><p class="auth-p">Ese teléfono ya tiene órdenes con nosotros. Escribe el número de una de ellas, como W3MT. Lo ves en tu recibo o en el mensaje de tu orden.</p></div><div class="field"><label for="a-code">Número de una orden tuya</label><input id="a-code" type="text" maxlength="6" placeholder="Ej. W3MT" style="text-transform:uppercase" value="'+esc(reg.code)+'"></div>';
+    return '<form class="auth" id="auth" novalidate>'+seg+'<div class="steps-bar" aria-hidden="true"><i style="width:'+(step/total*100)+'%"></i></div><p class="step-n">Paso '+step+' de '+total+'</p>'+body+err+
+      '<div class="auth-row">'+back+'<button class="btn grad big" type="submit">'+(step>=3?'Crear mi cuenta':'Continuar')+'</button></div><p class="auth-links"><span class="hint">Es gratis y toma menos de un minuto.</span><button type="button" class="lnk" data-mode="login">Ya tengo cuenta</button></p></form>';
+  }
+  function authFail(m){var er=document.getElementById('a-err');if(er)er.textContent=m;}
+  function authSend(kind,body){var b=document.querySelector('#auth [type=submit]');if(b){b.disabled=true;b.textContent='Un momento…';}
+    fetch(API+'/api/account/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(d){d._s=r.status;return d;});})
       .then(function(d){
-        if(d.token){setAcct({token:d.token,name:d.name});me=null;renderAcct();toast(authMode==='register'?'¡Cuenta creada!':'¡Bienvenido!');return;}
-        if(d.needCode&&!needCode){needCode=true;var keep={n:body.name,t:body.phone,p:body.pin};renderAcct();document.getElementById('a-name').value=keep.n||'';document.getElementById('a-tel').value=keep.t;document.getElementById('a-pin').value=keep.p;}
-        if(d.noAccount){authMode='register';var t=body.phone;renderAcct();document.getElementById('a-tel').value=t;}
-        document.getElementById('a-err').textContent=d.error||'No pudimos entrar.';})
-      .catch(function(){er.textContent='No hay conexión. Intenta otra vez.';});
+        if(d.token){setAcct({token:d.token,name:d.name});me=null;justJoined=kind==='register';reg={phone:'',name:'',pin:'',code:''};step=1;needCode=false;authMsg='';renderAcct();orderLink&&orderLink();toast(kind==='register'?'¡Cuenta creada!':'¡Bienvenido!');return;}
+        if(kind==='login'&&d.noAccount){authMode='register';step=2;authMsg='No encontramos una cuenta con ese teléfono. Créala aquí: solo faltan dos pasos.';renderAcct();return;}
+        if(kind==='register'&&d.needCode){authMsg=needCode&&step===4?(d.error||''):'';needCode=true;step=4;renderAcct();return;}
+        if(kind==='register'&&d._s===409){authMode='login';step=1;authMsg=d.error||'Ese teléfono ya tiene cuenta. Entra con tu PIN.';renderAcct();return;}
+        authMsg=d.error||'No pudimos completar. Intenta otra vez.';renderAcct();})
+      .catch(function(){authMsg='No hay conexión. Intenta otra vez.';renderAcct();});}
+  document.addEventListener('submit',function(e){if(e.target.id!=='auth')return;e.preventDefault();authFail('');var ph,pin;
+    if(authMode==='login'){ph=v('a-tel');pin=pinVal('a-pin');if(ph.replace(/\D/g,'').length<10)return authFail('Escribe tu teléfono de 10 dígitos.');if(pin.length<4)return authFail('Escribe los 4 números de tu PIN.');reg.phone=ph;authSend('login',{phone:ph,pin:pin});return;}
+    if(step===1){ph=v('a-tel');if(ph.replace(/\D/g,'').length<10)return authFail('Escribe tu teléfono de 10 dígitos.');reg.phone=ph;step=2;authMsg='';renderAcct();return;}
+    if(step===2){var n=v('a-name');if(n.length<2)return authFail('Escribe tu nombre.');reg.name=n;step=3;authMsg='';renderAcct();return;}
+    if(step===3){var p1=pinVal('a-pin'),p2=pinVal('a-pin2');if(p1.length<4)return authFail('Escribe los 4 números de tu PIN.');if(p1!==p2){document.querySelectorAll('#a-pin2 input').forEach(function(i){i.value='';});var f2=document.querySelector('#a-pin2 input');if(f2)f2.focus();return authFail('Los dos PIN no son iguales. Repítelo.');}reg.pin=p1;}
+    if(step===4){reg.code=v('a-code').replace('#','').toUpperCase();if(!reg.code)return authFail('Escribe el número de una de tus órdenes.');}
+    authSend('register',{phone:reg.phone,name:reg.name,pin:reg.pin,code:reg.code});
   });
+  document.addEventListener('input',function(e){var t=e.target;if(t.id==='a-tel'){t.value=fmtTel(t.value);return;}
+    if(!t.closest||!t.closest('.pinbox'))return;t.value=t.value.replace(/\D/g,'').slice(-1);
+    if(t.value&&t.nextElementSibling)t.nextElementSibling.focus();
+    else if(t.value&&!t.nextElementSibling){var nb=t.closest('.field').nextElementSibling;var nxt=nb&&nb.querySelector&&nb.querySelector('.pinbox input');if(nxt&&!nxt.value)nxt.focus();else if(authMode==='login'&&pinVal('a-pin').length===4){var f=document.getElementById('auth');if(f.requestSubmit)f.requestSubmit();}}});
+  document.addEventListener('keydown',function(e){var t=e.target;if(!t.closest||!t.closest('.pinbox'))return;
+    if(e.key==='Backspace'&&!t.value&&t.previousElementSibling){t.previousElementSibling.value='';t.previousElementSibling.focus();e.preventDefault();}
+    if(e.key==='ArrowLeft'&&t.previousElementSibling)t.previousElementSibling.focus();if(e.key==='ArrowRight'&&t.nextElementSibling)t.nextElementSibling.focus();});
+  document.addEventListener('paste',function(e){var t=e.target;if(!t.closest||!t.closest('.pinbox'))return;var d=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,4);if(!d)return;e.preventDefault();
+    var ins=t.closest('.pinbox').querySelectorAll('input');for(var i=0;i<4;i++)ins[i].value=d[i]||'';(ins[Math.min(d.length,4)-1]||ins[0]).focus();});
   if(acct)setAcct(acct);
   /* reservar mesa */
   (function(){
