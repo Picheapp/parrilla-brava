@@ -1189,7 +1189,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     document.getElementById('cart-total').textContent=money(total());
     orderLink();
   }
-  var API='https://parrillabrava.ample.run', cfg={open:true,pointsPerDollar:10};
+  var API=(/vercel\.app$|laparrillabrava/.test(location.hostname))?'':'https://parrillabrava.ample.run', TRACK='https://parrillabrava.ample.run', cfg={open:true,pointsPerDollar:10};
   /* ---------- cuenta del cliente ---------- */
   var acct=null, me=null, authMode='login', needCode=false;
   try{acct=JSON.parse(localStorage.getItem('pb-acct')||'null');}catch(e){}
@@ -1220,7 +1220,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
       '<div class="stats"><div><small>Órdenes</small><b>'+me.orders.filter(function(o){return o.status!=='cancelado';}).length+'</b></div><div><small>Puntos ganados</small><b>'+me.earned.toLocaleString('es-PR')+'</b></div><div><small>Ahorrado</small><b>$'+(Math.floor(me.redeemedTotal/r.redeemPoints)*r.redeemValue)+'</b></div></div>'+
       '<h2 class="subh" style="margin:10px 0 0">Mis órdenes</h2><div class="hist">'+(me.orders.length?me.orders.map(function(o,k){var act=['nuevo','preparando','listo'].indexOf(o.status)>-1;
         return '<article class="horder"><div><span class="c">#'+esc(o.code)+'</span><span class="st-pill '+o.status+'">'+ST[o.status]+'</span><div class="hint" style="margin:2px 0 0">'+new Date(o.created_at).toLocaleString('es-PR',{dateStyle:'medium',timeStyle:'short'})+(o.points&&o.status!=='cancelado'?' · +'+o.points+' pts':'')+'</div></div><span class="t">'+money(o.total!=null?o.total:o.subtotal)+'</span>'+
-        '<div class="it">'+o.items.map(function(i){return i.q+'× '+esc(i.n);}).join(' · ')+'</div><div class="acts">'+(act?'<a class="btn grad" href="'+API+'/p/'+o.code+'">Seguir orden</a>':'')+'<button class="btn" type="button" data-repeat="'+k+'">Repetir orden</button></div></article>';}).join(''):'<p class="sub">Todavía no tienes órdenes. Tu primera orden ya empieza a sumar puntos.</p>')+'</div>'+
+        '<div class="it">'+o.items.map(function(i){return i.q+'× '+esc(i.n);}).join(' · ')+'</div><div class="acts">'+(act?'<a class="btn grad" href="'+TRACK+'/p/'+o.code+'">Seguir orden</a>':'')+'<button class="btn" type="button" data-repeat="'+k+'">Repetir orden</button></div></article>';}).join(''):'<p class="sub">Todavía no tienes órdenes. Tu primera orden ya empieza a sumar puntos.</p>')+'</div>'+
       '<p style="text-align:center;margin-top:10px"><button class="btn ghost" type="button" id="logout">Salir de mi cuenta</button></p>';
   }
   window.renderAcct=renderAcct;
@@ -1282,7 +1282,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     .then(function(d){var o=d.order;cart=[];save();render();document.getElementById('o-redeem').checked=false;if(acct)loadMe();
       try{var h=JSON.parse(localStorage.getItem('pb-orders')||'[]');h.unshift(o.code);localStorage.setItem('pb-orders',JSON.stringify(h.slice(0,10)));}catch(x){}
       document.getElementById('cart-foot').hidden=true;
-      document.getElementById('cart-body').innerHTML='<div class="done-v"><div class="ok" aria-hidden="true">✓</div><div class="cd">#'+o.code+'</div><p>¡Recibimos tu orden, '+o.name+'! Estará lista en unos '+d.prepMinutes+' minutos. Total: '+money(o.total)+'. Ganaste <b style="color:var(--yellow)">'+o.points.toLocaleString('es-PR')+' puntos</b>.</p><a class="btn grad" href="'+API+'/p/'+o.code+'">Seguir mi orden</a><button class="btn ghost" type="button" data-close>Cerrar</button></div>';
+      document.getElementById('cart-body').innerHTML='<div class="done-v"><div class="ok" aria-hidden="true">✓</div><div class="cd">#'+o.code+'</div><p>¡Recibimos tu orden, '+o.name+'! Estará lista en unos '+d.prepMinutes+' minutos. Total: '+money(o.total)+'. Ganaste <b style="color:var(--yellow)">'+o.points.toLocaleString('es-PR')+' puntos</b>.</p><a class="btn grad" href="'+TRACK+'/p/'+o.code+'">Seguir mi orden</a><button class="btn ghost" type="button" data-close>Cerrar</button></div>';
     })
     .catch(function(x){err.innerHTML=x.message+' <a href="https://wa.me/19392312872?text='+encodeURIComponent(waText())+'" style="color:#fff">Enviarla por WhatsApp</a>';})
     .then(function(){btn.disabled=false;btn.textContent='Enviar orden';orderLink();});
