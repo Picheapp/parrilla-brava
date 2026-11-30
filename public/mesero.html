@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mesero · La Parrilla Brava</title><link rel="icon" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css">
+<style>
+.tabs{display:flex;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;color:var(--mute)}
+.tabs a[aria-current]{background:var(--grad);color:#fff}
+.who{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--s2);border:1px solid var(--line);font-weight:700;cursor:pointer}
+.lay{display:grid;grid-template-columns:300px minmax(0,1fr) 360px;gap:14px;padding:14px 16px 30px;align-items:start}
+.pan{min-width:0;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:14px}
+.pan h2{font-size:26px;margin-bottom:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border:1px solid var(--line);background:var(--s2);padding:8px 12px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--grad);border-color:transparent}
+.tables{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tbtn{min-height:62px;border-radius:14px;border:2px solid;font-family:var(--head);font-weight:900;font-size:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:var(--s2)}
+.tbtn small{font-family:var(--body);font-size:11px;font-weight:700;color:var(--mute);margin-top:3px}
+.tbtn.libre{border-color:rgba(34,197,94,.55)}.tbtn.ocupada{border-color:#8E4DFF;background:rgba(123,47,247,.25)}.tbtn.reservada{border-color:rgba(255,210,26,.7)}.tbtn.sucia{border-color:rgba(255,255,255,.2);opacity:.6}
+.tbtn[aria-pressed="true"]{box-shadow:0 0 0 3px #fff;transform:scale(1.03)}
+.togo{width:100%;margin-top:10px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none}
+.cats button{flex:none;border:1px solid var(--line);background:var(--s2);padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer;white-space:nowrap}
+.cats button[aria-pressed="true"]{background:var(--grad);border-color:transparent}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.it{min-height:84px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:var(--s2);padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:6px;font:inherit;color:var(--text)}
+.it:active{transform:scale(.97)}.it b{font-weight:700;font-size:14px;line-height:1.2}.it span{font-family:var(--head);font-weight:900;font-size:20px;color:var(--yellow)}
+.it.bar{border-color:rgba(30,91,255,.45)}
+.tk .tt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tk .tt b{font-family:var(--head);font-weight:900;font-style:italic;font-size:30px;text-transform:uppercase}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .nm{font-weight:700;font-size:14.5px}.line .nt{grid-column:1/-1;font-size:13px;color:#FDE68A}
+.line .pr{font-family:var(--head);font-weight:900;font-size:20px;color:var(--yellow);text-align:right}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--s2);font-size:18px;font-weight:800;cursor:pointer}
+.qty .note{width:auto;border-radius:999px;padding:0 10px;font-size:13px}
+.empty2{color:var(--mute);text-align:center;padding:24px 8px}
+.fld{display:grid;gap:5px;margin-top:10px}.fld label{font-size:13px;font-weight:700;color:#D6D6DE}
+.fld input{min-height:46px;padding:0 12px;background:var(--s2);border:1px solid rgba(255,255,255,.16);border-radius:12px;font-size:16px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0}.tot b{font-family:var(--head);font-weight:900;font-size:36px;color:var(--yellow)}
+.send{width:100%;min-height:60px;font-size:18px}
+.open{margin-top:14px}.open h3{font-size:20px;margin-bottom:8px;color:var(--mute)}
+.oo{display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:var(--s2);margin-bottom:6px;font-size:14px}
+.oo b{font-family:var(--head);font-size:20px}.oo .sp{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--mute)}
+.oo .btn{min-height:34px;padding:0 10px;font-size:13px}
+.dlg{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(0,0,0,.65);padding:16px}.dlg[hidden]{display:none}
+.box{width:min(420px,100%);background:#0D0D14;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:20px;display:grid;gap:12px}
+.box h3{font-size:30px}.box input{min-height:50px;padding:0 14px;background:var(--s2);border:1px solid rgba(255,255,255,.16);border-radius:12px;font-size:17px}
+.box .btn{min-height:52px}
+.cpk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cpk button{min-height:56px;font-size:16px;border-radius:14px}
+@media (max-width:1180px){.lay{grid-template-columns:260px minmax(0,1fr)}.tk{grid-column:1/-1}}
+@media (max-width:760px){.lay{grid-template-columns:1fr;padding:10px}.top{flex-wrap:wrap}.tables{grid-template-columns:repeat(4,1fr)}.items{grid-template-columns:1fr 1fr}
+  .tk{position:relative}.sendbar{position:sticky;bottom:10px;z-index:5}}
+</style></head><body>
+<header class="top"><img src="/logo.png" alt=""><h1>Mesero</h1>
+<nav class="tabs" aria-label="Pantallas"><a href="/cocina">Cocina</a><a href="/barra">Barra</a><a href="/host">Host</a><a href="/mesero" aria-current="page">Mesero</a></nav>
+<span class="sp"></span><button class="who" id="who" type="button">👤 <span id="wname">Mesero</span></button><button class="btn ghost" type="button" onclick="B.logout()">Salir</button></header>
+<div class="lay">
+  <section class="pan"><h2>1. Mesa</h2><div class="chips" id="areas"></div><div class="tables" id="tables"></div><button class="btn togo" id="togo" type="button" aria-pressed="false">🛍️ Para llevar</button></section>
+  <section class="pan"><h2>2. Menú</h2><div class="cats" id="cats"></div><div class="items" id="items"></div></section>
+  <section class="pan tk"><div class="tt"><b id="tlabel">Escoge mesa</b><span class="pill" id="tstat"></span></div>
+    <div id="lines"></div>
+    <div class="fld"><label for="g-name">Cliente o grupo (opcional)</label><input id="g-name" placeholder="Ej. Familia Rivera"></div>
+    <div class="fld"><label for="g-tel">Teléfono para puntos Brava (opcional)</label><input id="g-tel" type="tel" inputmode="tel" placeholder="787-000-0000"></div>
+    <div class="fld"><label for="g-note">Nota para la cocina</label><input id="g-note" placeholder="Ej. sacar todo junto"></div>
+    <div class="sendbar"><div class="tot"><span>Total</span><b id="total">$0</b></div><button class="btn grad send" id="send" type="button">Enviar a cocina y barra</button></div>
+    <div class="open" id="open"></div></section>
+</div>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
+<script src="/common.js"></script>
+<script>
+let MENU=[],F={tables:[],areas:[]},area=null,cat=0,table=null,togo=false,ticket=[],orders=[];
+let me='';try{me=localStorage.getItem('brava-mesero')||'';}catch(e){}
+document.getElementById('wname').textContent=me||'Tu nombre';
+const box=document.getElementById('box'),dlg=document.getElementById('dlg');
+function open(h){box.innerHTML=h;dlg.hidden=false;const i=box.querySelector('input');if(i)i.focus();}
+function close(){dlg.hidden=true;}
+dlg.addEventListener('click',e=>{if(e.target===dlg)close();});
+function askName(){open('<h3>¿Quién eres?</h3><input id="nm" placeholder="Tu nombre" value="'+B.esc(me)+'" maxlength="30"><button class="btn grad" id="ok">Listo</button>');
+  box.querySelector('#ok').onclick=()=>{me=box.querySelector('#nm').value.trim();try{localStorage.setItem('brava-mesero',me);}catch(e){}document.getElementById('wname').textContent=me||'Tu nombre';close();};}
+document.getElementById('who').onclick=askName;
+function money(n){return B.money(n);}
+function renderTables(){
+  if(!area)area=F.areas[0];
+  document.getElementById('areas').innerHTML=F.areas.map(a=>'<button type="button" data-area="'+B.esc(a)+'" aria-pressed="'+(a===area)+'">'+B.esc(a)+'</button>').join('');
+  document.getElementById('tables').innerHTML=F.tables.filter(t=>t.area===area).map(t=>'<button class="tbtn '+t.status+'" type="button" data-t="'+t.id+'" aria-pressed="'+(table&&table.id===t.id)+'">'+B.esc(t.name)+'<small>'+(t.party?B.esc(t.party).slice(0,10):t.status)+'</small></button>').join('');
+  document.getElementById('togo').setAttribute('aria-pressed',togo);
+}
+function renderMenu(){
+  document.getElementById('cats').innerHTML=MENU.map((g,i)=>'<button type="button" data-cat="'+i+'" aria-pressed="'+(i===cat)+'">'+g.cat+'</button>').join('');
+  const g=MENU[cat]; document.getElementById('items').innerHTML=g?g.items.map((it,i)=>'<button class="it'+(it.station==='barra'?' bar':'')+'" type="button" data-i="'+i+'"><b>'+B.esc(it.n.replace(' (Club Brava)',''))+'</b><span>'+money(it.p)+'</span></button>').join(''):'';
+}
+function renderTicket(){
+  const t=togo?'Para llevar':table?'Mesa '+table.name:'Escoge mesa';
+  document.getElementById('tlabel').textContent=t;
+  const st=document.getElementById('tstat');st.className='pill '+(table&&!togo?table.status:'');st.textContent=table&&!togo?table.status:'';
+  document.getElementById('lines').innerHTML=ticket.length?ticket.map((l,k)=>'<div class="line"><span class="nm">'+B.esc(l.n.replace(' (Club Brava)',''))+'</span><span class="pr">'+money(l.p*l.q)+'</span>'+(l.note?'<span class="nt">📝 '+B.esc(l.note)+'</span>':'')+'<div class="qty"><button type="button" data-dec="'+k+'" aria-label="Quitar uno">−</button><b>'+l.q+'</b><button type="button" data-inc="'+k+'" aria-label="Añadir uno">+</button><button type="button" class="note" data-note="'+k+'">Nota</button></div></div>').join(''):'<p class="empty2">Toca los platos del menú para añadirlos.</p>';
+  document.getElementById('total').textContent=money(ticket.reduce((a,l)=>a+l.p*l.q,0));
+  const lab=table&&!togo?'Mesa '+table.name:null;
+  const op=lab?orders.filter(o=>o.name.indexOf(lab)===0&&['nuevo','preparando','listo'].includes(o.status)):[];
+  document.getElementById('open').innerHTML=op.length?'<h3>Órdenes abiertas de '+B.esc(lab)+'</h3>'+op.map(o=>'<div class="oo"><b>#'+o.code+'</b><span class="pill '+o.status+'">'+o.status+'</span><span class="sp">'+o.items.map(i=>i.q+'× '+i.n.replace(' (Club Brava)','')).join(', ')+'</span>'+(o.status==='listo'?'<button class="btn green" data-served="'+o.id+'">Servida</button>':'')+'</div>').join(''):'';
+}
+async function loadFloor(){try{const d=await B.api('/api/floor');F=d;if(table)table=F.tables.find(t=>t.id===table.id)||null;renderTables();renderTicket();}catch(e){}}
+async function loadOrders(){try{orders=(await B.api('/api/orders?hours=12')).orders;renderTicket();}catch(e){}}
+document.addEventListener('click',async e=>{
+  if(!dlg.hidden&&box.contains(e.target))return;
+  let x;
+  if(x=e.target.closest('[data-area]')){area=x.dataset.area;renderTables();return;}
+  if(x=e.target.closest('[data-t]')){table=F.tables.find(t=>t.id===+x.dataset.t);togo=false;renderTables();renderTicket();return;}
+  if(e.target.closest('#togo')){togo=!togo;if(togo)table=null;renderTables();renderTicket();return;}
+  if(x=e.target.closest('[data-cat]')){cat=+x.dataset.cat;renderMenu();return;}
+  if(x=e.target.closest('[data-i]')){const it=MENU[cat].items[+x.dataset.i];const mm=it.n.match(/1 (regular|premium)/);
+    if(mm){const L=mm[1]==='premium'?['Batata','Morcilla','Pastel']:['Escabeches','Verduras hervidas','Guineos hervidos','Maduros','Ensalada fría'];
+      open('<h3>'+B.esc(it.n.replace(/ \(.*/,''))+'</h3><p style="margin:0;color:#B9B9C8">Escoge el complemento '+mm[1]+'</p><div class="chips cpk">'+L.map(c=>'<button type="button" data-cpk="'+B.esc(c)+'">'+B.esc(c)+'</button>').join('')+'</div>');
+      box.querySelectorAll('[data-cpk]').forEach(b=>b.onclick=()=>{const n=it.n.replace(/1 (regular|premium)/,b.dataset.cpk);const f=ticket.find(l=>l.n===n&&!l.note);if(f)f.q++;else ticket.push({n,p:it.p,q:1,station:it.station,note:''});close();renderTicket();B.toast('+ '+n.replace(/ \(.*/,'')+' con '+b.dataset.cpk);});return;}
+    const f=ticket.find(l=>l.n===it.n&&!l.note);if(f)f.q++;else ticket.push({n:it.n,p:it.p,q:1,station:it.station,note:''});renderTicket();B.toast('+ '+it.n.replace(' (Club Brava)',''));return;}
+  if(x=e.target.closest('[data-inc]')){ticket[+x.dataset.inc].q++;renderTicket();return;}
+  if(x=e.target.closest('[data-dec]')){const k=+x.dataset.dec;ticket[k].q--;if(ticket[k].q<1)ticket.splice(k,1);renderTicket();return;}
+  if(x=e.target.closest('[data-note]')){const k=+x.dataset.note;open('<h3>Nota</h3><input id="nt" maxlength="80" placeholder="Ej. sin cebolla, término medio" value="'+B.esc(ticket[k].note)+'"><button class="btn grad" id="ok">Guardar nota</button>');box.querySelector('#ok').onclick=()=>{ticket[k].note=box.querySelector('#nt').value.trim();close();renderTicket();};return;}
+  if(x=e.target.closest('[data-served]')){try{await B.api('/api/orders/'+x.dataset.served,{method:'PATCH',body:{status:'completado'}});loadOrders();}catch(z){B.toast(z.message);}return;}
+});
+document.getElementById('send').onclick=async function(){
+  if(!table&&!togo){B.toast('Escoge una mesa o "Para llevar"');return;}
+  if(!ticket.length){B.toast('Añade platos a la orden');return;}
+  if(!me){askName();return;}
+  this.disabled=true;
+  try{const d=await B.api('/api/staff/order',{method:'POST',body:{table_id:togo?null:table.id,items:ticket,guest:document.getElementById('g-name').value,phone:document.getElementById('g-tel').value,note:document.getElementById('g-note').value,server:me}});
+    B.toast('Orden #'+d.order.code+' enviada');ticket=[];document.getElementById('g-note').value='';renderTicket();loadFloor();loadOrders();
+  }catch(z){B.toast(z.message);}
+  this.disabled=false;
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+B.login('staff',async()=>{try{MENU=(await B.api('/api/menu')).menu;}catch(e){}renderMenu();renderTicket();await loadFloor();loadOrders();if(!me)askName();setInterval(loadFloor,8000);setInterval(loadOrders,6000);});
+</script></body></html>

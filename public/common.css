@@ -1,0 +1,28 @@
+:root{--bg:#000;--s1:#0E0E14;--s2:#17171F;--s3:#20202A;--line:rgba(255,255,255,.1);--text:#F2F2F5;--mute:#9C9CAD;--blue:#1E5BFF;--purple:#7B2FF7;--yellow:#FFD21A;--green:#22C55E;--orange:#F59E0B;--red:#EF4444;
+--grad:linear-gradient(115deg,#1E5BFF,#7B2FF7 60%,#0B0B10);--head:'Big Shoulders Display',Impact,sans-serif;--body:'Barlow',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:900;text-transform:uppercase;font-style:italic;margin:0;line-height:.95;letter-spacing:.3px}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--s2);font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.grad{background:var(--grad);border-color:transparent}.btn.green{background:var(--green);border-color:var(--green);color:#03240F}.btn.ghost{background:transparent}.btn.red{border-color:rgba(239,68,68,.6);color:#FCA5A5;background:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top img{width:40px}.top h1{font-size:30px}.top .sp{flex:1}.top .meta{color:var(--mute);font-size:14px;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--s3)}
+.pill.pickup{background:rgba(30,91,255,.22);color:#A9C1FF}.pill.delivery{background:rgba(123,47,247,.25);color:#D3B8FF}
+.pill.nuevo{background:rgba(255,210,26,.18);color:var(--yellow)}.pill.preparando{background:rgba(245,158,11,.2);color:#FCD34D}.pill.listo{background:rgba(34,197,94,.2);color:#86EFAC}.pill.completado{background:var(--s3);color:var(--mute)}.pill.cancelado{background:rgba(239,68,68,.18);color:#FCA5A5}
+.login{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 20%,rgba(30,91,255,.25),transparent 70%),#000;padding:20px}
+.login form{width:min(360px,100%);text-align:center;display:grid;gap:14px}
+.login img{width:96px;margin:0 auto}.login h1{font-size:44px}
+.login input{width:100%;min-height:64px;text-align:center;font-size:32px;letter-spacing:12px;font-weight:800;background:var(--s2);border:1px solid rgba(255,255,255,.16);border-radius:16px}
+.login .err{color:#FCA5A5;min-height:22px;font-weight:600}
+.empty{color:var(--mute);text-align:center;padding:60px 20px;font-size:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;font-weight:800;padding:12px 20px;border-radius:999px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pill.mesa{background:rgba(255,210,26,.18);color:var(--yellow);font-size:0}.pill.mesa::after{content:"En mesa";font-size:12.5px}
+.lmode{display:flex;gap:4px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:4px}.lmode button{flex:1;border:0;background:none;padding:10px 8px;border-radius:9px;font-weight:700;color:var(--mute);cursor:pointer;font-size:14.5px}.lmode button[aria-pressed="true"]{background:var(--grad);color:#fff}
+.login input.lin{letter-spacing:normal;font-size:19px;text-align:left;padding:0 16px;font-weight:600;min-height:56px}
+.bclock{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:var(--s2);color:var(--text);font-weight:800;font-size:14.5px;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bclock i{width:10px;height:10px;border-radius:50%;background:#8A8A99}.bclock.on{border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.12)}.bclock.on i{background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
+.bclock small{font-size:12.5px;font-weight:700;color:var(--mute);padding-left:8px;border-left:1px solid rgba(255,255,255,.18)}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Delivery · La Parrilla Brava</title><link rel="icon" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css">
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px 120px}
+.seg2{display:flex;gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:4px;position:sticky;top:8px;z-index:5}
+.seg2 button{flex:1;border:0;background:none;padding:12px 8px;border-radius:10px;font-weight:800;font-size:15.5px;color:var(--mute);cursor:pointer}
+.seg2 button[aria-pressed="true"]{background:var(--grad);color:#fff}
+.seg2 b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--yellow);color:#000;font-size:12.5px;margin-left:6px;padding:0 6px}
+.list{display:grid;gap:12px;margin-top:14px}
+.dc{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
+.dc.mine{border-color:rgba(30,91,255,.6)}
+.dc .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dc .code{font-family:var(--head);font-weight:900;font-size:28px;font-style:italic}
+.dc .sp{flex:1}
+.dc .tot{font-family:var(--head);font-weight:900;font-size:26px;color:var(--yellow)}
+.dc .addr{font-size:17px;font-weight:700;line-height:1.3}
+.dc .meta{color:var(--mute);font-size:14px}
+.dc .items{font-size:14px;color:#D6D6DE}
+.dc .note{font-size:14px;color:#FDE68A}
+.dc .act{display:flex;gap:8px;flex-wrap:wrap}
+.dc .act .btn{min-height:48px;flex:1 1 auto}
+.stop{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--grad);font-family:var(--head);font-weight:900;font-size:22px;flex:none}
+.route{background:linear-gradient(150deg,#141433,#0C0C11 70%);border:1px solid rgba(30,91,255,.5);border-radius:18px;padding:16px;margin-top:14px;display:grid;gap:10px}
+.route h2{font-size:28px}.route p{margin:0;color:#D6D6DE;font-size:15px}
+.route .btn{min-height:52px}
+.empty2{color:var(--mute);text-align:center;padding:40px 10px;font-size:16px}
+.top{flex-wrap:wrap;row-gap:8px}@media (max-width:520px){#me{display:none}.top h1{font-size:30px}}
+.pill.camino{background:rgba(56,189,248,.18);color:#7DD3FC}
+</style></head><body>
+<header class="top"><img src="/logo.png" alt=""><h1>Delivery</h1><span class="sp"></span><span class="pill" id="me"></span><button class="btn ghost" type="button" onclick="B.logout()">Salir</button></header>
+<main class="wrap">
+  <div class="seg2" role="group" aria-label="Vista"><button type="button" data-v="disp" aria-pressed="true">Disponibles<b id="n-disp">0</b></button><button type="button" data-v="mia" aria-pressed="false">Mi ruta<b id="n-mia">0</b></button><button type="button" data-v="hoy" aria-pressed="false">Entregadas</button></div>
+  <div id="routebox"></div>
+  <div class="list" id="list"></div>
+</main>
+<script src="/common.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=B.esc;
+const HOME={q:'Carr. 31, Peña Pobre, Naguabo, Puerto Rico',lat:18.2296,lon:-65.7575,label:'La Parrilla Brava, Carr. 31, Naguabo, PR'};
+let O=[],view='disp',me=null,known=null,order=[];
+try{order=JSON.parse(localStorage.getItem('brava-ruta')||'[]');}catch(e){}
+const myName=()=>B.name||'Equipo';
+const isMine=o=>o.driver&&(me?o.driver_id===me:o.driver===myName());
+const st=o=>o.out_at?['camino','en camino']:{nuevo:['nuevo','nueva'],preparando:['preparando','preparando'],listo:['listo','lista para salir'],completado:['completado','entregada']}[o.status]||[o.status,o.status];
+function card(o,i){const s=st(o),m=B.mins(o.created_at),mine=isMine(o),map='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(addrQ(o.address));
+  return '<article class="dc'+(mine?' mine':'')+'"><div class="h">'+(i!=null?'<span class="stop">'+(i+1)+'</span>':'')+'<span class="code">#'+esc(o.code)+'</span><span class="pill '+s[0]+'">'+s[1]+'</span><span class="sp"></span><span class="tot">'+B.money(o.subtotal-(o.discount||0))+'</span></div>'+
+  '<div class="addr">📍 '+esc(o.address||'Sin dirección')+'</div>'+
+  '<div class="meta">'+esc(o.name)+(o.phone?' · <a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a>':'')+' · hace '+m+' min'+(o.driver&&!mine?' · 🛵 '+esc(o.driver):'')+'</div>'+
+  '<div class="items">'+o.items.map(x=>x.q+'× '+esc(x.n.replace(' (Club Brava)',''))).join(', ')+'</div>'+(o.note?'<div class="note">📝 '+esc(o.note)+'</div>':'')+
+  '<div class="act">'+(o.status==='completado'?'':!o.driver?'<button class="btn grad" data-a="take" data-id="'+o.id+'">Aceptar orden</button>':mine?(o.out_at?'<button class="btn green" data-a="done" data-id="'+o.id+'">Entregada</button>':'<button class="btn grad" data-a="out" data-id="'+o.id+'">Salí con la orden</button>')+'<a class="btn" target="_blank" rel="noopener" href="'+map+'">Mapa</a>'+(o.phone?'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/1'+String(o.phone).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent('Hola '+o.name.split(' ')[0]+', soy '+myName()+' de La Parrilla Brava. Voy de camino con tu orden #'+o.code+'.')+'">Avisar</a>':'')+'<button class="btn ghost" data-a="release" data-id="'+o.id+'">Soltar</button>':'')+'</div></article>';}
+function addrQ(a){a=String(a||'');return /puerto rico|\bpr\b/i.test(a)?a:a+', Puerto Rico';}
+function render(){
+  const disp=O.filter(o=>!o.driver&&o.status!=='completado'),mia=O.filter(o=>isMine(o)&&o.status!=='completado'),hoy=O.filter(o=>o.status==='completado'&&isMine(o));
+  $('n-disp').textContent=disp.length;$('n-mia').textContent=mia.length;
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+  let l=view==='disp'?disp:view==='mia'?mia:hoy;
+  if(view==='mia'){const idx=id=>{const k=order.indexOf(id);return k<0?999:k;};l=l.slice().sort((a,b)=>idx(a.id)-idx(b.id));}
+  $('routebox').innerHTML=view==='mia'&&mia.length?'<div class="route"><h2>Tu ruta</h2><p id="rmsg">'+(mia.length>1?'Toca “Ordenar ruta” para poner las paradas en el orden más corto desde el restaurante.':'Una parada. Abre la ruta en Google Maps.')+'</p>'+(mia.length>1?'<button class="btn grad" id="opt" type="button">Ordenar ruta</button>':'')+'<a class="btn" id="gm" target="_blank" rel="noopener" href="'+gmaps(l)+'">Abrir ruta en Google Maps</a></div>':'';
+  $('list').innerHTML=l.length?l.map((o,i)=>card(o,view==='mia'?i:null)).join(''):'<div class="empty2">'+(view==='disp'?'No hay órdenes de delivery esperando. Las nuevas suenan y salen aquí.':view==='mia'?'No tienes órdenes. Acepta una en Disponibles.':'Todavía no has entregado órdenes hoy.')+'</div>';
+}
+function gmaps(l){if(!l.length)return '#';const st=l.map(o=>addrQ(o.address)),dest=st[st.length-1],w=st.slice(0,-1);
+  return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(HOME.label)+'&destination='+encodeURIComponent(dest)+(w.length?'&waypoints='+encodeURIComponent(w.join('|')):'')+'&travelmode=driving';}
+/* ruta: busca cada dirección en el mapa y ordena las paradas por la distancia total más corta */
+let GC={};try{GC=JSON.parse(localStorage.getItem('brava-geo')||'{}');}catch(e){}
+async function geo(a){const k=a.toLowerCase().trim();if(GC[k]!==undefined)return GC[k];
+  try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pr&q='+encodeURIComponent(addrQ(a)),{headers:{'Accept-Language':'es'}});const d=await r.json();GC[k]=d[0]?{lat:+d[0].lat,lon:+d[0].lon}:null;}catch(e){return null;}
+  try{localStorage.setItem('brava-geo',JSON.stringify(GC));}catch(e){}await new Promise(r=>setTimeout(r,1100));return GC[k];}
+const km=(a,b)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dn=t(b.lon-a.lon),h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
+function len(r){let d=0,p=HOME;r.forEach(x=>{d+=km(p,x.g);p=x.g;});return d;}
+function best(pts){let r=[],left=pts.slice(),p=HOME;while(left.length){left.sort((a,b)=>km(p,a.g)-km(p,b.g));const n=left.shift();r.push(n);p=n.g;}
+  let imp=true;while(imp){imp=false;for(let i=0;i<r.length-1;i++)for(let j=i+1;j<r.length;j++){const c=r.slice(0,i).concat(r.slice(i,j+1).reverse(),r.slice(j+1));if(len(c)+1e-9<len(r)){r=c;imp=true;}}}return r;}
+async function optimize(){const mia=O.filter(o=>isMine(o)&&o.status!=='completado'),b=$('opt');b.disabled=true;b.textContent='Buscando direcciones…';
+  const pts=[],miss=[];for(const o of mia){const g=await geo(o.address||'');(g?pts:miss).push(g?{o,g}:o);}
+  const r=best(pts);order=r.map(x=>x.o.id).concat(miss.map(o=>o.id));try{localStorage.setItem('brava-ruta',JSON.stringify(order));}catch(e){}
+  render();$('rmsg').textContent=(r.length?'Ruta ordenada: unos '+Math.round(len(r)*1.3)+' km por carretera en total.':'')+(miss.length?' No encontré '+miss.length+' dirección'+(miss.length>1?'es':'')+' en el mapa: la'+(miss.length>1?'s':'')+' dejé al final.':'');}
+document.addEventListener('click',async e=>{let x;
+  if(x=e.target.closest('[data-v]')){view=x.dataset.v;render();return;}
+  if(e.target.id==='opt'){optimize();return;}
+  if(x=e.target.closest('[data-a]')){x.disabled=true;try{await B.api('/api/delivery/'+x.dataset.id,{method:'POST',body:{action:x.dataset.a}});B.toast({take:'Orden aceptada',out:'En camino',done:'Entregada',release:'Orden soltada'}[x.dataset.a]);if(x.dataset.a==='take'){view='mia';}await load();}catch(z){B.toast(z.message);x.disabled=false;}}
+});
+async function load(){try{const d=await B.api('/api/delivery');O=d.orders;me=d.me;
+  const ids=O.filter(o=>!o.driver&&o.status!=='completado').map(o=>o.id);if(known&&ids.some(i=>!known.includes(i)))B.beep();known=ids;render();}catch(e){}}
+B.login('staff',()=>{$('me').textContent='🛵 '+myName();document.body.addEventListener('click',B.unlockAudio,{once:true});load();setInterval(load,6000);});
+</script></body></html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu orden · La Parrilla Brava</title><link rel="icon" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css">
+<style>
+body{background:radial-gradient(70% 50% at 50% 0%,rgba(30,91,255,.28),transparent 70%),radial-gradient(50% 40% at 90% 30%,rgba(123,47,247,.22),transparent 70%),#000}
+.w{max-width:560px;margin:0 auto;padding:24px 18px 60px;text-align:center}
+.w>img{width:88px;margin:0 auto 10px;display:block}
+.code{font-family:var(--head);font-weight:900;font-size:64px;line-height:1;background:linear-gradient(100deg,#fff,#8FB0FF 50%,#A06BFF);-webkit-background-clip:text;color:transparent}
+.hi{color:#D6D6DE;margin:6px 0 22px;font-size:18px}
+.big{font-family:var(--head);font-weight:900;font-style:italic;text-transform:uppercase;font-size:40px;line-height:1;margin-bottom:6px}
+.eta{color:var(--yellow);font-weight:700;font-size:18px;min-height:26px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0 8px;position:relative}
+.st{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mute);font-weight:700;font-size:14px}
+.st i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--s2);border:2px solid var(--line)}
+.st.on{color:#fff}.st.on i{background:var(--grad);border-color:transparent}
+.st.now i{box-shadow:0 0 0 6px rgba(123,47,247,.3);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(123,47,247,.08)}}
+.track{height:6px;border-radius:3px;background:var(--s2);margin:0 16%;position:relative;top:-80px;z-index:-1}
+.track b{display:block;height:100%;border-radius:3px;background:var(--grad);transition:width .6s}
+.box{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:18px 20px;text-align:left;margin-top:16px}
+.box h2{font-size:24px;margin-bottom:10px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+.tot{display:flex;justify-content:space-between;font-family:var(--head);font-weight:900;font-size:28px;margin-top:10px}.tot b{color:var(--yellow)}
+.pts{display:flex;align-items:center;gap:14px;background:linear-gradient(115deg,rgba(30,91,255,.25),rgba(123,47,247,.25));border:1px solid rgba(255,255,255,.14)}
+.pts .n{font-family:var(--head);font-weight:900;font-size:44px;color:var(--yellow);line-height:1}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.btns .btn{min-height:54px}
+.cancel{border-color:rgba(239,68,68,.5)}
+</style></head><body><main class="w" id="w"><img src="/logo.png" alt="La Parrilla Brava"><p class="hi">Buscando tu orden…</p></main>
+<script src="/common.js"></script>
+<script>
+const code=location.pathname.split('/').pop().toUpperCase(); let last=null;
+const S={nuevo:0,preparando:1,listo:2,completado:3};
+function render(d){const o=d.order,s=S[o.status]===undefined?-1:S[o.status],w=document.getElementById('w');
+  const mins=Math.max(0,d.prepMinutes-B.mins(o.created_at));
+  const big={nuevo:'Recibimos tu orden',preparando:'La estamos preparando',listo:o.type==='delivery'?(o.out_at?'En camino'+(o.driver?' con '+o.driver:''):'Va saliendo'):'Lista para recoger',completado:'¡Buen provecho!',cancelado:'Orden cancelada'}[o.status];
+  const eta=o.status==='nuevo'||o.status==='preparando'?(mins>0?'Lista en unos '+mins+' min':'Ya casi está'):o.status==='listo'?(o.type==='delivery'?(o.out_at?'Tu repartidor ya salió hacia tu dirección':'Tu orden está lista y sale pronto'):'Pasa por Carr. 31, Peña Pobre, Naguabo'):'';
+  const pct=[0,50,100,100][s]||0;
+  w.innerHTML='<img src="/logo.png" alt="La Parrilla Brava"><div class="code">#'+B.esc(o.code)+'</div><p class="hi">Hola '+B.esc(o.name)+', gracias por tu orden.</p>'+
+   '<div class="big">'+big+'</div><div class="eta">'+eta+'</div>'+
+   (o.status==='cancelado'?'':'<div class="steps"><div class="st '+(s>=0?'on':'')+' '+(s===0?'now':'')+'"><i>🧾</i>Recibida</div><div class="st '+(s>=1?'on':'')+' '+(s===1?'now':'')+'"><i>🔥</i>Preparando</div><div class="st '+(s>=2?'on':'')+' '+(s===2?'now':'')+'"><i>'+(o.type==='delivery'?'🛵':'✅')+'</i>'+(o.type==='delivery'?'En camino':'Lista')+'</div></div><div class="track"><b style="width:'+pct+'%"></b></div>')+
+   (o.points&&o.status!=='cancelado'?'<div class="box pts"><span class="n">+'+o.points.toLocaleString('es-PR')+'</span><div><b>Puntos Brava ganados</b><div style="color:#D6D6DE;font-size:14px">Se suman a tu teléfono. Míralos y canjéalos en tu cuenta Brava.</div></div></div>':'')+
+   '<div class="box"><h2>Tu orden</h2>'+o.items.map(i=>'<div class="li"><span>'+i.q+'× '+B.esc(i.n)+'</span><span>'+B.money(i.p*i.q)+'</span></div>').join('')+''+(o.discount?'<div class="li" style="color:#86EFAC"><span>Puntos canjeados ('+o.redeemed+')</span><span>-'+B.money(o.discount)+'</span></div>':'')+'<div class="tot"><span>Total</span><b>'+B.money(o.total!=null?o.total:o.subtotal)+'</b></div><p style="color:var(--mute);font-size:14px;margin:6px 0 0">'+(o.type==='delivery'?'Delivery':'Recoger')+' · '+B.esc(o.pickup||'')+' · Pagas al recibir (efectivo, tarjeta o ATH Móvil).</p></div>'+
+   '<div class="btns"><a class="btn" href="tel:+17876903922">Llamar</a><a class="btn grad" href="https://wa.me/19392312872?text='+encodeURIComponent('Hola, tengo una pregunta sobre mi orden #'+o.code)+'">WhatsApp</a></div>'+
+   '<p style="margin-top:22px"><a href="https://parrilla-brava-ten.vercel.app" style="color:var(--mute)">Volver al menú</a></p>';
+  if(last&&last!==o.status){B.beep();}last=o.status;}
+async function load(){try{render(await B.api('/api/track/'+code));}catch(e){document.getElementById('w').innerHTML='<img src="/logo.png" alt=""><p class="hi">'+B.esc(e.message)+'</p><a class="btn grad" href="https://parrilla-brava-ten.vercel.app">Volver al menú</a>';}}
+load();setInterval(load,8000);
+</script></body></html>
