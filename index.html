@@ -311,6 +311,9 @@ footer a{color:var(--text)}
 .sheet .field[hidden]{display:none}
 .sheet .btn.grad{width:100%}
 .pick.pkl{grid-template-columns:1fr 1fr}
+#pickc footer{position:sticky;bottom:0;z-index:1}#pickc .btn{color:#fff;font:inherit;font-weight:800;cursor:pointer}
+#pickc .pick.pkl{grid-template-columns:1fr 1fr!important}#pickc .pick.pkl button{min-height:54px}
+.pkrow{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:70;background:#fff;color:#000;font-weight:700;padding:12px 18px;border-radius:999px;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .dock .main{position:relative}
@@ -1104,8 +1107,8 @@ body.onform .cartbtn,body.onform .wa{display:none}
 
 <div class="sheet" id="pickc" hidden role="dialog" aria-modal="true" aria-labelledby="pk-t"><div class="bd" data-pkclose></div><div class="pn">
 <header><h2 id="pk-t">Almuerzo</h2><button class="x" type="button" data-pkclose aria-label="Cerrar">✕</button></header>
-<div class="body"><p class="sub" id="pk-s" style="margin:0 0 16px"></p><p style="font-weight:700;margin:0 0 10px">Escoge tu complemento</p><div class="pick chipsbig pkl" id="pk-l" role="group" aria-label="Complemento" data-single></div><p class="err" id="pk-e" role="alert" style="color:#FF8A8A;font-weight:600;min-height:22px;margin-top:12px"></p></div>
-<footer><div class="total"><span>Precio</span><b id="pk-p">$0</b></div><button class="btn grad" type="button" id="pk-add">Agregar al pedido</button></footer>
+<div class="body"><p class="sub" id="pk-s" style="margin:0 0 16px"></p><div id="pk-cw"><p style="font-weight:700;margin:0 0 10px">Escoge tu complemento</p><div class="pick chipsbig pkl" id="pk-l" role="group" aria-label="Complemento" data-single></div></div><div class="pkrow"><span style="font-weight:700">Cantidad</span><div class="qty"><button type="button" id="pk-m" aria-label="Menos">−</button><span id="pk-q">1</span><button type="button" id="pk-pl" aria-label="Más">+</button></div></div><div class="field" style="margin-top:14px"><label for="pk-n">Instrucciones (opcional)</label><input id="pk-n" type="text" maxlength="80" placeholder="Ej. sin cebolla, poco arroz"></div><p class="err" id="pk-e" role="alert" style="color:#FF8A8A;font-weight:600;min-height:22px;margin-top:12px"></p></div>
+<footer><div class="total"><span>Precio</span><b id="pk-p">$0</b></div><button class="btn grad" type="button" id="pk-go">Agregar e ir a mi orden</button><button class="btn ghost" type="button" id="pk-add" style="width:100%;margin-top:8px">Agregar y seguir ordenando</button></footer>
 </div></div>
 <div class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-t" hidden>
   <div class="bd" data-close></div>
@@ -1175,26 +1178,32 @@ body.onform .cartbtn,body.onform .wa{display:none}
       (c.hot?'<span class="flag">El más completo</span>':'')+
       thumbs+'<span class="k">Almuerzo #'+n+'</span><h3>'+c.t+'</h3><ul>'+
       c.items.map(function(x){var pr=x.indexOf('*')>-1;return '<li'+(pr?' class="pr"':'')+'>'+x.replace('*','')+'</li>';}).join('')+
-      '</ul><div class="foot"><span class="price">$'+c.p+'</span><button class="btn add sm" type="button" '+(/1 (regular|premium)/.test(desc)?'data-combo="'+i+'"':'data-add="Almuerzo #'+n+' ('+desc+')" data-price="'+c.p+'"')+' aria-label="Agregar almuerzo '+n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div></article>';
+      '</ul><div class="foot"><span class="price">$'+c.p+'</span><button class="btn add sm" type="button" data-combo="'+i+'" aria-label="Agregar almuerzo '+n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div></article>';
   });
   box.innerHTML=html;
   /* elegir complementos del almuerzo */
   var REG=['Escabeches','Verduras hervidas','Guineos hervidos','Maduros','Ensalada fría'],PREM=['Batata','Morcilla','Pastel'];
-  var pk=document.getElementById('pickc'),pkC=null;
+  var pk=document.getElementById('pickc'),pkC=null,pkQ=1;
+  function pkPrice(){document.getElementById('pk-q').textContent=pkQ;document.getElementById('pk-p').textContent='$'+(combos[pkC].p*pkQ);}
+  document.getElementById('pk-m').onclick=function(){if(pkQ>1){pkQ--;pkPrice();}};document.getElementById('pk-pl').onclick=function(){if(pkQ<20){pkQ++;pkPrice();}};
   function pkOpen(i){pkC=i;var c=combos[i],n=i+1,prem=c.items.some(function(x){return x.indexOf('1 premium')===0;}),L=prem?PREM:REG;
     document.getElementById('pk-t').textContent='Almuerzo #'+n;
     document.getElementById('pk-s').textContent=c.items.map(function(x){return x.replace('*','');}).filter(function(x){return !/^1 /.test(x);}).join(' + ')+' + tu complemento '+(prem?'premium':'regular');
     document.getElementById('pk-l').innerHTML=L.map(function(x){return '<button type="button" aria-pressed="false">'+x+'</button>';}).join('');
+    pkQ=1;document.getElementById('pk-q').textContent=1;document.getElementById('pk-n').value='';document.getElementById('pk-cw').hidden=!/1 (regular|premium)/.test(c.items.join());
+    if(document.getElementById('pk-cw').hidden)document.getElementById('pk-s').textContent=c.items.map(function(x){return x.replace('*','');}).join(' + ');
     document.getElementById('pk-p').textContent='$'+c.p;document.getElementById('pk-e').textContent='';
     pk.hidden=false;setTimeout(function(){var b=pk.querySelector('#pk-l button');if(b)b.focus();},50);}
   function pkClose(){pk.hidden=true;}
   document.getElementById('pk-l').addEventListener('click',function(){document.getElementById('pk-e').textContent='';});
   pk.querySelectorAll('[data-pkclose]').forEach(function(b){b.addEventListener('click',pkClose);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pk.hidden)pkClose();});
-  document.getElementById('pk-add').addEventListener('click',function(){var sel=pk.querySelector('#pk-l [aria-pressed="true"]');
-    if(!sel){document.getElementById('pk-e').textContent='Escoge un complemento.';return;}
-    var c=combos[pkC],name='Almuerzo #'+(pkC+1)+' ('+c.items.map(function(x){x=x.replace('*','');return /^1 (regular|premium)/.test(x)?sel.textContent:x;}).join(', ')+')';
-    pkClose();window.__addItem(name,c.p);});
+  function pkDo(go){var need=!document.getElementById('pk-cw').hidden,sel=pk.querySelector('#pk-l [aria-pressed="true"]');
+    if(need&&!sel){document.getElementById('pk-e').textContent='Escoge un complemento.';return;}
+    var c=combos[pkC],nt=document.getElementById('pk-n').value.trim(),name='Almuerzo #'+(pkC+1)+' ('+c.items.map(function(x){x=x.replace('*','');return /^1 (regular|premium)/.test(x)?sel.textContent:x;}).join(', ')+')'+(nt?' — '+nt:'');
+    pkClose();for(var k=0;k<pkQ;k++)window.__addItem(name,c.p);if(go&&window.__openCart)setTimeout(window.__openCart,120);}
+  document.getElementById('pk-add').addEventListener('click',function(){pkDo(false);});
+  document.getElementById('pk-go').addEventListener('click',function(){pkDo(true);});
   box.addEventListener('click',function(e){var b=e.target.closest('[data-combo]');if(b){e.stopPropagation();pkOpen(+b.dataset.combo);}});
 
 
@@ -1474,6 +1483,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     .then(function(){btn.disabled=false;btn.textContent='Enviar orden';orderLink();});
   });
   var sheet=document.getElementById('cart'), lastFocus;
+  window.__openCart=function(){openCart();};
   function openCart(){document.getElementById('toast').classList.remove('on');lastFocus=document.activeElement;sheet.hidden=false;document.body.style.overflow='hidden';sheet.querySelector('.x').focus();}
   function closeCart(){sheet.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
   document.addEventListener('click',function(e){
