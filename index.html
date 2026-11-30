@@ -691,6 +691,12 @@ body.onform .cartbtn,body.onform .wa{display:none}
   .builder{padding:20px}
   .fachada img{aspect-ratio:4/3}
 }
+
+@media (min-width:1000px){#cuenta .wrap.acct{max-width:1180px}
+  .dash{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:"main side" "orders side";gap:22px 28px;align-items:start}
+  .d-main{grid-area:main}.d-side{grid-area:side;position:sticky;top:96px}.d-orders{grid-area:orders}
+  .d-side .medals{grid-template-columns:1fr 1fr}
+  .d-orders .hist{display:grid;grid-template-columns:1fr 1fr;gap:14px}.d-orders .hist .horder{margin:0}}
 </style>
 </head>
 <body>
@@ -897,6 +903,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
           <div class="field"><label for="c-pueblo">Pueblo</label><input id="c-pueblo" type="text" placeholder="Ej. Naguabo"></div>
         </div>
         <div class="field"><label for="c-nombre">Tu nombre</label><input id="c-nombre" type="text" autocomplete="name"></div>
+        <div class="field"><label for="c-tel">Tu teléfono</label><input id="c-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="787-000-0000"></div>
       </fieldset>
       <div class="fp-send">
         <div class="sum"><small>Tu cotización</small><b id="c-sum">20 personas</b></div>
@@ -935,6 +942,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
         <div class="row2">
           <div class="field"><label for="s-comida">¿Incluir comida?</label><select id="s-comida"><option>Sí, con catering de la casa</option><option>Solo el salón</option><option>No sé todavía</option></select></div>
           <div class="field"><label for="s-nombre">Tu nombre</label><input id="s-nombre" type="text" autocomplete="name"></div>
+          <div class="field"><label for="s-tel">Tu teléfono</label><input id="s-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="787-000-0000"></div>
         </div>
       </fieldset>
       <div class="fp-send">
@@ -1202,7 +1210,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
       (vals('f-cater','extras').length?'- Adicionales: '+vals('f-cater','extras').join(', ')+'\n':'')+
       '- Fecha: '+fdate(v('c-fecha'))+'\n'+
       '- Pueblo: '+(v('c-pueblo')||'por definir')+
-      (v('c-nombre')?'\n- Nombre: '+v('c-nombre'):'');
+      (v('c-nombre')?'\n- Nombre: '+v('c-nombre'):'')+(v('c-tel')?'\n- Teléfono: '+v('c-tel'):'');
     document.getElementById('c-send').href='https://wa.me/19392312872?text='+encodeURIComponent(m);
     var h=v('s-hora'), m2='Hola, quiero alquilar el salón de eventos.\n'+
       '- Área: '+(vals('f-salon','area')[0]||'')+'\n'+
@@ -1210,13 +1218,16 @@ body.onform .cartbtn,body.onform .wa{display:none}
       '- Invitados: '+(vals('f-salon','spax')[0]||'')+'\n'+
       '- Fecha: '+fdate(v('s-fecha'))+(h?' a las '+h:'')+'\n'+
       '- Comida: '+v('s-comida')+
-      (v('s-nombre')?'\n- Nombre: '+v('s-nombre'):'');
+      (v('s-nombre')?'\n- Nombre: '+v('s-nombre'):'')+(v('s-tel')?'\n- Teléfono: '+v('s-tel'):'');
     document.getElementById('s-send').href='https://wa.me/19392312872?text='+encodeURIComponent(m2);
     var pax=vals('f-cater','pax')[0]||''; document.getElementById('c-sum').textContent=(pax==='Más de 50'?'Más de 50':pax)+' personas'+(vals('f-cater','menu').length?' · '+vals('f-cater','menu').length+' menú':'');
     document.getElementById('s-sum').textContent=(vals('f-salon','area')[0]||'Escoge un área')+' · '+(vals('f-salon','spax')[0]||'')+' invitados';
   }
   document.querySelectorAll('#f-cater input,#f-salon input,#f-salon select').forEach(function(i){i.addEventListener('input',update);i.addEventListener('change',update);});
   update();
+  function leadPost(body){try{var base=(/vercel\.app$|laparrillabrava/.test(location.hostname))?'':'https://parrillabrava.ample.run';fetch(base+'/api/catering',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){});}catch(e){}}
+  document.getElementById('c-send').addEventListener('click',function(){leadPost({kind:'catering',name:v('c-nombre'),phone:v('c-tel'),date:v('c-fecha'),place:v('c-pueblo'),guests:vals('f-cater','pax')[0]||'',menu:vals('f-cater','menu').concat(vals('f-cater','extras')).join(', ')});});
+  document.getElementById('s-send').addEventListener('click',function(){leadPost({kind:'salon',name:v('s-nombre'),phone:v('s-tel'),date:v('s-fecha'),time:v('s-hora'),place:vals('f-salon','area')[0]||'',guests:vals('f-salon','spax')[0]||'',menu:(vals('f-salon','tipo')[0]||'')+(v('s-comida')?' · Comida: '+v('s-comida'):'')});});
 
 
   /* cart */
@@ -1261,15 +1272,15 @@ body.onform .cartbtn,body.onform .wa{display:none}
     if(!me){el.innerHTML='<p class="sub" style="text-align:center">Cargando tu cuenta…</p>';loadMe();return;}
     var r=me.rules, nxt=r.redeemPoints-(me.points%r.redeemPoints), rewards=Math.floor(me.points/r.redeemPoints), pct=Math.min(100,(me.points%r.redeemPoints)/r.redeemPoints*100);
     var spent=me.orders.filter(function(o){return o.status!=='cancelado';}).reduce(function(a,o){return a+(o.total!=null?o.total:o.subtotal);},0);
-    el.innerHTML='<div class="pcard-big"><small>Hola '+esc(me.name.split(' ')[0])+', tienes</small><div class="pts">'+me.points.toLocaleString('es-PR')+'<span>puntos Brava</span></div>'+
+    el.innerHTML='<div class="dash"><div class="d-main"><div class="pcard-big"><small>Hola '+esc(me.name.split(' ')[0])+', tienes</small><div class="pts">'+me.points.toLocaleString('es-PR')+'<span>puntos Brava</span></div>'+
       '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+r.redeemPoints+'" aria-valuenow="'+(me.points%r.redeemPoints)+'"><b style="width:'+(rewards?100:pct)+'%"></b></div>'+
       '<div style="color:#D6D6DE;font-weight:600">'+(rewards?'¡Tienes '+rewards+' descuento'+(rewards>1?'s':'')+' de $'+r.redeemValue+' listo'+(rewards>1?'s':'')+'! Úsalo al ordenar.':'Te faltan <b style="color:#fff">'+nxt.toLocaleString('es-PR')+' puntos</b> para $'+r.redeemValue+' de descuento.')+'</div>'+
       '<div class="row"><span style="color:#D6D6DE;font-size:14px">'+fmtPhone(me.phone)+'</span><button class="btn grad" type="button" data-go="menu">Ordenar ahora</button></div></div>'+
-      '<div class="stats"><div><small>Órdenes</small><b>'+me.orders.filter(function(o){return o.status!=='cancelado';}).length+'</b></div><div><small>Puntos ganados</small><b>'+me.earned.toLocaleString('es-PR')+'</b></div><div><small>Ahorrado</small><b>$'+(Math.floor(me.redeemedTotal/r.redeemPoints)*r.redeemValue)+'</b></div></div>'+
-      (game?gameHtml(game):'')+
-      '<h2 class="subh" style="margin:10px 0 0">Mis órdenes</h2><div class="hist">'+(me.orders.length?me.orders.map(function(o,k){var act=['nuevo','preparando','listo'].indexOf(o.status)>-1;
+      '<div class="stats"><div><small>Órdenes</small><b>'+me.orders.filter(function(o){return o.status!=='cancelado';}).length+'</b></div><div><small>Puntos ganados</small><b>'+me.earned.toLocaleString('es-PR')+'</b></div><div><small>Ahorrado</small><b>$'+(Math.floor(me.redeemedTotal/r.redeemPoints)*r.redeemValue)+'</b></div></div></div>'+
+      '<aside class="d-side">'+(game?gameHtml(game):'')+'</aside>'+
+      '<div class="d-orders"><h2 class="subh" style="margin:10px 0 0">Mis órdenes</h2><div class="hist">'+(me.orders.length?me.orders.map(function(o,k){var act=['nuevo','preparando','listo'].indexOf(o.status)>-1;
         return '<article class="horder"><div><span class="c">#'+esc(o.code)+'</span><span class="st-pill '+o.status+'">'+ST[o.status]+'</span><div class="hint" style="margin:2px 0 0">'+new Date(o.created_at).toLocaleString('es-PR',{dateStyle:'medium',timeStyle:'short'})+(o.points&&o.status!=='cancelado'?' · +'+o.points+' pts':'')+'</div></div><span class="t">'+money(o.total!=null?o.total:o.subtotal)+'</span>'+
-        '<div class="it">'+o.items.map(function(i){return i.q+'× '+esc(i.n);}).join(' · ')+'</div><div class="acts">'+(act?'<a class="btn grad" href="'+TRACK+'/p/'+o.code+'">Seguir orden</a>':'')+'<button class="btn" type="button" data-repeat="'+k+'">Repetir orden</button></div></article>';}).join(''):'<p class="sub">Todavía no tienes órdenes. Tu primera orden ya empieza a sumar puntos.</p>')+'</div>'+
+        '<div class="it">'+o.items.map(function(i){return i.q+'× '+esc(i.n);}).join(' · ')+'</div><div class="acts">'+(act?'<a class="btn grad" href="'+TRACK+'/p/'+o.code+'">Seguir orden</a>':'')+'<button class="btn" type="button" data-repeat="'+k+'">Repetir orden</button></div></article>';}).join(''):'<p class="sub">Todavía no tienes órdenes. Tu primera orden ya empieza a sumar puntos.</p>')+'</div></div></div>'+
       '<p style="text-align:center;margin-top:10px"><button class="btn ghost" type="button" id="logout">Salir de mi cuenta</button></p>';
   }
   function gameHtml(g){var L=g.level,pct=L.to?Math.min(100,(L.earned-L.from)/(L.to-L.from)*100):100,ic=['🥉','🥈','🥇','💎'][L.index]||'🏅',st='';
