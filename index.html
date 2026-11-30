@@ -592,6 +592,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
 .co-acct{font-size:14px;color:var(--mute);margin:0 0 10px}.co-acct a{color:#fff;font-weight:700}
 .co-acct:empty{display:none}
 @media (max-width:760px){.acct-btn span{display:none}.perks,.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.perks b{font-size:22px}.perks span,.stats small{font-size:12px}.stats b{font-size:22px}.pcard-big{padding:22px}.auth{padding:20px}}
+.fp[hidden],.done-v[hidden]{display:none!important}
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.btn,.combo,.card{transition:none}}
 
@@ -686,6 +687,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
       <button type="button" data-go="temporada">Especiales</button>
       <a href="#catering">Catering</a>
       <a href="#salon">Salón</a>
+      <a href="#reservar">Reservar</a>
       <button type="button" data-go="visitanos">Visítanos</button>
     </nav>
     <a class="mark" href="#parrilla" aria-label="Inicio, La Parrilla Brava"><img src="img/logo.png" alt="Lechonera La Parrilla Brava"></a>
@@ -718,7 +720,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
         <a class="btn grad" href="https://wa.me/19392312872?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20La%20Parrilla%20Brava"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Pide por WhatsApp</a>
         <button class="btn ghost" type="button" data-go="menu">Ver el menú</button>
       </div>
-      <nav class="svc-row" aria-label="Servicios"><button class="svc-card" type="button" data-go="menu"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="svc-t">Ordenar comida</span><span class="svc-d">Almuerzos y por libra</span></button><a class="svc-card" href="#catering"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span class="svc-t">Catering</span><span class="svc-d">De 10 a 50 personas</span></a><a class="svc-card" href="#salon"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="svc-t">Salón de eventos</span><span class="svc-d">Alquílalo para tu actividad</span></a><button class="svc-card" type="button" data-go="visitanos"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="svc-t">Cómo llegar</span><span class="svc-d">Carr. 31, Peña Pobre</span></button><button class="svc-card" type="button" data-go="temporada"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.8 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="svc-t">Especiales</span><span class="svc-d">Cena Navideña y más</span></button><a class="svc-card" href="#club-brava"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3z"/><path d="M12 14v6M8 21h8"/></svg></span><span class="svc-t">Club Brava</span><span class="svc-d">Restaurant, lounge y bar</span></a></nav>
+      <nav class="svc-row" aria-label="Servicios"><button class="svc-card" type="button" data-go="menu"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="svc-t">Ordenar comida</span><span class="svc-d">Almuerzos y por libra</span></button><a class="svc-card" href="#catering"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span class="svc-t">Catering</span><span class="svc-d">De 10 a 50 personas</span></a><a class="svc-card" href="#salon"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="svc-t">Salón de eventos</span><span class="svc-d">Alquílalo para tu actividad</span></a><a class="svc-card" href="#reservar"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="svc-t">Reservar mesa</span><span class="svc-d">Escoge día, hora y área</span></a><button class="svc-card" type="button" data-go="temporada"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.8 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="svc-t">Especiales</span><span class="svc-d">Cena Navideña y más</span></button><a class="svc-card" href="#club-brava"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3z"/><path d="M12 14v6M8 21h8"/></svg></span><span class="svc-t">Club Brava</span><span class="svc-d">Restaurant, lounge y bar</span></a></nav>
       <div class="chips"><span class="chip">Salón comedor</span><span class="chip">Carry out</span><span class="chip">Delivery</span><span class="chip">ATH Móvil</span></div>
     </div>
   </div>
@@ -940,6 +942,37 @@ body.onform .cartbtn,body.onform .wa{display:none}
   <div class="wrap acct" id="acct"></div>
 </main>
 
+
+<!-- ============ RESERVAR MESA ============ -->
+<main id="reservar" class="view fpage" hidden>
+  <div class="fp-hero"><div class="wrap">
+    <a class="back" href="#parrilla">← Volver al inicio</a>
+    <h1>Reservar mesa</h1>
+    <p>Escoge el día, la hora y dónde te quieres sentar. Te confirmamos por WhatsApp.</p>
+  </div></div>
+  <div class="wrap">
+    <form class="fp" id="f-res" novalidate aria-label="Reservar mesa">
+      <fieldset class="step"><legend id="l-rpax"><span>1</span>¿Cuántas personas?</legend>
+        <div class="seg big" role="group" aria-labelledby="l-rpax" data-name="rpax" data-single><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="true">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">8+</button></div>
+      </fieldset>
+      <fieldset class="step"><legend><span>2</span>¿Cuándo?</legend>
+        <div class="row2"><div class="field"><label for="r-fecha">Fecha</label><input id="r-fecha" type="date"></div><div class="field"><label for="r-hora">Hora</label><select id="r-hora"><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00" selected>7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option></select></div></div>
+        <p class="step-sub" id="r-hint" style="margin:6px 0 0"></p>
+      </fieldset>
+      <fieldset class="step"><legend id="l-rarea"><span>3</span>¿Dónde te quieres sentar?</legend>
+        <div class="pick tiles areas" role="group" aria-labelledby="l-rarea" data-name="rarea" data-single><button type="button" class="tile" aria-pressed="true"><img src="img/m/salon-interior.jpg" alt="" loading="lazy"><span class="tl">Salón interior</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/salon-barra.jpg" alt="" loading="lazy"><span class="tl">Barra y lounge</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/terraza.jpg" alt="" loading="lazy"><span class="tl">Terraza</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/club-entrada.jpg" alt="" loading="lazy"><span class="tl">Donde haya espacio</span></button></div>
+      </fieldset>
+      <fieldset class="step"><legend><span>4</span>Tus datos</legend>
+        <div class="row2"><div class="field"><label for="r-nombre">Nombre</label><input id="r-nombre" type="text" autocomplete="name"></div><div class="field"><label for="r-tel">Teléfono</label><input id="r-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="787-000-0000"></div></div>
+        <div class="field"><label for="r-nota">Nota <span style="color:var(--mute);font-weight:500">(opcional)</span></label><input id="r-nota" type="text" placeholder="Ej. cumpleaños, silla de bebé"></div>
+      </fieldset>
+      <div class="co-err" id="r-err" role="alert" style="text-align:center"></div>
+      <div class="fp-send"><div class="sum"><small>Tu reservación</small><b id="r-sum">4 personas</b></div><button class="btn grad" id="r-send" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="bl-l">Pedir reservación</span><span class="bl-s">Reservar</span></button></div>
+    </form>
+    <div class="done-v" id="r-done" hidden></div>
+  </div>
+</main>
+
 <!-- ============ CLUB BRAVA ============ -->
 <main id="club-brava" class="view" hidden>
   <div class="c-hero">
@@ -948,7 +981,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
       <h1>Puerto Rican Cuisine</h1>
       <p>Drink, eat, DJ, repeat. Los sabores de la isla con presentación de chef, happy hour y DJ, en Peña Pobre, Naguabo.</p>
       <div class="btns">
-        <a class="btn grad" href="https://wa.me/19392312872?text=Hola%2C%20quiero%20reservar%20en%20Club%20Brava"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Reservar por WhatsApp</a>
+        <a class="btn grad" href="#reservar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reservar mesa</a>
         <button class="btn ghost" type="button" data-go="c-carta">Ver el menú</button>
       </div>
     </div>
@@ -1245,6 +1278,31 @@ body.onform .cartbtn,body.onform .wa{display:none}
       .catch(function(){er.textContent='No hay conexión. Intenta otra vez.';});
   });
   if(acct)setAcct(acct);
+  /* reservar mesa */
+  (function(){
+    var f=document.getElementById('f-res'); if(!f)return;
+    var d=new Date(), iso=function(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+    var fe=document.getElementById('r-fecha'); fe.min=iso(d); fe.value=iso(d);
+    try{var mp=JSON.parse(localStorage.getItem('pb-me')||'{}');if(mp.n)document.getElementById('r-nombre').value=mp.n;if(mp.t)document.getElementById('r-tel').value=mp.t;}catch(e){}
+    function sum(){var p=vals('f-res','rpax')[0]||'4',h=document.getElementById('r-hora'),dt=fe.value?new Date(fe.value+'T12:00'):null;
+      document.getElementById('r-sum').textContent=p+' personas'+(dt?' · '+dt.toLocaleDateString('es-PR',{weekday:'short',day:'numeric',month:'short'}):'')+' · '+h.options[h.selectedIndex].text;
+      var wd=dt?dt.getDay():0, late=(wd===5||wd===6);document.getElementById('r-hint').textContent='Horario: '+(late?'viernes y sábado de 11:00 AM a 12:00 AM.':'domingo a jueves de 11:00 AM a 9:00 PM.');}
+    f.addEventListener('click',function(){setTimeout(sum,0);}); fe.addEventListener('change',sum); document.getElementById('r-hora').addEventListener('change',sum); sum();
+    f.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('r-err');er.textContent='';
+      var nm=document.getElementById('r-nombre').value.trim(), tel=document.getElementById('r-tel').value;
+      if(!nm){er.textContent='Escribe tu nombre.';document.getElementById('r-nombre').focus();return;}
+      if(tel.replace(/\D/g,'').length<10){er.textContent='Escribe un teléfono de 10 dígitos para confirmarte.';document.getElementById('r-tel').focus();return;}
+      var area=vals('f-res','rarea')[0]||'', pax=vals('f-res','rpax')[0]||'4', btn=document.getElementById('r-send'); btn.disabled=true;
+      fetch(API+'/api/reservations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,phone:tel,party_size:parseInt(pax,10)||8,date:fe.value,time:document.getElementById('r-hora').value,area:area==='Donde haya espacio'?'':area,note:(pax==='8+'?'Grupo de 8 o más. ':'')+document.getElementById('r-nota').value})})
+        .then(function(r){return r.json().then(function(x){if(!r.ok)throw new Error(x.error||'No pudimos guardar la reservación.');return x;});})
+        .then(function(x){var rv=x.reservation;f.hidden=true;var dn=document.getElementById('r-done');dn.hidden=false;
+          dn.innerHTML='<div class="ok" aria-hidden="true">✓</div><div class="cd">#'+rv.code+'</div><p>¡Recibimos tu reservación, '+esc(nm.split(' ')[0])+'! '+rv.party_size+' personas · '+document.getElementById('r-sum').textContent.split(' · ').slice(1).join(' · ')+'. Te confirmamos por WhatsApp.</p><a class="btn grad" href="#parrilla">Volver al inicio</a>';
+          try{localStorage.setItem('pb-me',JSON.stringify({n:nm,t:tel}));}catch(z){}})
+        .catch(function(x){er.innerHTML=x.message+' <a style="color:#fff" href="https://wa.me/19392312872?text='+encodeURIComponent('Hola, quiero reservar mesa para '+pax+' personas el '+fe.value+' a las '+document.getElementById('r-hora').value+'. Nombre: '+nm)+'">Reservar por WhatsApp</a>';})
+        .then(function(){btn.disabled=false;});
+    });
+  })();
+
 
   loadMe();
   document.getElementById('o-redeem').addEventListener('change',orderLink);
@@ -1334,15 +1392,15 @@ body.onform .cartbtn,body.onform .wa{display:none}
     if(vw&&vw.hidden){location.hash=vw.id; setTimeout(function(){t.scrollIntoView({block:'start'});},80);} else t.scrollIntoView({block:'start'});}
   window.goTo=goTo;
   /* views */
-  var views={'parrilla':document.getElementById('parrilla'),'catering':document.getElementById('catering'),'salon':document.getElementById('salon'),'club-brava':document.getElementById('club-brava'),'cuenta':document.getElementById('cuenta')};
+  var views={'parrilla':document.getElementById('parrilla'),'catering':document.getElementById('catering'),'salon':document.getElementById('salon'),'club-brava':document.getElementById('club-brava'),'cuenta':document.getElementById('cuenta'),'reservar':document.getElementById('reservar')};
   var current='parrilla';
   function show(){
     var h=(location.hash||'').slice(1); current=views[h]?h:'parrilla';
     Object.keys(views).forEach(function(k){views[k].hidden=k!==current;});
-    document.body.classList.toggle('club',current==='club-brava'); document.body.classList.toggle('onform',current==='catering'||current==='salon'||current==='cuenta'); if(current==='cuenta'&&window.renderAcct)window.renderAcct();
+    document.body.classList.toggle('club',current==='club-brava'); document.body.classList.toggle('onform',current==='catering'||current==='salon'||current==='cuenta'||current==='reservar'); if(current==='cuenta'&&window.renderAcct)window.renderAcct();
     var sw=current==='club-brava'?'club-brava':'parrilla'; document.querySelectorAll('.switch a').forEach(function(a){a.dataset.view===sw?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
     document.querySelector('.links').style.visibility=current==='club-brava'?'hidden':'visible';
-    document.title={'club-brava':'Club Brava Restaurant · Chef Lando Aponte','catering':'Catering · La Parrilla Brava','salon':'Salón de eventos · La Parrilla Brava','cuenta':'Mi cuenta · La Parrilla Brava'}[current]||'La Parrilla Brava · Lechonera en Naguabo';
+    document.title={'club-brava':'Club Brava Restaurant · Chef Lando Aponte','catering':'Catering · La Parrilla Brava','salon':'Salón de eventos · La Parrilla Brava','cuenta':'Mi cuenta · La Parrilla Brava','reservar':'Reservar mesa · La Parrilla Brava'}[current]||'La Parrilla Brava · Lechonera en Naguabo';
     window.scrollTo(0,0); setTimeout(function(){window.scrollTo(0,0);},0);
   }
   window.addEventListener('hashchange',show); show();
