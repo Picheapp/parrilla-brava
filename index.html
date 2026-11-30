@@ -546,13 +546,52 @@ body.onform .cartbtn,body.onform .wa{display:none}
 .co-pts b{font-family:var(--head);font-weight:900;font-size:24px;color:var(--yellow)}
 .co-err{color:#FCA5A5;font-weight:600;font-size:14px;min-height:0}
 .co-err:not(:empty){margin-bottom:8px}
-.co-go{min-height:58px!important;font-size:18px}
+.co-go{min-height:58px!important;font-size:18px;color:#fff!important}
 .co-go[disabled]{opacity:.6}
 .done-v{text-align:center;padding:26px 6px}
 .done-v .ok{width:84px;height:84px;border-radius:50%;background:var(--grad);display:grid;place-items:center;margin:0 auto 14px;font-size:40px}
 .done-v .cd{font-family:var(--head);font-weight:900;font-size:58px;line-height:1;background:linear-gradient(100deg,#fff,#8FB0FF 50%,#A06BFF);-webkit-background-clip:text;color:transparent}
 .done-v p{color:#D6D6DE;margin:8px 0 18px}
 .done-v .btn{width:100%;margin-top:10px;min-height:54px}
+
+/* account */
+.acct-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--s2);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.acct-btn svg{width:18px;height:18px}
+.acct{max-width:860px;margin:0 auto 70px;display:grid;gap:16px}
+.auth{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:14px}
+.auth .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.auth .seg button{font-family:var(--body);font-size:16px;font-weight:800;min-height:52px;border-radius:14px}
+.auth input{min-height:56px;font-size:18px}
+.auth .pin{letter-spacing:14px;text-align:center;font-size:28px;font-weight:800}
+.auth .err{color:#FCA5A5;font-weight:600;min-height:20px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.perks div{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.perks b{display:block;font-family:var(--head);font-weight:900;font-style:italic;text-transform:uppercase;font-size:30px;color:var(--yellow);line-height:1}
+.perks span{color:var(--mute);font-size:14px}
+.pcard-big{position:relative;overflow:hidden;border-radius:24px;padding:28px;background:radial-gradient(70% 90% at 0% 0%,rgba(30,91,255,.5),transparent 60%),radial-gradient(60% 80% at 100% 100%,rgba(123,47,247,.55),transparent 60%),#0C0C14;border:1px solid rgba(255,255,255,.14)}
+.pcard-big small{color:#D6D6DE;font-weight:600}
+.pcard-big .pts{font-family:var(--head);font-weight:900;font-size:clamp(64px,12vw,110px);line-height:.9;color:var(--yellow)}
+.pcard-big .pts span{font-size:.35em;color:#fff;margin-left:8px}
+.prog{height:14px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:18px 0 8px}
+.prog b{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFD21A,#fff)}
+.pcard-big .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stats small{color:var(--mute);font-weight:600;font-size:13px}.stats b{display:block;font-family:var(--head);font-weight:900;font-size:30px;line-height:1.05}
+.hist{display:grid;gap:10px}
+.horder{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center}
+.horder .c{font-family:var(--head);font-weight:900;font-size:26px}
+.horder .it{color:#D6D6DE;font-size:14px;grid-column:1/-1}
+.horder .t{font-family:var(--head);font-weight:900;font-size:24px;color:var(--yellow);text-align:right}
+.horder .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.horder .acts .btn{min-height:42px;font-size:14px;padding:0 16px}
+.st-pill{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;font-family:var(--body);font-size:12px;font-weight:800;vertical-align:middle;background:var(--s3)}
+.st-pill.nuevo{background:rgba(255,210,26,.18);color:#FFD21A}.st-pill.preparando{background:rgba(245,158,11,.2);color:#FCD34D}.st-pill.listo{background:rgba(34,197,94,.2);color:#86EFAC}.st-pill.cancelado{background:rgba(239,68,68,.18);color:#FCA5A5}
+.co-redeem label{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:2px solid rgba(255,210,26,.5);background:rgba(255,210,26,.08);font-weight:700;cursor:pointer;margin:4px 0 10px}
+.co-redeem input{width:22px;height:22px;accent-color:#7B2FF7;min-height:0}
+.co-acct{font-size:14px;color:var(--mute);margin:0 0 10px}.co-acct a{color:#fff;font-weight:700}
+.co-acct:empty{display:none}
+@media (max-width:760px){.acct-btn span{display:none}.perks,.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.perks b{font-size:22px}.perks span,.stats small{font-size:12px}.stats b{font-size:22px}.pcard-big{padding:22px}.auth{padding:20px}}
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.btn,.combo,.card{transition:none}}
 
@@ -651,6 +690,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     </nav>
     <a class="mark" href="#parrilla" aria-label="Inicio, La Parrilla Brava"><img src="img/logo.png" alt="Lechonera La Parrilla Brava"></a>
     <div class="right">
+      <a class="acct-btn" href="#cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-user"/></svg><span id="acct-lbl">Mi cuenta</span></a>
       <nav class="switch" aria-label="Restaurantes">
         <a href="#parrilla" data-view="parrilla">Parrilla Brava</a>
         <a href="#club-brava" data-view="club-brava">Club Brava</a>
@@ -889,6 +929,17 @@ body.onform .cartbtn,body.onform .wa{display:none}
   </div>
 </main>
 
+
+<!-- ============ MI CUENTA ============ -->
+<main id="cuenta" class="view fpage" hidden>
+  <div class="fp-hero"><div class="wrap">
+    <a class="back" href="#parrilla">← Volver al inicio</a>
+    <h1>Mi cuenta</h1>
+    <p id="acct-sub">Gana 10 puntos por cada $1. Con 500 puntos tienes $5 de descuento.</p>
+  </div></div>
+  <div class="wrap acct" id="acct"></div>
+</main>
+
 <!-- ============ CLUB BRAVA ============ -->
 <main id="club-brava" class="view" hidden>
   <div class="c-hero">
@@ -958,8 +1009,8 @@ body.onform .cartbtn,body.onform .wa{display:none}
 <nav class="dock" aria-label="Acciones rápidas">
   <button type="button" data-go="menu" data-go-club="c-carta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-menu"/></svg>Menú</button>
   <button type="button" class="main" data-cart><span class="badge" data-n="0">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-bag"/></svg>Ordenar</button>
+  <a href="#cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-user"/></svg>Cuenta</a>
   <a href="https://wa.me/19392312872?text=Hola%2C%20quiero%20hacer%20un%20pedido"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
-  <a href="tel:+17876903922"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
 </nav>
 
 <button class="cartbtn" type="button" data-cart aria-label="Ver tu orden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-bag"/></svg>Ordenar <span class="badge" data-n="0">0</span></button>
@@ -988,7 +1039,9 @@ body.onform .cartbtn,body.onform .wa{display:none}
           <div class="field"><label for="o-tel">Teléfono</label><input id="o-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="787-000-0000"></div>
         </div>
         <div class="field"><label for="o-nota">Nota para la cocina <span style="color:var(--mute);font-weight:500">(opcional)</span></label><input id="o-nota" type="text" placeholder="Ej. sin cebolla, salsa aparte"></div>
+        <div class="co-redeem" id="co-redeem" hidden><label><input type="checkbox" id="o-redeem"><span id="redeem-lbl"></span></label></div>
         <div class="co-pts" id="co-pts"></div>
+        <p class="co-acct" id="co-acct"></p>
         <div class="co-err" id="co-err" role="alert"></div>
         <div class="total"><span>Total</span><b id="cart-total">$0</b></div>
         <button class="btn grad co-go" id="o-send" type="submit">Enviar orden</button>
@@ -1005,6 +1058,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 7 7l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
 </svg>
 
@@ -1136,13 +1190,77 @@ body.onform .cartbtn,body.onform .wa{display:none}
     orderLink();
   }
   var API='https://parrillabrava.ample.run', cfg={open:true,pointsPerDollar:10};
+  /* ---------- cuenta del cliente ---------- */
+  var acct=null, me=null, authMode='login', needCode=false;
+  try{acct=JSON.parse(localStorage.getItem('pb-acct')||'null');}catch(e){}
+  function fmtPhone(p){p=String(p||'');return p.length===10?p.slice(0,3)+'-'+p.slice(3,6)+'-'+p.slice(6):p;}
+  function setAcct(a){acct=a;try{a?localStorage.setItem('pb-acct',JSON.stringify(a)):localStorage.removeItem('pb-acct');}catch(e){}document.getElementById('acct-lbl').textContent=a?a.name.split(' ')[0]:'Mi cuenta';}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function loadMe(){if(!acct){me=null;return Promise.resolve();}
+    return fetch(API+'/api/account/me',{headers:{Authorization:'Bearer '+acct.token}}).then(function(r){if(r.status===401){setAcct(null);me=null;throw 0;}return r.json();})
+      .then(function(d){me=d;orderLink();if(location.hash==='#cuenta')renderAcct();}).catch(function(){});}
+  var ST={nuevo:'Recibida',preparando:'Preparando',listo:'Lista',completado:'Entregada',cancelado:'Cancelada'};
+  function renderAcct(){var el=document.getElementById('acct');
+    if(!acct){
+      el.innerHTML='<div class="perks"><div><b>10 pts</b><span>por cada $1</span></div><div><b>$5</b><span>con 500 puntos</span></div><div><b>1 toque</b><span>para repetir tu orden</span></div></div>'+
+      '<form class="auth" id="auth" novalidate><div class="seg" role="group" aria-label="Entrar o crear cuenta"><button type="button" data-mode="login" aria-pressed="'+(authMode==='login')+'">Entrar</button><button type="button" data-mode="register" aria-pressed="'+(authMode==='register')+'">Crear cuenta</button></div>'+
+      (authMode==='register'?'<div class="field"><label for="a-name">Nombre</label><input id="a-name" type="text" autocomplete="name" placeholder="Tu nombre"></div>':'')+
+      '<div class="field"><label for="a-tel">Teléfono</label><input id="a-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="787-000-0000" value="'+esc(v('o-tel'))+'"></div>'+
+      '<div class="field"><label for="a-pin">'+(authMode==='register'?'Crea un PIN de 4 números':'Tu PIN de 4 números')+'</label><input id="a-pin" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="'+(authMode==='register'?'new-password':'current-password')+'"></div>'+
+      (authMode==='register'&&needCode?'<div class="field"><label for="a-code">Número de una orden tuya</label><input id="a-code" type="text" placeholder="Ej. W3MT" maxlength="6" style="text-transform:uppercase"><p class="hint" style="margin:6px 0 0">Ese teléfono ya tiene órdenes. Lo pedimos para que nadie más reclame tus puntos.</p></div>':'')+
+      '<div class="err" id="a-err" role="alert"></div><button class="btn grad" type="submit" style="min-height:58px;font-size:18px">'+(authMode==='register'?'Crear mi cuenta':'Entrar')+'</button></form>';
+      return;}
+    if(!me){el.innerHTML='<p class="sub" style="text-align:center">Cargando tu cuenta…</p>';loadMe();return;}
+    var r=me.rules, nxt=r.redeemPoints-(me.points%r.redeemPoints), rewards=Math.floor(me.points/r.redeemPoints), pct=Math.min(100,(me.points%r.redeemPoints)/r.redeemPoints*100);
+    var spent=me.orders.filter(function(o){return o.status!=='cancelado';}).reduce(function(a,o){return a+(o.total!=null?o.total:o.subtotal);},0);
+    el.innerHTML='<div class="pcard-big"><small>Hola '+esc(me.name.split(' ')[0])+', tienes</small><div class="pts">'+me.points.toLocaleString('es-PR')+'<span>puntos Brava</span></div>'+
+      '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+r.redeemPoints+'" aria-valuenow="'+(me.points%r.redeemPoints)+'"><b style="width:'+(rewards?100:pct)+'%"></b></div>'+
+      '<div style="color:#D6D6DE;font-weight:600">'+(rewards?'¡Tienes '+rewards+' descuento'+(rewards>1?'s':'')+' de $'+r.redeemValue+' listo'+(rewards>1?'s':'')+'! Úsalo al ordenar.':'Te faltan <b style="color:#fff">'+nxt.toLocaleString('es-PR')+' puntos</b> para $'+r.redeemValue+' de descuento.')+'</div>'+
+      '<div class="row"><span style="color:#D6D6DE;font-size:14px">'+fmtPhone(me.phone)+'</span><button class="btn grad" type="button" data-go="menu">Ordenar ahora</button></div></div>'+
+      '<div class="stats"><div><small>Órdenes</small><b>'+me.orders.filter(function(o){return o.status!=='cancelado';}).length+'</b></div><div><small>Puntos ganados</small><b>'+me.earned.toLocaleString('es-PR')+'</b></div><div><small>Ahorrado</small><b>$'+(Math.floor(me.redeemedTotal/r.redeemPoints)*r.redeemValue)+'</b></div></div>'+
+      '<h2 class="subh" style="margin:10px 0 0">Mis órdenes</h2><div class="hist">'+(me.orders.length?me.orders.map(function(o,k){var act=['nuevo','preparando','listo'].indexOf(o.status)>-1;
+        return '<article class="horder"><div><span class="c">#'+esc(o.code)+'</span><span class="st-pill '+o.status+'">'+ST[o.status]+'</span><div class="hint" style="margin:2px 0 0">'+new Date(o.created_at).toLocaleString('es-PR',{dateStyle:'medium',timeStyle:'short'})+(o.points&&o.status!=='cancelado'?' · +'+o.points+' pts':'')+'</div></div><span class="t">'+money(o.total!=null?o.total:o.subtotal)+'</span>'+
+        '<div class="it">'+o.items.map(function(i){return i.q+'× '+esc(i.n);}).join(' · ')+'</div><div class="acts">'+(act?'<a class="btn grad" href="'+API+'/p/'+o.code+'">Seguir orden</a>':'')+'<button class="btn" type="button" data-repeat="'+k+'">Repetir orden</button></div></article>';}).join(''):'<p class="sub">Todavía no tienes órdenes. Tu primera orden ya empieza a sumar puntos.</p>')+'</div>'+
+      '<p style="text-align:center;margin-top:10px"><button class="btn ghost" type="button" id="logout">Salir de mi cuenta</button></p>';
+  }
+  window.renderAcct=renderAcct;
+  document.addEventListener('click',function(e){
+    var md=e.target.closest('[data-mode]'); if(md){authMode=md.dataset.mode;needCode=false;renderAcct();return;}
+    if(e.target.closest('#logout')){setAcct(null);me=null;renderAcct();orderLink();return;}
+    var rp=e.target.closest('[data-repeat]'); if(rp&&me){me.orders[+rp.dataset.repeat].items.forEach(function(i){var f=cart.filter(function(c){return c.n===i.n;})[0];if(f)f.q+=i.q;else cart.push({n:i.n,p:i.p,q:i.q});});save();render();toast('Orden añadida al carrito');openCart();}
+  });
+  document.addEventListener('submit',function(e){if(e.target.id!=='auth')return;e.preventDefault();
+    var er=document.getElementById('a-err'); er.textContent='';
+    var body={phone:document.getElementById('a-tel').value,pin:document.getElementById('a-pin').value};
+    if(authMode==='register'){body.name=(document.getElementById('a-name')||{}).value;var c=document.getElementById('a-code');if(c)body.code=c.value;}
+    if(String(body.phone).replace(/\D/g,'').length<10){er.textContent='Escribe tu teléfono de 10 dígitos.';return;}
+    if(!/^\d{4}$/.test(body.pin)){er.textContent='El PIN tiene 4 números.';return;}
+    fetch(API+'/api/account/'+authMode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(d){d._s=r.status;return d;});})
+      .then(function(d){
+        if(d.token){setAcct({token:d.token,name:d.name});me=null;renderAcct();toast(authMode==='register'?'¡Cuenta creada!':'¡Bienvenido!');return;}
+        if(d.needCode&&!needCode){needCode=true;var keep={n:body.name,t:body.phone,p:body.pin};renderAcct();document.getElementById('a-name').value=keep.n||'';document.getElementById('a-tel').value=keep.t;document.getElementById('a-pin').value=keep.p;}
+        if(d.noAccount){authMode='register';var t=body.phone;renderAcct();document.getElementById('a-tel').value=t;}
+        document.getElementById('a-err').textContent=d.error||'No pudimos entrar.';})
+      .catch(function(){er.textContent='No hay conexión. Intenta otra vez.';});
+  });
+  if(acct)setAcct(acct);
+
+  loadMe();
+  document.getElementById('o-redeem').addEventListener('change',orderLink);
   fetch(API+'/api/config').then(function(r){return r.json();}).then(function(c){cfg=c;orderLink();}).catch(function(){});
-  try{var me=JSON.parse(localStorage.getItem('pb-me')||'{}');if(me.n)document.getElementById('o-nombre').value=me.n;if(me.t)document.getElementById('o-tel').value=me.t;}catch(e){}
+  try{var mp=JSON.parse(localStorage.getItem('pb-me')||'{}');if(mp.n)document.getElementById('o-nombre').value=mp.n;if(mp.t)document.getElementById('o-tel').value=mp.t;}catch(e){}
   function orderLink(){
     var del=(vals('cart','entrega')[0]||'').indexOf('Delivery')>-1, prog=(vals('cart','cuando')[0]||'').indexOf('Programar')>-1;
     document.getElementById('addr-f').hidden=!del; document.getElementById('when-f').hidden=!prog;
     document.getElementById('closed').hidden=cfg.open!==false; document.getElementById('o-send').disabled=cfg.open===false;
-    var pts=Math.floor(total()*(cfg.pointsPerDollar||0));
+    var rr=document.getElementById('co-redeem'), canR=!!(me&&me.points>=me.rules.redeemPoints&&total()>0);
+    rr.hidden=!canR; if(canR)document.getElementById('redeem-lbl').textContent='Usar '+me.rules.redeemPoints+' puntos: -$'+me.rules.redeemValue+' (tienes '+me.points.toLocaleString('es-PR')+')';
+    var disc=canR&&document.getElementById('o-redeem').checked?Math.min(me.rules.redeemValue,total()):0;
+    document.getElementById('cart-total').textContent=money(total()-disc);
+    document.getElementById('co-acct').innerHTML=acct?'Ordenando como <b style="color:#fff">'+acct.name+'</b>. <a href="#cuenta" data-close>Ver mi cuenta</a>':'Tus puntos se guardan con tu teléfono. <a href="#cuenta" data-close>Crea tu cuenta</a> para verlos y canjearlos.';
+    var tel=document.getElementById('o-tel'); if(me){tel.value=fmtPhone(me.phone);tel.readOnly=true;if(!document.getElementById('o-nombre').value)document.getElementById('o-nombre').value=me.name;}else tel.readOnly=false;
+    var pts=Math.floor((total()-disc)*(cfg.pointsPerDollar||0));
     document.getElementById('co-pts').innerHTML=pts?'<b>+'+pts.toLocaleString('es-PR')+'</b> puntos Brava con esta orden':'';
   }
   function waText(){var del=(vals('cart','entrega')[0]||'').indexOf('Delivery')>-1;
@@ -1158,12 +1276,13 @@ body.onform .cartbtn,body.onform .wa{display:none}
     var hr=v('o-hora'), pickup=prog?('A las '+new Date('2000-01-01T'+hr).toLocaleTimeString('es-PR',{hour:'numeric',minute:'2-digit'})):'Lo antes posible';
     var btn=document.getElementById('o-send'); btn.disabled=true; btn.textContent='Enviando…';
     try{localStorage.setItem('pb-me',JSON.stringify({n:v('o-nombre'),t:v('o-tel')}));}catch(x){}
-    fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart,name:v('o-nombre'),phone:v('o-tel'),type:del?'delivery':'pickup',address:v('o-dir'),note:v('o-nota'),pickup:pickup})})
+    var hd={'Content-Type':'application/json'};if(acct)hd.Authorization='Bearer '+acct.token;
+    fetch(API+'/api/orders',{method:'POST',headers:hd,body:JSON.stringify({items:cart,name:v('o-nombre'),phone:v('o-tel'),type:del?'delivery':'pickup',address:v('o-dir'),note:v('o-nota'),pickup:pickup,redeem:!!(acct&&document.getElementById('o-redeem').checked&&!document.getElementById('co-redeem').hidden)})})
     .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'No pudimos enviar la orden.');return d;});})
-    .then(function(d){var o=d.order;cart=[];save();render();
+    .then(function(d){var o=d.order;cart=[];save();render();document.getElementById('o-redeem').checked=false;if(acct)loadMe();
       try{var h=JSON.parse(localStorage.getItem('pb-orders')||'[]');h.unshift(o.code);localStorage.setItem('pb-orders',JSON.stringify(h.slice(0,10)));}catch(x){}
       document.getElementById('cart-foot').hidden=true;
-      document.getElementById('cart-body').innerHTML='<div class="done-v"><div class="ok" aria-hidden="true">✓</div><div class="cd">#'+o.code+'</div><p>¡Recibimos tu orden, '+o.name+'! Estará lista en unos '+d.prepMinutes+' minutos. Ganaste <b style="color:var(--yellow)">'+o.points.toLocaleString('es-PR')+' puntos</b>.</p><a class="btn grad" href="'+API+'/p/'+o.code+'">Seguir mi orden</a><button class="btn ghost" type="button" data-close>Cerrar</button></div>';
+      document.getElementById('cart-body').innerHTML='<div class="done-v"><div class="ok" aria-hidden="true">✓</div><div class="cd">#'+o.code+'</div><p>¡Recibimos tu orden, '+o.name+'! Estará lista en unos '+d.prepMinutes+' minutos. Total: '+money(o.total)+'. Ganaste <b style="color:var(--yellow)">'+o.points.toLocaleString('es-PR')+' puntos</b>.</p><a class="btn grad" href="'+API+'/p/'+o.code+'">Seguir mi orden</a><button class="btn ghost" type="button" data-close>Cerrar</button></div>';
     })
     .catch(function(x){err.innerHTML=x.message+' <a href="https://wa.me/19392312872?text='+encodeURIComponent(waText())+'" style="color:#fff">Enviarla por WhatsApp</a>';})
     .then(function(){btn.disabled=false;btn.textContent='Enviar orden';orderLink();});
@@ -1215,15 +1334,15 @@ body.onform .cartbtn,body.onform .wa{display:none}
     if(vw&&vw.hidden){location.hash=vw.id; setTimeout(function(){t.scrollIntoView({block:'start'});},80);} else t.scrollIntoView({block:'start'});}
   window.goTo=goTo;
   /* views */
-  var views={'parrilla':document.getElementById('parrilla'),'catering':document.getElementById('catering'),'salon':document.getElementById('salon'),'club-brava':document.getElementById('club-brava')};
+  var views={'parrilla':document.getElementById('parrilla'),'catering':document.getElementById('catering'),'salon':document.getElementById('salon'),'club-brava':document.getElementById('club-brava'),'cuenta':document.getElementById('cuenta')};
   var current='parrilla';
   function show(){
     var h=(location.hash||'').slice(1); current=views[h]?h:'parrilla';
     Object.keys(views).forEach(function(k){views[k].hidden=k!==current;});
-    document.body.classList.toggle('club',current==='club-brava'); document.body.classList.toggle('onform',current==='catering'||current==='salon');
+    document.body.classList.toggle('club',current==='club-brava'); document.body.classList.toggle('onform',current==='catering'||current==='salon'||current==='cuenta'); if(current==='cuenta'&&window.renderAcct)window.renderAcct();
     var sw=current==='club-brava'?'club-brava':'parrilla'; document.querySelectorAll('.switch a').forEach(function(a){a.dataset.view===sw?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
     document.querySelector('.links').style.visibility=current==='club-brava'?'hidden':'visible';
-    document.title={'club-brava':'Club Brava Restaurant · Chef Lando Aponte','catering':'Catering · La Parrilla Brava','salon':'Salón de eventos · La Parrilla Brava'}[current]||'La Parrilla Brava · Lechonera en Naguabo';
+    document.title={'club-brava':'Club Brava Restaurant · Chef Lando Aponte','catering':'Catering · La Parrilla Brava','salon':'Salón de eventos · La Parrilla Brava','cuenta':'Mi cuenta · La Parrilla Brava'}[current]||'La Parrilla Brava · Lechonera en Naguabo';
     window.scrollTo(0,0); setTimeout(function(){window.scrollTo(0,0);},0);
   }
   window.addEventListener('hashchange',show); show();
