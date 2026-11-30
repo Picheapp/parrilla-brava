@@ -14,7 +14,7 @@
 <meta property="og:locale" content="es_PR">
 <meta property="og:url" content="https://parrilla-brava-ten.vercel.app/">
 <meta property="og:title" content="La Parrilla Brava y Club Brava · Los duros de la 31">
-<meta property="og:description" content="Lechón asado del país, almuerzos, catering de 10 a 50 personas y salón de eventos en Carr. 31, Naguabo. Ordena por WhatsApp.">
+<meta property="og:description" content="Lechón asado del país, almuerzos, catering de 10 a 500 personas y salón de eventos en Carr. 31, Naguabo. Ordena por WhatsApp.">
 <meta property="og:image" content="https://parrilla-brava-ten.vercel.app/og.jpg">
 <meta property="og:image:secure_url" content="https://parrilla-brava-ten.vercel.app/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -310,6 +310,7 @@ footer a{color:var(--text)}
 .sheet .field{margin-bottom:12px}
 .sheet .field[hidden]{display:none}
 .sheet .btn.grad{width:100%}
+.pick.pkl{grid-template-columns:1fr 1fr}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:70;background:#fff;color:#000;font-weight:700;padding:12px 18px;border-radius:999px;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .dock .main{position:relative}
@@ -466,8 +467,9 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
 .step legend~*{clear:both}
 .step-sub{color:var(--mute);margin:-8px 0 14px;font-size:14px}
 .seg.big{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.paxexact{margin-top:14px;max-width:320px}.paxexact input{font-size:22px;font-weight:700}
 .seg.big button{min-height:76px;font-size:30px;border-radius:16px;padding:0 6px;min-width:0}
-.seg.big button:last-child{font-size:18px;line-height:1.05}
+#f-salon .seg.big button:last-child{font-size:18px;line-height:1.05}
 .seg.big.words{grid-template-columns:repeat(3,1fr)}
 .seg.big.words button{font-family:var(--body);font-size:17px;font-weight:700;min-height:62px}
 .seg.big.words button:last-child{font-size:17px}
@@ -782,7 +784,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
         <li>Asamos tu pavo o pernil <b>$2.50 lb</b></li>
         <li>Cuajito de temporada</li>
         <li>Almuerzos desde <b>$12</b></li>
-        <li>Catering de 10 a 50 personas</li>
+        <li>Catering de 10 a 500 personas</li>
         <li>Alquila nuestro salón de eventos</li>
         <li>Delivery y carry out</li>
       </ul>
@@ -792,7 +794,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
         <li>Asamos tu pavo o pernil <b>$2.50 lb</b></li>
         <li>Cuajito de temporada</li>
         <li>Almuerzos desde <b>$12</b></li>
-        <li>Catering de 10 a 50 personas</li>
+        <li>Catering de 10 a 500 personas</li>
         <li>Alquila nuestro salón de eventos</li>
         <li>Delivery y carry out</li>
       </ul>
@@ -868,7 +870,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     <div class="wrap">
       <div class="head-row"><div><h2 class="big" data-t="Eventos">Eventos</h2><p class="sub">Catering para tu actividad o alquila nuestro salón. Cada uno tiene su formulario.</p></div></div>
       <div class="ev-grid">
-        <a class="ev" href="#catering"><img src="img/m/paella.jpg" alt="" loading="lazy"><div class="in"><h3>Catering</h3><p>De 10 a 50 personas. Lechonera, parrilladas, paellas y estaciones.</p><span class="btn grad">Cotizar catering</span></div></a>
+        <a class="ev" href="#catering"><img src="img/m/paella.jpg" alt="" loading="lazy"><div class="in"><h3>Catering</h3><p>De 10 a 500 personas. Lechonera, parrilladas, paellas y estaciones.</p><span class="btn grad">Cotizar catering</span></div></a>
         <a class="ev" href="#salon"><img src="img/m/salon-interior.jpg" alt="" loading="lazy"><div class="in"><h3>Salón de eventos</h3><p>Escoge el área: salón, barra y lounge o terraza.</p><span class="btn grad">Reservar el salón</span></div></a>
       </div>
     </div>
@@ -913,8 +915,9 @@ body.onform .cartbtn,body.onform .wa{display:none}
   </div></div>
   <div class="wrap">
     <form class="fp" id="f-cater" onsubmit="return false" aria-label="Pedir cotización de catering">
-      <fieldset class="step"><legend id="l-pax"><span>1</span>¿Cuántas personas?</legend>
-        <div class="seg big" role="group" aria-labelledby="l-pax" data-name="pax" data-single><button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="true">20</button><button type="button" aria-pressed="false">30</button><button type="button" aria-pressed="false">40</button><button type="button" aria-pressed="false">50</button><button type="button" aria-pressed="false">Más de 50</button></div>
+      <fieldset class="step"><legend id="l-pax"><span>1</span>¿Cuántas personas?</legend><p class="step-sub">De 10 a 500 personas. Toca una cantidad o escribe el número exacto.</p>
+        <div class="seg big" role="group" aria-labelledby="l-pax" data-name="pax" data-single><button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="true">25</button><button type="button" aria-pressed="false">50</button><button type="button" aria-pressed="false">100</button><button type="button" aria-pressed="false">250</button><button type="button" aria-pressed="false">500</button></div>
+        <div class="field paxexact"><label for="c-pax">Número exacto de personas</label><input id="c-pax" type="number" inputmode="numeric" min="10" max="500" step="1" placeholder="Ej. 85"></div>
       </fieldset>
       <fieldset class="step"><legend id="l-menu"><span>2</span>¿Qué quieres servir?</legend>
         <p class="step-sub">Puedes escoger más de uno.</p>
@@ -1099,6 +1102,11 @@ body.onform .cartbtn,body.onform .wa{display:none}
 
 <button class="cartbtn" type="button" data-cart aria-label="Ver tu orden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-bag"/></svg>Ordenar <span class="badge" data-n="0">0</span></button>
 
+<div class="sheet" id="pickc" hidden role="dialog" aria-modal="true" aria-labelledby="pk-t"><div class="bd" data-pkclose></div><div class="pn">
+<header><h2 id="pk-t">Almuerzo</h2><button class="x" type="button" data-pkclose aria-label="Cerrar">✕</button></header>
+<div class="body"><p class="sub" id="pk-s" style="margin:0 0 16px"></p><p style="font-weight:700;margin:0 0 10px">Escoge tu complemento</p><div class="pick chipsbig pkl" id="pk-l" role="group" aria-label="Complemento" data-single></div><p class="err" id="pk-e" role="alert" style="color:#FF8A8A;font-weight:600;min-height:22px;margin-top:12px"></p></div>
+<footer><div class="total"><span>Precio</span><b id="pk-p">$0</b></div><button class="btn grad" type="button" id="pk-add">Agregar al pedido</button></footer>
+</div></div>
 <div class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-t" hidden>
   <div class="bd" data-close></div>
   <div class="pn">
@@ -1167,9 +1175,27 @@ body.onform .cartbtn,body.onform .wa{display:none}
       (c.hot?'<span class="flag">El más completo</span>':'')+
       thumbs+'<span class="k">Almuerzo #'+n+'</span><h3>'+c.t+'</h3><ul>'+
       c.items.map(function(x){var pr=x.indexOf('*')>-1;return '<li'+(pr?' class="pr"':'')+'>'+x.replace('*','')+'</li>';}).join('')+
-      '</ul><div class="foot"><span class="price">$'+c.p+'</span><button class="btn add sm" type="button" data-add="Almuerzo #'+n+' ('+desc+')" data-price="'+c.p+'" aria-label="Agregar almuerzo '+n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div></article>';
+      '</ul><div class="foot"><span class="price">$'+c.p+'</span><button class="btn add sm" type="button" '+(/1 (regular|premium)/.test(desc)?'data-combo="'+i+'"':'data-add="Almuerzo #'+n+' ('+desc+')" data-price="'+c.p+'"')+' aria-label="Agregar almuerzo '+n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div></article>';
   });
   box.innerHTML=html;
+  /* elegir complementos del almuerzo */
+  var REG=['Escabeches','Verduras hervidas','Guineos hervidos','Maduros','Ensalada fría'],PREM=['Batata','Morcilla','Pastel'];
+  var pk=document.getElementById('pickc'),pkC=null;
+  function pkOpen(i){pkC=i;var c=combos[i],n=i+1,prem=c.items.some(function(x){return x.indexOf('1 premium')===0;}),L=prem?PREM:REG;
+    document.getElementById('pk-t').textContent='Almuerzo #'+n;
+    document.getElementById('pk-s').textContent=c.items.map(function(x){return x.replace('*','');}).filter(function(x){return !/^1 /.test(x);}).join(' + ')+' + tu complemento '+(prem?'premium':'regular');
+    document.getElementById('pk-l').innerHTML=L.map(function(x){return '<button type="button" aria-pressed="false">'+x+'</button>';}).join('');
+    document.getElementById('pk-p').textContent='$'+c.p;document.getElementById('pk-e').textContent='';
+    pk.hidden=false;setTimeout(function(){var b=pk.querySelector('#pk-l button');if(b)b.focus();},50);}
+  function pkClose(){pk.hidden=true;}
+  document.getElementById('pk-l').addEventListener('click',function(){document.getElementById('pk-e').textContent='';});
+  pk.querySelectorAll('[data-pkclose]').forEach(function(b){b.addEventListener('click',pkClose);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pk.hidden)pkClose();});
+  document.getElementById('pk-add').addEventListener('click',function(){var sel=pk.querySelector('#pk-l [aria-pressed="true"]');
+    if(!sel){document.getElementById('pk-e').textContent='Escoge un complemento.';return;}
+    var c=combos[pkC],name='Almuerzo #'+(pkC+1)+' ('+c.items.map(function(x){x=x.replace('*','');return /^1 (regular|premium)/.test(x)?sel.textContent:x;}).join(', ')+')';
+    pkClose();window.__addItem(name,c.p);});
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-combo]');if(b){e.stopPropagation();pkOpen(+b.dataset.combo);}});
 
 
   /* club carta */
@@ -1230,10 +1256,11 @@ body.onform .cartbtn,body.onform .wa{display:none}
   });
   function vals(form,name){return [].map.call(document.querySelectorAll('#'+form+' [data-name="'+name+'"] [aria-pressed="true"]'),function(b){return b.textContent;});}
   function v(id){return (document.getElementById(id).value||'').trim();}
+  function paxVal(){var n=parseInt(v('c-pax'),10);if(n>0)return String(Math.min(Math.max(n,1),5000));return vals('f-cater','pax')[0]||'';}
   function fdate(d){if(!d)return 'por definir';var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
   function update(){
     var m='Hola, quiero cotizar un catering con La Parrilla Brava.\n'+
-      '- Personas: '+(vals('f-cater','pax')[0]||'')+'\n'+
+      '- Personas: '+paxVal()+'\n'+
       '- Menú: '+(vals('f-cater','menu').join(', ')||'por definir')+'\n'+
       (vals('f-cater','extras').length?'- Adicionales: '+vals('f-cater','extras').join(', ')+'\n':'')+
       '- Fecha: '+fdate(v('c-fecha'))+'\n'+
@@ -1248,13 +1275,17 @@ body.onform .cartbtn,body.onform .wa{display:none}
       '- Comida: '+v('s-comida')+
       (v('s-nombre')?'\n- Nombre: '+v('s-nombre'):'')+(v('s-tel')?'\n- Teléfono: '+v('s-tel'):'');
     document.getElementById('s-send').href='https://wa.me/19392312872?text='+encodeURIComponent(m2);
-    var pax=vals('f-cater','pax')[0]||''; document.getElementById('c-sum').textContent=(pax==='Más de 50'?'Más de 50':pax)+' personas'+(vals('f-cater','menu').length?' · '+vals('f-cater','menu').length+' menú':'');
+    var pax=paxVal(); document.getElementById('c-sum').textContent=pax+' personas'+(vals('f-cater','menu').length?' · '+vals('f-cater','menu').length+' menú':'');
     document.getElementById('s-sum').textContent=(vals('f-salon','area')[0]||'Escoge un área')+' · '+(vals('f-salon','spax')[0]||'')+' invitados';
   }
+  (function(){var px=document.getElementById('c-pax'),g=document.querySelector('#f-cater [data-name="pax"]');
+    px.addEventListener('input',function(){if(px.value)g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false');});});
+    g.addEventListener('click',function(e){if(e.target.closest('button')){px.value='';update();}});
+    px.addEventListener('blur',function(){var n=parseInt(px.value,10);if(n&&n<10)px.value=10;if(n>500)px.value=500;update();});})();
   document.querySelectorAll('#f-cater input,#f-salon input,#f-salon select').forEach(function(i){i.addEventListener('input',update);i.addEventListener('change',update);});
   update();
   function leadPost(body){try{var base=(/vercel\.app$|laparrillabrava/.test(location.hostname))?'':'https://parrillabrava.ample.run';fetch(base+'/api/catering',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){});}catch(e){}}
-  document.getElementById('c-send').addEventListener('click',function(){leadPost({kind:'catering',name:v('c-nombre'),phone:v('c-tel'),date:v('c-fecha'),place:v('c-pueblo'),guests:vals('f-cater','pax')[0]||'',menu:vals('f-cater','menu').concat(vals('f-cater','extras')).join(', ')});});
+  document.getElementById('c-send').addEventListener('click',function(){leadPost({kind:'catering',name:v('c-nombre'),phone:v('c-tel'),date:v('c-fecha'),place:v('c-pueblo'),guests:paxVal(),menu:vals('f-cater','menu').concat(vals('f-cater','extras')).join(', ')});});
   document.getElementById('s-send').addEventListener('click',function(){leadPost({kind:'salon',name:v('s-nombre'),phone:v('s-tel'),date:v('s-fecha'),time:v('s-hora'),place:vals('f-salon','area')[0]||'',guests:vals('f-salon','spax')[0]||'',menu:(vals('f-salon','tipo')[0]||'')+(v('s-comida')?' · Comida: '+v('s-comida'):'')});});
 
 
@@ -1266,6 +1297,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
   function count(){return cart.reduce(function(a,i){return a+i.q;},0);}
   function total(){return cart.reduce(function(a,i){return a+i.q*i.p;},0);}
   function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},1600);}
+  window.__addItem=function(n,p){add(n,p);};
   function add(name,price){var f=cart.filter(function(i){return i.n===name;})[0];if(f)f.q++;else cart.push({n:name,p:price,q:1});save();render();toast('Añadido: '+name.replace(/ \(.*/,''));}
   function render(){
     var c=count();
@@ -1491,13 +1523,15 @@ body.onform .cartbtn,body.onform .wa{display:none}
   var views={'parrilla':document.getElementById('parrilla'),'catering':document.getElementById('catering'),'salon':document.getElementById('salon'),'club-brava':document.getElementById('club-brava'),'cuenta':document.getElementById('cuenta'),'reservar':document.getElementById('reservar')};
   var current='parrilla';
   function show(){
-    var h=(location.hash||'').slice(1); current=views[h]?h:'parrilla';
+    var h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase(),AL={'ordenar':'menu','pedir':'menu','order':'menu','eventos-salon':'salon','evento':'salon','club':'club-brava','reservacion':'reservar','reservaciones':'reservar','mesa':'reservar','carta':'c-carta','especiales':'temporada'};
+    if(AL[h])h=AL[h]; var tgt=!views[h]&&h&&document.getElementById(h); var vw=tgt&&tgt.closest('.view');
+    current=views[h]?h:(vw?vw.id:'parrilla');
     Object.keys(views).forEach(function(k){views[k].hidden=k!==current;});
     document.body.classList.toggle('club',current==='club-brava'); document.body.classList.toggle('onform',current==='catering'||current==='salon'||current==='cuenta'||current==='reservar'); if(current==='cuenta'&&window.renderAcct)window.renderAcct();
     var sw=current==='club-brava'?'club-brava':'parrilla'; document.querySelectorAll('.switch a').forEach(function(a){a.dataset.view===sw?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
     document.querySelector('.links').style.visibility=current==='club-brava'?'hidden':'visible';
     document.title={'club-brava':'Club Brava Restaurant · Chef Lando Aponte','catering':'Catering · La Parrilla Brava','salon':'Salón de eventos · La Parrilla Brava','cuenta':'Mi cuenta · La Parrilla Brava','reservar':'Reservar mesa · La Parrilla Brava'}[current]||'La Parrilla Brava · Lechonera en Naguabo';
-    window.scrollTo(0,0); setTimeout(function(){window.scrollTo(0,0);},0);
+    if(tgt){setTimeout(function(){tgt.scrollIntoView({block:'start'});},60);} else {window.scrollTo(0,0); setTimeout(function(){window.scrollTo(0,0);},0);}
   }
   window.addEventListener('hashchange',show); show();
 
