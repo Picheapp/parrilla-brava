@@ -593,6 +593,21 @@ body.onform .cartbtn,body.onform .wa{display:none}
 .co-acct:empty{display:none}
 @media (max-width:760px){.acct-btn span{display:none}.perks,.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.perks b{font-size:22px}.perks span,.stats small{font-size:12px}.stats b{font-size:22px}.pcard-big{padding:22px}.auth{padding:20px}}
 .fp[hidden],.done-v[hidden]{display:none!important}
+
+.lvl{display:flex;gap:14px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:18px}
+.lvl-ic{width:64px;height:64px;border-radius:18px;background:var(--grad);display:grid;place-items:center;font-size:34px;flex:none}
+.lvl small,.pzc small{color:var(--mute);font-weight:600;font-size:13px}.lvl b{display:block;font-family:var(--head);font-weight:900;font-style:italic;text-transform:uppercase;font-size:32px;line-height:1}
+.prog.sm{height:10px;margin:8px 0 6px}
+.pzc{background:linear-gradient(160deg,rgba(255,210,26,.12),var(--s1) 60%);border:1px solid rgba(255,210,26,.3);border-radius:20px;padding:18px}
+.pzh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px}.pzh b{display:block;font-family:var(--head);font-weight:900;font-size:30px;color:var(--yellow);line-height:1}
+.stamps{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.stamp{aspect-ratio:1/1;border-radius:50%;border:2px dashed rgba(255,255,255,.22);display:grid;place-items:center;font-size:18px}
+.stamp.on{border:2px solid #FFD21A;background:rgba(255,210,26,.18)}
+.medals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.md{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;opacity:.5;filter:grayscale(1)}
+.md.on{opacity:1;filter:none;border-color:rgba(123,47,247,.6);background:linear-gradient(160deg,rgba(123,47,247,.22),var(--s1) 70%)}
+.md span{font-size:30px;display:block}.md b{display:block;font-size:14px;margin:4px 0 2px}.md small{color:var(--mute);font-size:12px}
+@media (max-width:760px){.medals{grid-template-columns:repeat(2,1fr)}.stamps{gap:4px}.stamp{font-size:13px}}
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.btn,.combo,.card{transition:none}}
 
@@ -1224,14 +1239,14 @@ body.onform .cartbtn,body.onform .wa{display:none}
   }
   var API=(/vercel\.app$|laparrillabrava/.test(location.hostname))?'':'https://parrillabrava.ample.run', TRACK='https://parrillabrava.ample.run', cfg={open:true,pointsPerDollar:10};
   /* ---------- cuenta del cliente ---------- */
-  var acct=null, me=null, authMode='login', needCode=false;
+  var acct=null, me=null, game=null, authMode='login', needCode=false;
   try{acct=JSON.parse(localStorage.getItem('pb-acct')||'null');}catch(e){}
   function fmtPhone(p){p=String(p||'');return p.length===10?p.slice(0,3)+'-'+p.slice(3,6)+'-'+p.slice(6):p;}
   function setAcct(a){acct=a;try{a?localStorage.setItem('pb-acct',JSON.stringify(a)):localStorage.removeItem('pb-acct');}catch(e){}document.getElementById('acct-lbl').textContent=a?a.name.split(' ')[0]:'Mi cuenta';}
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function loadMe(){if(!acct){me=null;return Promise.resolve();}
     return fetch(API+'/api/account/me',{headers:{Authorization:'Bearer '+acct.token}}).then(function(r){if(r.status===401){setAcct(null);me=null;throw 0;}return r.json();})
-      .then(function(d){me=d;orderLink();if(location.hash==='#cuenta')renderAcct();}).catch(function(){});}
+      .then(function(d){me=d;orderLink();return fetch(API+'/api/account/game',{headers:{Authorization:'Bearer '+acct.token}}).then(function(r){return r.json();}).then(function(g){game=g.game||null;});}).then(function(){if(location.hash==='#cuenta')renderAcct();}).catch(function(){});}
   var ST={nuevo:'Recibida',preparando:'Preparando',listo:'Lista',completado:'Entregada',cancelado:'Cancelada'};
   function renderAcct(){var el=document.getElementById('acct');
     if(!acct){
@@ -1251,11 +1266,21 @@ body.onform .cartbtn,body.onform .wa{display:none}
       '<div style="color:#D6D6DE;font-weight:600">'+(rewards?'¡Tienes '+rewards+' descuento'+(rewards>1?'s':'')+' de $'+r.redeemValue+' listo'+(rewards>1?'s':'')+'! Úsalo al ordenar.':'Te faltan <b style="color:#fff">'+nxt.toLocaleString('es-PR')+' puntos</b> para $'+r.redeemValue+' de descuento.')+'</div>'+
       '<div class="row"><span style="color:#D6D6DE;font-size:14px">'+fmtPhone(me.phone)+'</span><button class="btn grad" type="button" data-go="menu">Ordenar ahora</button></div></div>'+
       '<div class="stats"><div><small>Órdenes</small><b>'+me.orders.filter(function(o){return o.status!=='cancelado';}).length+'</b></div><div><small>Puntos ganados</small><b>'+me.earned.toLocaleString('es-PR')+'</b></div><div><small>Ahorrado</small><b>$'+(Math.floor(me.redeemedTotal/r.redeemPoints)*r.redeemValue)+'</b></div></div>'+
+      (game?gameHtml(game):'')+
       '<h2 class="subh" style="margin:10px 0 0">Mis órdenes</h2><div class="hist">'+(me.orders.length?me.orders.map(function(o,k){var act=['nuevo','preparando','listo'].indexOf(o.status)>-1;
         return '<article class="horder"><div><span class="c">#'+esc(o.code)+'</span><span class="st-pill '+o.status+'">'+ST[o.status]+'</span><div class="hint" style="margin:2px 0 0">'+new Date(o.created_at).toLocaleString('es-PR',{dateStyle:'medium',timeStyle:'short'})+(o.points&&o.status!=='cancelado'?' · +'+o.points+' pts':'')+'</div></div><span class="t">'+money(o.total!=null?o.total:o.subtotal)+'</span>'+
         '<div class="it">'+o.items.map(function(i){return i.q+'× '+esc(i.n);}).join(' · ')+'</div><div class="acts">'+(act?'<a class="btn grad" href="'+TRACK+'/p/'+o.code+'">Seguir orden</a>':'')+'<button class="btn" type="button" data-repeat="'+k+'">Repetir orden</button></div></article>';}).join(''):'<p class="sub">Todavía no tienes órdenes. Tu primera orden ya empieza a sumar puntos.</p>')+'</div>'+
       '<p style="text-align:center;margin-top:10px"><button class="btn ghost" type="button" id="logout">Salir de mi cuenta</button></p>';
   }
+  function gameHtml(g){var L=g.level,pct=L.to?Math.min(100,(L.earned-L.from)/(L.to-L.from)*100):100,ic=['🥉','🥈','🥇','💎'][L.index]||'🏅',st='';
+    for(var i=0;i<10;i++)st+='<span class="stamp'+(i<g.pizza.stamps?' on':'')+'" aria-hidden="true">'+(i<g.pizza.stamps?'🍕':(i===9?'🎁':''))+'</span>';
+    return '<div class="lvl"><div class="lvl-ic" aria-hidden="true">'+ic+'</div><div style="flex:1;min-width:0"><small>Tu nivel</small><b>'+L.name+'</b><div class="prog sm"><b style="width:'+pct+'%"></b></div><span class="hint">'+(L.next?'Te faltan '+(L.to-L.earned).toLocaleString('es-PR')+' puntos para '+L.next:'¡Llegaste al nivel más alto!')+'</span></div></div>'+
+      '<div class="pzc"><div class="pzh"><div><small>Tarjeta de pizzas</small><b>'+g.pizza.stamps+' de 10</b></div><span class="hint">La 10ª es gratis</span></div><div class="stamps" role="img" aria-label="'+g.pizza.stamps+' de 10 pizzas">'+st+'</div>'+
+      (g.pizza.free>0?'<button class="btn grad" type="button" id="claim" style="width:100%;margin-top:12px">🎁 Pedir mi pizza personal gratis ('+g.pizza.free+')</button>':'<p class="hint" style="margin:10px 0 0">Cada pizza que pidas suma un sello.</p>')+'</div>'+
+      '<h2 class="subh" style="margin:10px 0 0">Medallas</h2><div class="medals">'+g.medals.map(function(m){return '<div class="md'+(m.done?' on':'')+'"><span aria-hidden="true">'+m.icon+'</span><b>'+m.name+'</b><small>'+(m.done?'¡Lograda!':m.have+' de '+m.need+' · '+m.desc)+'</small></div>';}).join('')+'</div>';}
+  document.addEventListener('click',function(e){if(!e.target.closest('#claim'))return;var b=e.target.closest('#claim');b.disabled=true;
+    fetch(API+'/api/account/claim-pizza',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+acct.token},body:'{}'}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error);return d;});})
+      .then(function(d){toast('¡Pizza gratis pedida! Orden #'+d.order.code);me=null;loadMe();}).catch(function(x){toast(x.message||'No se pudo pedir');b.disabled=false;});});
   window.renderAcct=renderAcct;
   document.addEventListener('click',function(e){
     var md=e.target.closest('[data-mode]'); if(md){authMode=md.dataset.mode;needCode=false;renderAcct();return;}
