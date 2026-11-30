@@ -56,10 +56,14 @@ module.exports = {
   ROLES, ADMINISH, pub,
   async init() {
     await st.init(); await reload();
-    if (!cache.length && process.env.SEED_USERS) {
+    if (process.env.SEED_USERS) {
       let seed = []; try { seed = JSON.parse(process.env.SEED_USERS); } catch (e) { console.error('SEED_USERS no es JSON válido'); }
-      for (const s of seed) { const v = await validate(s, {}, cache); if (v.user) { await st.add(v.user); await reload(); } else console.error('Usuario inicial no creado:', s.name, v.error); }
-      console.log('Usuarios iniciales: ' + cache.length);
+      let added = 0;
+      for (const s of seed) {
+        if (cache.some(u => u.role === s.role && u.name === s.name)) continue; // ya existe (activo o no): no se vuelve a crear
+        const v = await validate(s, {}, cache); if (v.user) { await st.add(v.user); await reload(); added++; } else console.error('Usuario inicial no creado:', s.name, v.error);
+      }
+      if (added) console.log('Usuarios iniciales añadidos: ' + added);
     }
   },
   byId: id => cache.find(u => u.id === +id),
