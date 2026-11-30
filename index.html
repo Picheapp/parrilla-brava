@@ -529,6 +529,30 @@ body.club h2.big{background:linear-gradient(100deg,#FFFFFF 8%,#E2B85C 45%,#8E4DF
 body.onform .cartbtn,body.onform .wa{display:none}
 .bl-s{display:none}
 @media (max-width:760px){.bl-l{display:none}.bl-s{display:inline}}
+
+/* checkout */
+.closed{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#FCA5A5;border-radius:14px;padding:12px 14px;font-weight:600;margin-bottom:12px}
+.co{display:grid;gap:4px}
+.co-sec{margin-bottom:12px}
+.co-l{display:block;font-weight:700;font-size:14px;color:#D6D6DE;margin-bottom:8px}
+.seg.co-ways{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg.co-ways button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;font-family:var(--body);min-height:66px}
+.seg.co-ways b{grid-row:1/3;font-size:24px}.seg.co-ways span{font-weight:800;font-size:16px}.seg.co-ways small{font-size:12.5px;opacity:.8;font-weight:500}
+.seg.co-when{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg.co-when button{font-family:var(--body);font-size:15px;font-weight:700;min-height:48px;border-radius:14px}
+.co input{min-height:52px}
+.co-pts{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:linear-gradient(115deg,rgba(30,91,255,.2),rgba(123,47,247,.2));border:1px solid var(--line);font-weight:600;font-size:14px;margin:4px 0 10px}
+.co-pts:empty{display:none}
+.co-pts b{font-family:var(--head);font-weight:900;font-size:24px;color:var(--yellow)}
+.co-err{color:#FCA5A5;font-weight:600;font-size:14px;min-height:0}
+.co-err:not(:empty){margin-bottom:8px}
+.co-go{min-height:58px!important;font-size:18px}
+.co-go[disabled]{opacity:.6}
+.done-v{text-align:center;padding:26px 6px}
+.done-v .ok{width:84px;height:84px;border-radius:50%;background:var(--grad);display:grid;place-items:center;margin:0 auto 14px;font-size:40px}
+.done-v .cd{font-family:var(--head);font-weight:900;font-size:58px;line-height:1;background:linear-gradient(100deg,#fff,#8FB0FF 50%,#A06BFF);-webkit-background-clip:text;color:transparent}
+.done-v p{color:#D6D6DE;margin:8px 0 18px}
+.done-v .btn{width:100%;margin-top:10px;min-height:54px}
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.btn,.combo,.card{transition:none}}
 
@@ -946,17 +970,30 @@ body.onform .cartbtn,body.onform .wa{display:none}
     <header><h2 id="cart-t">Tu orden</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></header>
     <div class="body" id="cart-body"></div>
     <footer id="cart-foot">
-      <div class="total"><span>Total estimado</span><b id="cart-total">$0</b></div>
-      <div class="field"><div class="seg" role="group" aria-label="Entrega" data-name="entrega" data-single style="display:grid;grid-template-columns:1fr 1fr">
-        <button type="button" aria-pressed="true" style="font-family:var(--body);font-size:15px">Recoger</button><button type="button" aria-pressed="false" style="font-family:var(--body);font-size:15px">Delivery</button>
-      </div></div>
-      <div class="field" id="addr-f" hidden><label for="o-dir">Dirección para delivery</label><input id="o-dir" type="text" autocomplete="street-address" placeholder="Calle, barrio, pueblo"></div>
-      <div class="row2">
-        <div class="field"><label for="o-nombre">Nombre</label><input id="o-nombre" type="text" autocomplete="name"></div>
-        <div class="field"><label for="o-nota">Nota</label><input id="o-nota" type="text" placeholder="Ej. sin cebolla"></div>
-      </div>
-      <a class="btn grad" id="o-send" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Enviar orden por WhatsApp</a>
-      <p class="hint" style="text-align:center">Te confirmamos el total y el tiempo por WhatsApp. Aceptamos ATH Móvil.</p>
+      <div class="closed" id="closed" hidden>Ahora mismo no estamos recibiendo órdenes en línea. Puedes llamar al 787-690-3922.</div>
+      <form class="co" id="co" novalidate>
+        <div class="co-sec"><span class="co-l" id="l-ent">¿Cómo la quieres?</span>
+          <div class="seg co-ways" role="group" aria-labelledby="l-ent" data-name="entrega" data-single>
+            <button type="button" aria-pressed="true"><b>🛍️</b><span>Recoger</span><small>En Carr. 31</small></button>
+            <button type="button" aria-pressed="false"><b>🛵</b><span>Delivery</span><small>Te la llevamos</small></button>
+          </div></div>
+        <div class="co-sec"><span class="co-l" id="l-when">¿Para cuándo?</span>
+          <div class="seg co-when" role="group" aria-labelledby="l-when" data-name="cuando" data-single>
+            <button type="button" aria-pressed="true">Lo antes posible</button><button type="button" aria-pressed="false">Programar hora</button>
+          </div>
+          <div class="field" id="when-f" hidden><label for="o-hora">Hora</label><input id="o-hora" type="time"></div></div>
+        <div class="field" id="addr-f" hidden><label for="o-dir">Dirección para el delivery</label><input id="o-dir" type="text" autocomplete="street-address" placeholder="Calle, número, barrio y pueblo"></div>
+        <div class="row2">
+          <div class="field"><label for="o-nombre">Nombre</label><input id="o-nombre" type="text" autocomplete="name" placeholder="Tu nombre"></div>
+          <div class="field"><label for="o-tel">Teléfono</label><input id="o-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="787-000-0000"></div>
+        </div>
+        <div class="field"><label for="o-nota">Nota para la cocina <span style="color:var(--mute);font-weight:500">(opcional)</span></label><input id="o-nota" type="text" placeholder="Ej. sin cebolla, salsa aparte"></div>
+        <div class="co-pts" id="co-pts"></div>
+        <div class="co-err" id="co-err" role="alert"></div>
+        <div class="total"><span>Total</span><b id="cart-total">$0</b></div>
+        <button class="btn grad co-go" id="o-send" type="submit">Enviar orden</button>
+        <p class="hint" style="text-align:center">Pagas al recoger o recibir: efectivo, tarjeta o ATH Móvil.</p>
+      </form>
     </footer>
   </div>
 </div>
@@ -1098,14 +1135,39 @@ body.onform .cartbtn,body.onform .wa{display:none}
     document.getElementById('cart-total').textContent=money(total());
     orderLink();
   }
+  var API='https://parrillabrava.ample.run', cfg={open:true,pointsPerDollar:10};
+  fetch(API+'/api/config').then(function(r){return r.json();}).then(function(c){cfg=c;orderLink();}).catch(function(){});
+  try{var me=JSON.parse(localStorage.getItem('pb-me')||'{}');if(me.n)document.getElementById('o-nombre').value=me.n;if(me.t)document.getElementById('o-tel').value=me.t;}catch(e){}
   function orderLink(){
-    var del=(vals('cart','entrega')[0]||'Recoger')==='Delivery';
-    document.getElementById('addr-f').hidden=!del;
-    var m='Hola, quiero hacer esta orden:\n'+cart.map(function(i){return '- '+i.q+' x '+i.n+' '+money(i.p*i.q);}).join('\n')+
-      '\nTotal estimado: '+money(total())+'\nEntrega: '+(del?'Delivery a '+(v('o-dir')||'(dirección)'):'Recoger')+
-      (v('o-nombre')?'\nNombre: '+v('o-nombre'):'')+(v('o-nota')?'\nNota: '+v('o-nota'):'');
-    document.getElementById('o-send').href='https://wa.me/19392312872?text='+encodeURIComponent(m);
+    var del=(vals('cart','entrega')[0]||'').indexOf('Delivery')>-1, prog=(vals('cart','cuando')[0]||'').indexOf('Programar')>-1;
+    document.getElementById('addr-f').hidden=!del; document.getElementById('when-f').hidden=!prog;
+    document.getElementById('closed').hidden=cfg.open!==false; document.getElementById('o-send').disabled=cfg.open===false;
+    var pts=Math.floor(total()*(cfg.pointsPerDollar||0));
+    document.getElementById('co-pts').innerHTML=pts?'<b>+'+pts.toLocaleString('es-PR')+'</b> puntos Brava con esta orden':'';
   }
+  function waText(){var del=(vals('cart','entrega')[0]||'').indexOf('Delivery')>-1;
+    return 'Hola, quiero hacer esta orden:\n'+cart.map(function(i){return '- '+i.q+' x '+i.n+' '+money(i.p*i.q);}).join('\n')+'\nTotal: '+money(total())+'\nEntrega: '+(del?'Delivery a '+v('o-dir'):'Recoger')+'\nNombre: '+v('o-nombre')+'\nTeléfono: '+v('o-tel')+(v('o-nota')?'\nNota: '+v('o-nota'):'');}
+  document.getElementById('co').addEventListener('submit',function(e){
+    e.preventDefault(); var err=document.getElementById('co-err'); err.textContent='';
+    var del=(vals('cart','entrega')[0]||'').indexOf('Delivery')>-1, prog=(vals('cart','cuando')[0]||'').indexOf('Programar')>-1;
+    var bad=function(id,msg){err.textContent=msg;document.getElementById(id).focus();};
+    if(!v('o-nombre'))return bad('o-nombre','Escribe tu nombre.');
+    if(v('o-tel').replace(/\D/g,'').length<10)return bad('o-tel','Escribe un teléfono de 10 dígitos para avisarte.');
+    if(del&&!v('o-dir'))return bad('o-dir','Escribe la dirección para el delivery.');
+    if(prog&&!v('o-hora'))return bad('o-hora','Escoge la hora.');
+    var hr=v('o-hora'), pickup=prog?('A las '+new Date('2000-01-01T'+hr).toLocaleTimeString('es-PR',{hour:'numeric',minute:'2-digit'})):'Lo antes posible';
+    var btn=document.getElementById('o-send'); btn.disabled=true; btn.textContent='Enviando…';
+    try{localStorage.setItem('pb-me',JSON.stringify({n:v('o-nombre'),t:v('o-tel')}));}catch(x){}
+    fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart,name:v('o-nombre'),phone:v('o-tel'),type:del?'delivery':'pickup',address:v('o-dir'),note:v('o-nota'),pickup:pickup})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'No pudimos enviar la orden.');return d;});})
+    .then(function(d){var o=d.order;cart=[];save();render();
+      try{var h=JSON.parse(localStorage.getItem('pb-orders')||'[]');h.unshift(o.code);localStorage.setItem('pb-orders',JSON.stringify(h.slice(0,10)));}catch(x){}
+      document.getElementById('cart-foot').hidden=true;
+      document.getElementById('cart-body').innerHTML='<div class="done-v"><div class="ok" aria-hidden="true">✓</div><div class="cd">#'+o.code+'</div><p>¡Recibimos tu orden, '+o.name+'! Estará lista en unos '+d.prepMinutes+' minutos. Ganaste <b style="color:var(--yellow)">'+o.points.toLocaleString('es-PR')+' puntos</b>.</p><a class="btn grad" href="'+API+'/p/'+o.code+'">Seguir mi orden</a><button class="btn ghost" type="button" data-close>Cerrar</button></div>';
+    })
+    .catch(function(x){err.innerHTML=x.message+' <a href="https://wa.me/19392312872?text='+encodeURIComponent(waText())+'" style="color:#fff">Enviarla por WhatsApp</a>';})
+    .then(function(){btn.disabled=false;btn.textContent='Enviar orden';orderLink();});
+  });
   var sheet=document.getElementById('cart'), lastFocus;
   function openCart(){document.getElementById('toast').classList.remove('on');lastFocus=document.activeElement;sheet.hidden=false;document.body.style.overflow='hidden';sheet.querySelector('.x').focus();}
   function closeCart(){sheet.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
@@ -1118,7 +1180,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     var cl=e.target.closest('[data-close]'); if(cl){closeCart();if(cl.dataset.go){window.goTo(cl.dataset.go);}}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeCart();});
-  ['o-dir','o-nombre','o-nota'].forEach(function(id){document.getElementById(id).addEventListener('input',orderLink);});
+
 
   window.__ol=orderLink;
   render();
