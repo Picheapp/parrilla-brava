@@ -7,6 +7,7 @@ const floor = require('./floor');
 const catering = require('./catering');
 const users = require('./users');
 const timeclock = require('./timeclock');
+const analytics = require('./analytics');
 const makeExtra = require('./extra');
 let extra;
 
@@ -151,6 +152,7 @@ async function handle(req, res) {
   if (await floor.handle(req, res, { p, url, role, ip, send, body, limited })) return;
   if (await catering.handle(req, res, { p, role, ip, send, body, limited })) return;
   if (await users.handle(req, res, { p, kind: role ? kind : null, uid, send, body })) return;
+  if (await analytics.handle(req, res, { p, role, ip, send, body, limited: k => { const now = Date.now(), w = (hits.get(k) || []).filter(t => now - t < 60e3); w.push(now); hits.set(k, w); return w.length > 60; } })) return;
   if (await timeclock.handle(req, res, { p, kind, uid, role, send, body, limited, ip })) return;
   if (await extra(req, res, { p, role, custPhone })) return;
 
@@ -316,7 +318,7 @@ async function handle(req, res) {
   });
 }
 
-db.init().then(() => floor.init()).then(() => catering.init()).then(() => users.init()).then(() => timeclock.init()).then(() => {
+db.init().then(() => floor.init()).then(() => catering.init()).then(() => users.init()).then(() => timeclock.init()).then(() => analytics.init()).then(() => {
   extra = makeExtra({ db, floor, send, body, clean, normPhone, money, newCode, publicOrder });
   http.createServer((req, res) => handle(req, res).catch(e => { console.error(e); send(res, 500, { error: 'Error del servidor.' }); }))
     .listen(PORT, () => console.log('Brava Órdenes en puerto ' + PORT));
