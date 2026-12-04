@@ -1293,7 +1293,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     px.addEventListener('blur',function(){var n=parseInt(px.value,10);if(n&&n<10)px.value=10;if(n>500)px.value=500;update();});})();
   document.querySelectorAll('#f-cater input,#f-salon input,#f-salon select').forEach(function(i){i.addEventListener('input',update);i.addEventListener('change',update);});
   update();
-  function leadPost(body){try{var base=(/vercel\.app$|laparrillabrava/.test(location.hostname))?'':'https://parrillabrava.ample.run';fetch(base+'/api/catering',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){});}catch(e){}}
+  function leadPost(body){if(window.bTrack)bTrack(body.kind==='salon'?'salon':'catering',body.kind);try{var base=(/vercel\.app$|laparrillabrava/.test(location.hostname))?'':'https://parrillabrava.ample.run';fetch(base+'/api/catering',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){});}catch(e){}}
   document.getElementById('c-send').addEventListener('click',function(){leadPost({kind:'catering',name:v('c-nombre'),phone:v('c-tel'),date:v('c-fecha'),place:v('c-pueblo'),guests:paxVal(),menu:vals('f-cater','menu').concat(vals('f-cater','extras')).join(', ')});});
   document.getElementById('s-send').addEventListener('click',function(){leadPost({kind:'salon',name:v('s-nombre'),phone:v('s-tel'),date:v('s-fecha'),time:v('s-hora'),place:vals('f-salon','area')[0]||'',guests:vals('f-salon','spax')[0]||'',menu:(vals('f-salon','tipo')[0]||'')+(v('s-comida')?' · Comida: '+v('s-comida'):'')});});
 
@@ -1307,7 +1307,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
   function total(){return cart.reduce(function(a,i){return a+i.q*i.p;},0);}
   function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},1600);}
   window.__addItem=function(n,p){add(n,p);};
-  function add(name,price){var f=cart.filter(function(i){return i.n===name;})[0];if(f)f.q++;else cart.push({n:name,p:price,q:1});save();render();toast('Añadido: '+name.replace(/ \(.*/,''));}
+  function add(name,price){if(window.bTrack)bTrack('add',window.__view,name.replace(/ \(Club Brava\)$/,''),price);var f=cart.filter(function(i){return i.n===name;})[0];if(f)f.q++;else cart.push({n:name,p:price,q:1});save();render();toast('Añadido: '+name.replace(/ \(.*/,''));}
   function render(){
     var c=count();
     document.querySelectorAll('.badge').forEach(function(b){b.textContent=c;b.dataset.n=c;});
@@ -1390,7 +1390,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
   function authSend(kind,body){var b=document.querySelector('#auth [type=submit]');if(b){b.disabled=true;b.textContent='Un momento…';}
     fetch(API+'/api/account/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(d){d._s=r.status;return d;});})
-      .then(function(d){
+      .then(function(d){if(d.token&&window.bTrack)bTrack('account','cuenta',kind);
         if(d.token){setAcct({token:d.token,name:d.name});me=null;justJoined=kind==='register';reg={phone:'',name:'',pin:'',code:''};step=1;needCode=false;authMsg='';renderAcct();orderLink&&orderLink();toast(kind==='register'?'¡Cuenta creada!':'¡Bienvenido!');return;}
         if(kind==='login'&&d.noAccount){authMode='register';step=2;authMsg='No encontramos una cuenta con ese teléfono. Créala aquí: solo faltan dos pasos.';renderAcct();return;}
         if(kind==='register'&&d.needCode){authMsg=needCode&&step===4?(d.error||''):'';needCode=true;step=4;renderAcct();return;}
@@ -1432,7 +1432,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
       var area=vals('f-res','rarea')[0]||'', pax=vals('f-res','rpax')[0]||'4', btn=document.getElementById('r-send'); btn.disabled=true;
       fetch(API+'/api/reservations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,phone:tel,party_size:parseInt(pax,10)||8,date:fe.value,time:document.getElementById('r-hora').value,area:area==='Donde haya espacio'?'':area,note:(pax==='8+'?'Grupo de 8 o más. ':'')+document.getElementById('r-nota').value})})
         .then(function(r){return r.json().then(function(x){if(!r.ok)throw new Error(x.error||'No pudimos guardar la reservación.');return x;});})
-        .then(function(x){var rv=x.reservation;f.hidden=true;var dn=document.getElementById('r-done');dn.hidden=false;
+        .then(function(x){var rv=x.reservation;if(window.bTrack)bTrack('reserva','reservar',area,rv.party_size);f.hidden=true;var dn=document.getElementById('r-done');dn.hidden=false;
           dn.innerHTML='<div class="ok" aria-hidden="true">✓</div><div class="cd">#'+rv.code+'</div><p>¡Recibimos tu reservación, '+esc(nm.split(' ')[0])+'! '+rv.party_size+' personas · '+document.getElementById('r-sum').textContent.split(' · ').slice(1).join(' · ')+'. Te confirmamos por WhatsApp.</p><a class="btn grad" href="#parrilla">Volver al inicio</a>';
           try{localStorage.setItem('pb-me',JSON.stringify({n:nm,t:tel}));}catch(z){}})
         .catch(function(x){er.innerHTML=x.message+' <a style="color:#fff" href="https://wa.me/19392312872?text='+encodeURIComponent('Hola, quiero reservar mesa para '+pax+' personas el '+fe.value+' a las '+document.getElementById('r-hora').value+'. Nombre: '+nm)+'">Reservar por WhatsApp</a>';})
@@ -1474,7 +1474,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     var hd={'Content-Type':'application/json'};if(acct)hd.Authorization='Bearer '+acct.token;
     fetch(API+'/api/orders',{method:'POST',headers:hd,body:JSON.stringify({items:cart,name:v('o-nombre'),phone:v('o-tel'),type:del?'delivery':'pickup',address:v('o-dir'),note:v('o-nota'),pickup:pickup,redeem:!!(acct&&document.getElementById('o-redeem').checked&&!document.getElementById('co-redeem').hidden)})})
     .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'No pudimos enviar la orden.');return d;});})
-    .then(function(d){var o=d.order;cart=[];save();render();document.getElementById('o-redeem').checked=false;if(acct)loadMe();
+    .then(function(d){var o=d.order;if(window.bTrack)bTrack('order',del?'delivery':'pickup',o.code,o.total);cart=[];save();render();document.getElementById('o-redeem').checked=false;if(acct)loadMe();
       try{var h=JSON.parse(localStorage.getItem('pb-orders')||'[]');h.unshift(o.code);localStorage.setItem('pb-orders',JSON.stringify(h.slice(0,10)));}catch(x){}
       document.getElementById('cart-foot').hidden=true;
       document.getElementById('cart-body').innerHTML='<div class="done-v"><div class="ok" aria-hidden="true">✓</div><div class="cd">#'+o.code+'</div><p>¡Recibimos tu orden, '+o.name+'! Estará lista en unos '+d.prepMinutes+' minutos. Total: '+money(o.total)+'. Ganaste <b style="color:var(--yellow)">'+o.points.toLocaleString('es-PR')+' puntos</b>.</p><a class="btn grad" href="'+TRACK+'/p/'+o.code+'">Seguir mi orden</a><button class="btn ghost" type="button" data-close>Cerrar</button></div>';
@@ -1484,7 +1484,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
   });
   var sheet=document.getElementById('cart'), lastFocus;
   window.__openCart=function(){openCart();};
-  function openCart(){document.getElementById('toast').classList.remove('on');lastFocus=document.activeElement;sheet.hidden=false;document.body.style.overflow='hidden';sheet.querySelector('.x').focus();}
+  function openCart(){if(window.bTrack)bTrack('cart',window.__view,'',cart.reduce(function(a,i){return a+i.p*i.q;},0));document.getElementById('toast').classList.remove('on');lastFocus=document.activeElement;sheet.hidden=false;document.body.style.overflow='hidden';sheet.querySelector('.x').focus();}
   function closeCart(){sheet.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-add]'); if(a){add(a.dataset.add,parseFloat(a.dataset.price));return;}
@@ -1532,6 +1532,21 @@ body.onform .cartbtn,body.onform .wa{display:none}
   /* views */
   var views={'parrilla':document.getElementById('parrilla'),'catering':document.getElementById('catering'),'salon':document.getElementById('salon'),'club-brava':document.getElementById('club-brava'),'cuenta':document.getElementById('cuenta'),'reservar':document.getElementById('reservar')};
   var current='parrilla';
+  /* estadísticas propias (sin IP ni datos personales) */
+  (function(){function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+    var vid,sid;try{vid=localStorage.getItem('brava-vid');if(!vid){vid=rnd();localStorage.setItem('brava-vid',vid);}sid=sessionStorage.getItem('brava-sid');if(!sid){sid=rnd();sessionStorage.setItem('brava-sid',sid);}}catch(e){vid=vid||rnd();sid=sid||rnd();}
+    var q=new URLSearchParams(location.search),ref=document.referrer||'';try{if(sessionStorage.getItem('brava-ref')!==null)ref=sessionStorage.getItem('brava-ref');else sessionStorage.setItem('brava-ref',ref);}catch(e){}
+    var src=q.get('src')||'';try{if(src)sessionStorage.setItem('brava-src',src);else src=sessionStorage.getItem('brava-src')||'';}catch(e){}
+    var base={vid:vid,sid:sid,ref:ref,src:src,us:q.get('utm_source')||'',um:q.get('utm_medium')||'',uc:q.get('utm_campaign')||'',lang:navigator.language||''},Q=[],T=null,seen={};
+    var EP=((/vercel\.app$|laparrillabrava/.test(location.hostname))?'':'https://parrillabrava.ample.run')+'/api/ev';
+    function flush(){if(!Q.length)return;var b=JSON.stringify(Object.assign({e:Q.splice(0,25)},base));try{fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true}).catch(function(){});}catch(e){}}
+    window.bTrack=function(t,v,l,n){if(t==='view'){if(seen[v])return;seen[v]=1;}Q.push({t:t,v:v||'',l:l||'',n:n});clearTimeout(T);T=setTimeout(flush,700);};
+    addEventListener('pagehide',flush);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush();});
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+      if(/wa\.me|whatsapp/.test(h))bTrack('whatsapp',window.__view||'',(a.textContent||'').trim().slice(0,40));else if(/^tel:/.test(h))bTrack('call',window.__view||'',h.slice(4));else if(/maps\.|goo\.gl\/maps|maps\.app/.test(h))bTrack('map',window.__view||'');},true);
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)bTrack('view',x.target.id);});},{threshold:.35});
+      ['menu','temporada','eventos','visitanos','c-carta','c-menu','c-visit'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}
+  })();
   function show(){
     var h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase(),AL={'ordenar':'menu','pedir':'menu','order':'menu','eventos-salon':'salon','evento':'salon','club':'club-brava','reservacion':'reservar','reservaciones':'reservar','mesa':'reservar','carta':'c-carta','especiales':'temporada'};
     if(AL[h])h=AL[h]; var tgt=!views[h]&&h&&document.getElementById(h); var vw=tgt&&tgt.closest('.view');
@@ -1541,6 +1556,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     var sw=current==='club-brava'?'club-brava':'parrilla'; document.querySelectorAll('.switch a').forEach(function(a){a.dataset.view===sw?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
     document.querySelector('.links').style.visibility=current==='club-brava'?'hidden':'visible';
     document.title={'club-brava':'Club Brava Restaurant · Chef Lando Aponte','catering':'Catering · La Parrilla Brava','salon':'Salón de eventos · La Parrilla Brava','cuenta':'Mi cuenta · La Parrilla Brava','reservar':'Reservar mesa · La Parrilla Brava'}[current]||'La Parrilla Brava · Lechonera en Naguabo';
+    window.__view=tgt?h:current; if(window.bTrack)bTrack('view',tgt?h:current);
     if(tgt){setTimeout(function(){tgt.scrollIntoView({block:'start'});},60);} else {window.scrollTo(0,0); setTimeout(function(){window.scrollTo(0,0);},0);}
   }
   window.addEventListener('hashchange',show); show();

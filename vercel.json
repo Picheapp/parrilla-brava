@@ -1,19 +1,70 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://parrillabrava.ample.run/api/:path*" }
+    {
+      "source": "/api/:path*",
+      "destination": "https://parrillabrava.ample.run/api/:path*"
+    }
   ],
   "redirects": [
-    { "source": "/ordenar", "destination": "/#menu", "permanent": false },
-    { "source": "/menu", "destination": "/#menu", "permanent": false },
-    { "source": "/almuerzos", "destination": "/#p-alm", "permanent": false },
-    { "source": "/especiales", "destination": "/#temporada", "permanent": false },
-    { "source": "/catering", "destination": "/#catering", "permanent": false },
-    { "source": "/eventos", "destination": "/#salon", "permanent": false },
-    { "source": "/salon", "destination": "/#salon", "permanent": false },
-    { "source": "/reservar", "destination": "/#reservar", "permanent": false },
-    { "source": "/club", "destination": "/#club-brava", "permanent": false },
-    { "source": "/club/ordenar", "destination": "/#c-carta", "permanent": false },
-    { "source": "/cuenta", "destination": "/#cuenta", "permanent": false },
-    { "source": "/seguir/:code", "destination": "https://parrillabrava.ample.run/p/:code", "permanent": false }
+    {
+      "source": "/ordenar",
+      "destination": "/?src=ordenar#menu",
+      "permanent": false
+    },
+    {
+      "source": "/menu",
+      "destination": "/?src=menu#menu",
+      "permanent": false
+    },
+    {
+      "source": "/almuerzos",
+      "destination": "/?src=almuerzos#p-alm",
+      "permanent": false
+    },
+    {
+      "source": "/especiales",
+      "destination": "/?src=especiales#temporada",
+      "permanent": false
+    },
+    {
+      "source": "/catering",
+      "destination": "/?src=catering#catering",
+      "permanent": false
+    },
+    {
+      "source": "/eventos",
+      "destination": "/?src=eventos#salon",
+      "permanent": false
+    },
+    {
+      "source": "/salon",
+      "destination": "/?src=salon#salon",
+      "permanent": false
+    },
+    {
+      "source": "/reservar",
+      "destination": "/?src=reservar#reservar",
+      "permanent": false
+    },
+    {
+      "source": "/club",
+      "destination": "/?src=club#club-brava",
+      "permanent": false
+    },
+    {
+      "source": "/club/ordenar",
+      "destination": "/?src=club-ordenar#c-carta",
+      "permanent": false
+    },
+    {
+      "source": "/cuenta",
+      "destination": "/?src=cuenta#cuenta",
+      "permanent": false
+    },
+    {
+      "source": "/seguir/:code",
+      "destination": "https://parrillabrava.ample.run/p/:code",
+      "permanent": false
+    }
   ]
 }
