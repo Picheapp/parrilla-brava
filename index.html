@@ -726,6 +726,18 @@ body.onform .cartbtn,body.onform .wa{display:none}
 .st-tile.big{grid-column:1/-1;background:linear-gradient(120deg,rgba(30,91,255,.28),rgba(123,47,247,.28));border-color:rgba(123,47,247,.6)}.st-tile.big .st-ic{background:var(--yellow);color:#000}.st-tile.big b{font-size:34px}
 .st-note{color:var(--mute);font-size:14px;text-align:center;margin:18px auto 0;max-width:520px}
 @media (max-width:640px){.st-grid{grid-template-columns:1fr 1fr}.st-tile{padding:16px}.st-tile b{font-size:22px}.who-seg button{padding:10px 12px;font-size:14px}}
+
+.pz-ings button.sold{opacity:.45;cursor:not-allowed}
+.cup-row{display:flex;gap:8px}.cup-row input{flex:1}.cup-row .btn{min-height:48px}
+.co-lines{display:grid;gap:4px;margin:6px 0 4px;font-size:14.5px;color:#D6D6DE}.co-lines div{display:flex;justify-content:space-between}.co-lines .neg{color:#4ADE80}
+.soldout-b,[data-add].sold,[data-combo].sold,[data-special].sold{background:#2A2A33!important;color:#9C9CAD!important;border-color:transparent!important;box-shadow:none!important;cursor:not-allowed;pointer-events:none}
+.sold-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#B42318;color:#fff;font-size:11.5px;font-weight:800;vertical-align:middle;font-style:normal}
+.today{margin:0 0 22px;padding:18px 20px;border-radius:18px;background:linear-gradient(120deg,rgba(255,180,60,.16),rgba(255,90,40,.08));border:1px solid rgba(255,180,60,.45)}
+.today h3{margin:0 0 10px;font-size:26px;font-style:italic}.today .tl{display:grid;gap:8px}.today .ti{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}.today .ti:first-child{border-top:0}
+.today .ti b{font-size:16px}.today .ti small{display:block;color:#C9C9D6;font-size:13.5px}.today .ti .add-p{flex:none}
+.hrs{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);font-weight:700;font-size:14px;margin-top:14px}.hrs::before{content:"";width:9px;height:9px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.25)}.hrs.off::before{background:#F04438;box-shadow:0 0 0 4px rgba(240,68,56,.25)}
+.refc{padding:18px;border-radius:18px;background:var(--s1);border:1px solid var(--line);margin-bottom:14px}.refc h3{margin:0 0 6px;font-size:22px;font-style:italic}.refc .code{font-family:var(--head);font-weight:900;font-size:34px;color:var(--yellow);letter-spacing:1px;margin:6px 0}.refc .acts{display:flex;gap:8px;flex-wrap:wrap}
+.bdrow{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.bdrow select{min-height:44px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.btn,.combo,.card{transition:none}}
 
 /* responsive */
@@ -891,6 +903,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
         <div class="bsl-track" id="bsl-track"><article class="bsl-slide piz" aria-roledescription="slide" aria-label="1 de 7: Arma tu pizza"><img class="bsl-bg" src="img/pz/board.webp" alt="" ><img class="bsl-pz" src="img/pz/hero-pizza.webp" alt="" loading="lazy"><div class="bsl-tx"><span class="bsl-tag">Nuevo</span><h2>Arma tu pizza</h2><p>Escoge la masa y los ingredientes y míralos caer en tu pizza. Desde $10, delivery en todo Naguabo.</p><a class="btn grad" href="#pizza">Arma tu pizza</a></div></article><article class="bsl-slide" aria-roledescription="slide" aria-label="2 de 7: Cena Navideña"><img class="bsl-bg" src="img/m/slide-cena.jpg" alt="" loading="lazy"><div class="bsl-tx"><span class="bsl-tag">Navidad</span><h2>Cena Navideña</h2><p>Lechón, arroz con gandules, complemento y postre para 10 a 12 personas. $159.95 + IVU.</p><a class="btn grad" href="#temporada">Ordenar la cena</a></div></article><article class="bsl-slide" aria-roledescription="slide" aria-label="3 de 7: Lechón asado y almuerzos"><img class="bsl-bg" src="img/bandeja.jpg" alt="" loading="lazy"><div class="bsl-tx"><span class="bsl-tag">Todos los días</span><h2>Lechón asado y almuerzos</h2><p>Lechón del país a $13 la libra y almuerzos desde $12. Pickup o delivery.</p><a class="btn grad" href="#menu">Ordenar comida</a></div></article><article class="bsl-slide" aria-roledescription="slide" aria-label="4 de 7: Catering de 10 a 500 personas"><img class="bsl-bg" src="img/m/buffet.jpg" alt="" loading="lazy"><div class="bsl-tx"><span class="bsl-tag">Catering</span><h2>Catering de 10 a 500 personas</h2><p>Lechonera, parrilladas, paellas y estaciones. Cerdo a la vara completo por $1,100.</p><a class="btn grad" href="#catering">Cotizar catering</a></div></article><article class="bsl-slide" aria-roledescription="slide" aria-label="5 de 7: Salón de eventos"><img class="bsl-bg" src="img/m/salon-interior.jpg" alt="" loading="lazy"><div class="bsl-tx"><span class="bsl-tag">Eventos</span><h2>Salón de eventos</h2><p>Alquila el salón, la barra y lounge o la terraza para tu actividad.</p><a class="btn grad" href="#salon">Reservar el salón</a></div></article><article class="bsl-slide" aria-roledescription="slide" aria-label="6 de 7: Reserva tu mesa"><img class="bsl-bg" src="img/m/terraza.jpg" alt="" loading="lazy"><div class="bsl-tx"><span class="bsl-tag">Club Brava</span><h2>Reserva tu mesa</h2><p>Escoge el día, la hora y el área. Te confirmamos por WhatsApp.</p><a class="btn grad" href="#reservar">Reservar mesa</a></div></article><article class="bsl-slide side" aria-roledescription="slide" aria-label="7 de 7: Mofongo relleno de camarones"><img class="bsl-bg" src="img/m/slide-mofongo.jpg" alt="" loading="lazy"><div class="bsl-tx"><span class="bsl-tag">Club Brava</span><h2>Mofongo relleno de camarones</h2><p>Restaurant, lounge y bar. Ven a probarlo por $20.25.</p><a class="btn grad" href="#club-brava">Ver el menú de Club Brava</a></div></article></div>
         <div class="bsl-ctrl"><button type="button" class="bsl-arr" data-d="-1" aria-label="Anterior">‹</button><div class="bsl-dots" id="bsl-dots"><button type="button" data-i="0" aria-label="Ir a Arma tu pizza"></button><button type="button" data-i="1" aria-label="Ir a Cena Navideña"></button><button type="button" data-i="2" aria-label="Ir a Lechón asado y almuerzos"></button><button type="button" data-i="3" aria-label="Ir a Catering de 10 a 500 personas"></button><button type="button" data-i="4" aria-label="Ir a Salón de eventos"></button><button type="button" data-i="5" aria-label="Ir a Reserva tu mesa"></button><button type="button" data-i="6" aria-label="Ir a Mofongo relleno de camarones"></button></div><button type="button" class="bsl-arr" data-d="1" aria-label="Siguiente">›</button></div>
       </div>
+      <span class="hrs" id="hrs" hidden></span>
       <div class="chips"><span class="chip">Salón comedor</span><span class="chip">Carry out</span><span class="chip">Delivery</span><span class="chip">ATH Móvil</span></div>
     </div>
   </div>
@@ -1009,6 +1022,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     <div class="wrap">
       <div class="head-row"><h2 class="big" data-t="Visítanos">Visítanos</h2></div>
       <div class="cards">
+        <a class="card" id="rev-card" href="#" hidden target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg></span><small>Google</small><b>Déjanos tu reseña</b></a>
         <a class="card" href="https://www.google.com/maps/search/?api=1&query=Lechonera+La+Parrilla+Brava+Carr+31+Pe%C3%B1a+Pobre+Naguabo+PR"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-pin"/></svg></span><small>Dirección</small><b>Carr. 31, Barrio Peña Pobre, Naguabo</b></a>
         <a class="card" href="tel:+17876903922"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-phone"/></svg></span><small>Teléfono</small><b>787-690-3922</b></a>
         <a class="card" href="https://wa.me/19392312872"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg></span><small>WhatsApp</small><b>939-231-2872</b></a>
@@ -1318,17 +1332,20 @@ body.onform .cartbtn,body.onform .wa{display:none}
           <div class="seg co-when" role="group" aria-labelledby="l-when" data-name="cuando" data-single>
             <button type="button" aria-pressed="true">Lo antes posible</button><button type="button" aria-pressed="false">Programar hora</button>
           </div>
-          <div class="field" id="when-f" hidden><label for="o-hora">Hora</label><input id="o-hora" type="time"></div></div>
+          <div class="row2" id="when-f" hidden><div class="field"><label for="o-dia">Día</label><select id="o-dia"></select></div><div class="field"><label for="o-hora">Hora</label><select id="o-hora"></select></div></div></div>
+        <div class="field" id="zone-f" hidden><label for="o-zona">Tu barrio</label><select id="o-zona"></select><small class="hint" id="zone-h"></small></div>
         <div class="field" id="addr-f" hidden><label for="o-dir">Dirección para el delivery</label><input id="o-dir" type="text" autocomplete="street-address" placeholder="Calle, número, barrio y pueblo"></div>
         <div class="row2">
           <div class="field"><label for="o-nombre">Nombre</label><input id="o-nombre" type="text" autocomplete="name" placeholder="Tu nombre"></div>
           <div class="field"><label for="o-tel">Teléfono</label><input id="o-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="787-000-0000"></div>
         </div>
         <div class="field"><label for="o-nota">Nota para la cocina <span style="color:var(--mute);font-weight:500">(opcional)</span></label><input id="o-nota" type="text" placeholder="Ej. sin cebolla, salsa aparte"></div>
+        <div class="co-cup"><div class="field"><label for="o-cup">Cupón <span style="color:var(--mute);font-weight:500">(opcional)</span></label><div class="cup-row"><input id="o-cup" type="text" autocapitalize="characters" placeholder="Ej. NAVIDAD10"><button class="btn ghost" type="button" id="cup-go">Aplicar</button></div><small class="hint" id="cup-h" role="status"></small></div></div>
         <div class="co-redeem" id="co-redeem" hidden><label><input type="checkbox" id="o-redeem"><span id="redeem-lbl"></span></label></div>
         <div class="co-pts" id="co-pts"></div>
         <p class="co-acct" id="co-acct"></p>
         <div class="co-err" id="co-err" role="alert"></div>
+        <div class="co-lines" id="co-lines"></div>
         <div class="total"><span>Total</span><b id="cart-total">$0</b></div>
         <button class="btn grad co-go" id="o-send" type="submit">Enviar orden</button>
         <p class="hint" style="text-align:center">Pagas al recoger o recibir: efectivo, tarjeta o ATH Móvil.</p>
@@ -1360,6 +1377,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     {t:'Morcilla y pastel',items:['Arroz','Lechón','Morcilla*','Pastel*'],p:18},
     {t:'El completo',items:['Arroz','Lechón','1 regular','Morcilla*','Pastel*'],p:20,hot:true}
   ];
+  window.__combos=combos;
   var box=document.getElementById('combos'), html='';
   combos.forEach(function(c,i){
     var n=i+1, desc=c.items.map(function(x){return x.replace('*','');}).join(', ');
@@ -1475,6 +1493,11 @@ body.onform .cartbtn,body.onform .wa{display:none}
       for(var i=0;i<qty;i++)window.__addItem(name,Math.round(total()*100)/100);
       if(go&&window.__openCart)setTimeout(window.__openCart,120);}
     document.getElementById('pz-go').onclick=function(){addIt(true);};document.getElementById('pz-add').onclick=function(){addIt(false);};
+    window.__pz=function(I){var sp={Personal:0,Mediana:1,Grande:2,Sportman:3};Object.keys(sp).forEach(function(z){var o=I['Pizza '+z+' a tu gusto'];if(o&&o.price!=null)SIZES[sp[z]].p=o.price;});
+      document.getElementById('pz-sizes').querySelectorAll('[data-s]').forEach(function(b){b.querySelector('small').textContent=money(SIZES[+b.dataset.s].p);});
+      document.querySelectorAll('#pz-ings [data-k]').forEach(function(b){var o=I['ing:'+b.dataset.k],off=!!(o&&o.soldOut);b.disabled=off;b.classList.toggle('sold',off);if(off&&sel.indexOf(b.dataset.k)>-1){sel=sel.filter(function(x){return x!==b.dataset.k;});lift(b.dataset.k);b.setAttribute('aria-pressed','false');}var sm=b.querySelector('small');if(off)sm.textContent='Se acabó';});
+      if(!Object.keys(I).some(function(k){return /^ing:/.test(k)&&I[k].soldOut;}))sum();else sum();
+      document.querySelectorAll('#pz-ings [data-k].sold small').forEach(function(s){s.textContent='Se acabó';});};
     pie.style.setProperty('--d',SIZES[sz].d);sum();
     var pre=false;window.addEventListener('hashchange',function(){if(pre||location.hash!=='#pizza')return;pre=true;['pimiento','cebolla','amarillo','pollo','carne','pernil'].forEach(function(k){for(var i=0;i<9;i++){var im=new Image();im.src='img/pz/'+k+'-'+i+'.webp';}});});
     if(location.hash==='#pizza')window.dispatchEvent(new Event('hashchange'));
@@ -1482,6 +1505,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
   })();
   /* especiales con opciones (Cena Navideña) */
   var SPECIAL={cena:{t:'Cena Navideña',s:'Lechón asado y arroz con gandules para 10 a 12 personas, + IVU. Escoge el complemento y el postre.',p:159.95,name:'Cena Navideña 10-12 personas',groups:[['Complemento',['Ensalada de coditos','Guineos en escabeche','Yuca en escabeche','Ensalada de papa']],['Postre',['Tembleque','Arroz con dulce','Majarete','Flan de queso','Flan de guayaba','Flan de calabaza','Flan de coco']]]}};
+  window.__SPECIAL=SPECIAL;
   var px=document.getElementById('pickx'),pxS=null,pxQ=1;
   function pxPrice(){document.getElementById('px-q').textContent=pxQ;document.getElementById('px-p').textContent='$'+(SPECIAL[pxS].p*pxQ).toFixed(2);}
   function pxOpen(k){pxS=k;pxQ=1;var S=SPECIAL[k];document.getElementById('px-t').textContent=S.t;document.getElementById('px-s').textContent=S.s;document.getElementById('px-n').value='';document.getElementById('px-e').textContent='';
@@ -1618,7 +1642,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
   }
   var API=(/vercel\.app$|laparrillabrava/.test(location.hostname))?'':'https://parrillabrava.ample.run', TRACK='https://parrillabrava.ample.run', cfg={open:true,pointsPerDollar:10};
   /* ---------- cuenta del cliente ---------- */
-  var acct=null, me=null, game=null, authMode='login', needCode=false, step=1, reg={phone:'',name:'',pin:'',code:''}, authMsg='', justJoined=false;
+  var acct=null, me=null, game=null, authMode='login', needCode=false, step=1, reg={phone:'',name:'',pin:'',code:'',ref:(new URLSearchParams(location.search).get('ref')||'').toUpperCase().slice(0,12)}, authMsg='', justJoined=false;
   try{acct=JSON.parse(localStorage.getItem('pb-acct')||'null');}catch(e){}
   function fmtPhone(p){p=String(p||'');return p.length===10?p.slice(0,3)+'-'+p.slice(3,6)+'-'+p.slice(6):p;}
   function setAcct(a){acct=a;try{a?localStorage.setItem('pb-acct',JSON.stringify(a)):localStorage.removeItem('pb-acct');}catch(e){}document.getElementById('acct-lbl').textContent=a?a.name.split(' ')[0]:'Mi cuenta';}
@@ -1627,6 +1651,17 @@ body.onform .cartbtn,body.onform .wa{display:none}
     return fetch(API+'/api/account/me',{headers:{Authorization:'Bearer '+acct.token}}).then(function(r){if(r.status===401){setAcct(null);me=null;throw 0;}return r.json();})
       .then(function(d){me=d;orderLink();return fetch(API+'/api/account/game',{headers:{Authorization:'Bearer '+acct.token}}).then(function(r){return r.json();}).then(function(g){game=g.game||null;});}).then(function(){if(location.hash==='#cuenta')renderAcct();}).catch(function(){});}
   var ST={nuevo:'Recibida',preparando:'Preparando',listo:'Lista',completado:'Entregada',cancelado:'Cancelada'};
+  var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function bdSel(mi,di,val){var m=val?+val.slice(0,2):0,d=val?+val.slice(3):0;return '<select id="'+mi+'" aria-label="Mes"><option value="">Mes</option>'+MES.map(function(x,i){return '<option value="'+(i+1)+'"'+(m===i+1?' selected':'')+'>'+x[0].toUpperCase()+x.slice(1)+'</option>';}).join('')+'</select><select id="'+di+'" aria-label="Día"><option value="">Día</option>'+Array.from({length:31},function(_,i){return '<option'+(d===i+1?' selected':'')+'>'+(i+1)+'</option>';}).join('')+'</select>';}
+  function bdVal(mi,di){var m=document.getElementById(mi),d=document.getElementById(di);if(!m||!d||!m.value||!d.value)return '';return ('0'+m.value).slice(-2)+'-'+('0'+d.value).slice(-2);}
+  function extrasHtml(){if(!me)return '';var link='https://laparrillabrava.com/?ref='+me.refCode+'#cuenta',wa='https://wa.me/?text='+encodeURIComponent('Crea tu cuenta en La Parrilla Brava con mi código '+me.refCode+' y los dos ganamos '+me.referralPoints+' puntos en tu primera orden: '+link);
+    var bd=me.birthday?'<p style="margin:12px 0 0;color:#D6D6DE">🎂 Tu cumpleaños: <b style="color:#fff">'+(+me.birthday.slice(3))+' de '+MES[+me.birthday.slice(0,2)-1]+'</b>'+(me.birthdayMult>1?'. Ese mes ganas puntos '+(me.birthdayMult===2?'dobles':'triples')+'.':'')+'</p>':
+      '<div style="margin-top:14px"><b>¿Cuándo es tu cumpleaños?</b><p class="hint" style="margin:4px 0 8px">'+(me.birthdayMult>1?'Ese mes ganas puntos '+(me.birthdayMult===2?'dobles':'triples')+'.':'Te enviamos una sorpresa.')+'</p><div class="bdrow">'+bdSel('m-bm','m-bd','')+'<button class="btn" type="button" id="bd-save">Guardar</button></div></div>';
+    return '<div class="refc"><h3>Recomienda y gana</h3><p class="hint" style="margin:0">Cuando un amigo crea su cuenta con tu código y hace su primera orden, los dos ganan <b style="color:#fff">'+me.referralPoints+' puntos</b>.</p><div class="code">'+esc(me.refCode)+'</div><div class="acts"><a class="btn grad" href="'+wa+'" target="_blank" rel="noopener">Compartir por WhatsApp</a><button class="btn ghost" type="button" id="ref-copy">Copiar enlace</button></div>'+bd+'</div>';}
+  document.addEventListener('click',function(e){
+    if(e.target.id==='ref-copy'&&me){var l='https://laparrillabrava.com/?ref='+me.refCode+'#cuenta';(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){toast('Enlace copiado');},function(){prompt('Copia tu enlace:',l);});}
+    if(e.target.id==='bd-save'&&acct){var bd=bdVal('m-bm','m-bd');if(!bd){toast('Escoge el mes y el día.');return;}fetch(API+'/api/account/me',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+acct.token},body:JSON.stringify({birthday:bd})}).then(function(r){if(!r.ok)throw 0;toast('Cumpleaños guardado');me=null;loadMe().then(renderAcct);}).catch(function(){toast('No se pudo guardar');});}
+  });
   function renderAcct(){var el=document.getElementById('acct');
     if(!acct){
       el.innerHTML='<div class="join">'+joinSide()+'<div class="join-card">'+authForm()+'</div></div>';
@@ -1641,7 +1676,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
       '<div style="color:#D6D6DE;font-weight:600">'+(rewards?'¡Tienes '+rewards+' descuento'+(rewards>1?'s':'')+' de $'+r.redeemValue+' listo'+(rewards>1?'s':'')+'! Úsalo al ordenar.':'Te faltan <b style="color:#fff">'+nxt.toLocaleString('es-PR')+' puntos</b> para $'+r.redeemValue+' de descuento.')+'</div>'+
       '<div class="row"><span style="color:#D6D6DE;font-size:14px">'+fmtPhone(me.phone)+'</span><button class="btn grad" type="button" data-go="menu">Ordenar ahora</button></div></div>'+
       '<div class="stats"><div><small>Órdenes</small><b>'+me.orders.filter(function(o){return o.status!=='cancelado';}).length+'</b></div><div><small>Puntos ganados</small><b>'+me.earned.toLocaleString('es-PR')+'</b></div><div><small>Ahorrado</small><b>$'+(Math.floor(me.redeemedTotal/r.redeemPoints)*r.redeemValue)+'</b></div></div></div>'+
-      '<aside class="d-side">'+(game?gameHtml(game):'')+'</aside>'+
+      '<aside class="d-side">'+extrasHtml()+(game?gameHtml(game):'')+'</aside>'+
       '<div class="d-orders"><h2 class="subh" style="margin:10px 0 0">Mis órdenes</h2><div class="hist">'+(me.orders.length?me.orders.map(function(o,k){var act=['nuevo','preparando','listo'].indexOf(o.status)>-1;
         return '<article class="horder"><div><span class="c">#'+esc(o.code)+'</span><span class="st-pill '+o.status+'">'+ST[o.status]+'</span><div class="hint" style="margin:2px 0 0">'+new Date(o.created_at).toLocaleString('es-PR',{dateStyle:'medium',timeStyle:'short'})+(o.points&&o.status!=='cancelado'?' · +'+o.points+' pts':'')+'</div></div><span class="t">'+money(o.total!=null?o.total:o.subtotal)+'</span>'+
         '<div class="it">'+o.items.map(function(i){return i.q+'× '+esc(i.n);}).join(' · ')+'</div><div class="acts">'+(act?'<a class="btn grad" href="'+TRACK+'/p/'+o.code+'">Seguir orden</a>':'')+'<button class="btn" type="button" data-repeat="'+k+'">Repetir orden</button></div></article>';}).join(''):'<p class="sub">Todavía no tienes órdenes. Tu primera orden ya empieza a sumar puntos.</p>')+'</div></div></div>'+
@@ -1679,7 +1714,9 @@ body.onform .cartbtn,body.onform .wa{display:none}
       '<button class="btn grad big" type="submit">Entrar</button><p class="auth-links"><a href="https://wa.me/19392312872?text='+encodeURIComponent('Hola, olvidé el PIN de mi cuenta Brava.')+'">¿Olvidaste tu PIN?</a><button type="button" class="lnk" data-mode="register">¿No tienes cuenta? Créala</button></p></form>';
     var total=needCode?4:3, back=step>1?'<button type="button" class="btn ghost" data-back>Atrás</button>':'', body='';
     if(step===1)body='<div><h2 class="auth-h">¿Cuál es tu teléfono?</h2><p class="auth-p">Tus puntos se guardan con este número. Si ya ordenaste antes con él, esas órdenes también cuentan.</p></div>'+tel();
-    if(step===2)body='<div><h2 class="auth-h">¿Cómo te llamas?</h2><p class="auth-p">Así te saludamos cuando ordenes.</p></div><div class="field"><label for="a-name">Tu nombre</label><input id="a-name" type="text" autocomplete="name" placeholder="Ej. Ana Rivera" value="'+esc(reg.name)+'"></div>';
+    if(step===2)body='<div><h2 class="auth-h">¿Cómo te llamas?</h2><p class="auth-p">Así te saludamos cuando ordenes.</p></div><div class="field"><label for="a-name">Tu nombre</label><input id="a-name" type="text" autocomplete="name" placeholder="Ej. Ana Rivera" value="'+esc(reg.name)+'"></div>'+
+      '<div class="field"><label for="a-bm">Tu cumpleaños <span style="color:var(--mute);font-weight:500">(opcional, para puntos extra ese mes)</span></label><div class="bdrow">'+bdSel('a-bm','a-bd',reg.bd)+'</div></div>'+
+      '<div class="field"><label for="a-ref">Código de un amigo <span style="color:var(--mute);font-weight:500">(opcional)</span></label><input id="a-ref" type="text" autocapitalize="characters" placeholder="Ej. BRAVA7K2M" value="'+esc(reg.ref||'')+'"></div>';
     if(step===3)body='<div><h2 class="auth-h">Crea tu PIN</h2><p class="auth-p">4 números fáciles de recordar. Lo usas para entrar desde cualquier celular.</p></div>'+pinBox('a-pin','Tu PIN')+pinBox('a-pin2','Repítelo')+'<button type="button" class="lnk" data-showpin aria-pressed="false" style="justify-self:start">Mostrar</button>';
     if(step===4)body='<div><h2 class="auth-h">Confirma que eres tú</h2><p class="auth-p">Ese teléfono ya tiene órdenes con nosotros. Escribe el número de una de ellas, como W3MT. Lo ves en tu recibo o en el mensaje de tu orden.</p></div><div class="field"><label for="a-code">Número de una orden tuya</label><input id="a-code" type="text" maxlength="6" placeholder="Ej. W3MT" style="text-transform:uppercase" value="'+esc(reg.code)+'"></div>';
     return '<form class="auth" id="auth" novalidate>'+seg+'<div class="steps-bar" aria-hidden="true"><i style="width:'+(step/total*100)+'%"></i></div><p class="step-n">Paso '+step+' de '+total+'</p>'+body+err+
@@ -1699,10 +1736,10 @@ body.onform .cartbtn,body.onform .wa{display:none}
   document.addEventListener('submit',function(e){if(e.target.id!=='auth')return;e.preventDefault();authFail('');var ph,pin;
     if(authMode==='login'){ph=v('a-tel');pin=pinVal('a-pin');if(ph.replace(/\D/g,'').length<10)return authFail('Escribe tu teléfono de 10 dígitos.');if(pin.length<4)return authFail('Escribe los 4 números de tu PIN.');reg.phone=ph;authSend('login',{phone:ph,pin:pin});return;}
     if(step===1){ph=v('a-tel');if(ph.replace(/\D/g,'').length<10)return authFail('Escribe tu teléfono de 10 dígitos.');reg.phone=ph;step=2;authMsg='';renderAcct();return;}
-    if(step===2){var n=v('a-name');if(n.length<2)return authFail('Escribe tu nombre.');reg.name=n;step=3;authMsg='';renderAcct();return;}
+    if(step===2){var n=v('a-name');if(n.length<2)return authFail('Escribe tu nombre.');reg.name=n;reg.bd=bdVal('a-bm','a-bd');reg.ref=v('a-ref').toUpperCase();step=3;authMsg='';renderAcct();return;}
     if(step===3){var p1=pinVal('a-pin'),p2=pinVal('a-pin2');if(p1.length<4)return authFail('Escribe los 4 números de tu PIN.');if(p1!==p2){document.querySelectorAll('#a-pin2 input').forEach(function(i){i.value='';});var f2=document.querySelector('#a-pin2 input');if(f2)f2.focus();return authFail('Los dos PIN no son iguales. Repítelo.');}reg.pin=p1;}
     if(step===4){reg.code=v('a-code').replace('#','').toUpperCase();if(!reg.code)return authFail('Escribe el número de una de tus órdenes.');}
-    authSend('register',{phone:reg.phone,name:reg.name,pin:reg.pin,code:reg.code});
+    authSend('register',{phone:reg.phone,name:reg.name,pin:reg.pin,code:reg.code,birthday:reg.bd||'',ref:reg.ref||''});
   });
   document.addEventListener('input',function(e){var t=e.target;if(t.id==='a-tel'){t.value=fmtTel(t.value);return;}
     if(!t.closest||!t.closest('.pinbox'))return;t.value=t.value.replace(/\D/g,'').slice(-1);
@@ -1742,21 +1779,68 @@ body.onform .cartbtn,body.onform .wa{display:none}
 
   loadMe();
   document.getElementById('o-redeem').addEventListener('change',orderLink);
-  fetch(API+'/api/config').then(function(r){return r.json();}).then(function(c){cfg=c;orderLink();}).catch(function(){});
+  fetch(API+'/api/config').then(function(r){return r.json();}).then(function(c){cfg=c;orderLink();
+    var hp=document.getElementById('hrs');if(c.hours&&c.hours.enabled&&c.hours.msg){hp.hidden=false;hp.textContent=c.hours.msg;hp.classList.toggle('off',!c.hours.openNow);}
+    if(c.reviewUrl){var rc=document.getElementById('rev-card');rc.href=c.reviewUrl;rc.hidden=false;}
+  }).catch(function(){});
+  /* menú: precios, agotados, ocultos y especiales del día que pone Administración */
+  function applyMenu(M){window.__menu=M;var I=M.items||{};
+    function mark(el,on){el.classList.toggle('sold',on);if(on){if(!el.dataset.txt)el.dataset.txt=el.innerHTML;el.textContent='Agotado';el.setAttribute('aria-disabled','true');}else if(el.dataset.txt){el.innerHTML=el.dataset.txt;delete el.dataset.txt;el.removeAttribute('aria-disabled');}}
+    function m2(n){return '$'+(n%1?n.toFixed(2):n);}
+    document.querySelectorAll('[data-add]').forEach(function(b){var o=I[b.dataset.add];if(!o)return;
+      if(o.price!=null){b.dataset.price=o.price;if(b.classList.contains('add-p')&&!o.soldOut&&/^\$/.test(b.textContent.trim()))b.textContent=m2(o.price);var card=b.closest('.fcard,.promo,.combo,.offer,article');var pr=card&&card.querySelector('.price');if(pr&&!b.classList.contains('add-p'))pr.textContent=m2(o.price);}
+      mark(b,!!o.soldOut);if(o.hidden){var row=b.closest('.li,.fcard,.promo,.mini')||b;row.hidden=true;}});
+    document.querySelectorAll('[data-combo]').forEach(function(b){var o=I['Almuerzo #'+(+b.dataset.combo+1)];if(!o)return;if(o.price!=null&&window.__combos){window.__combos[+b.dataset.combo].p=o.price;var pr=b.closest('.combo').querySelector('.price');if(pr)pr.textContent=m2(o.price);}mark(b,!!o.soldOut);if(o.hidden)b.closest('.combo').hidden=true;});
+    var cn=I['Cena Navideña 10-12 personas'];if(cn){if(cn.price!=null&&window.__SPECIAL){window.__SPECIAL.cena.p=cn.price;var pc=document.querySelector('[data-special="cena"]').closest('.promo').querySelector('.price');if(pc)pc.textContent=m2(cn.price);}document.querySelectorAll('[data-special="cena"]').forEach(function(b){mark(b,!!cn.soldOut);});}
+    if(window.__pz)window.__pz(I);
+    ['parrilla','club'].forEach(function(pl){var sp=(M.specials||[]).filter(function(x){return x.place===pl;}),host=document.getElementById('today-'+pl);
+      if(!sp.length){if(host)host.remove();return;}
+      if(!host){host=document.createElement('div');host.className='today';host.id='today-'+pl;var anchor=pl==='club'?document.getElementById('cpanels'):document.querySelector('#menu .wrap .head-row');if(!anchor)return;anchor.parentNode.insertBefore(host,pl==='club'?anchor:anchor.nextSibling);}
+      host.innerHTML='<h3>Especiales de hoy</h3><div class="tl">'+sp.map(function(x){var nm=x.name+(pl==='club'?' (Club Brava)':'');return '<div class="ti"><div><b>'+esc(x.name)+(x.soldOut?'<i class="sold-tag">Agotado</i>':'')+'</b>'+(x.desc?'<small>'+esc(x.desc)+'</small>':'')+'</div>'+(x.soldOut?'':'<button class="add-p" type="button" data-add="'+esc(nm)+'" data-price="'+x.price+'" aria-label="Agregar '+esc(x.name)+', '+m2(x.price)+'">'+m2(x.price)+'</button>')+'</div>';}).join('')+'</div>';});
+  }
+  function loadMenu(){fetch(API+'/api/menu',{cache:'no-store'}).then(function(r){return r.json();}).then(applyMenu).catch(function(){});}
+  loadMenu();setInterval(loadMenu,120000);
   try{var mp=JSON.parse(localStorage.getItem('pb-me')||'{}');if(mp.n)document.getElementById('o-nombre').value=mp.n;if(mp.t)document.getElementById('o-tel').value=mp.t;}catch(e){}
   function orderLink(){
     var del=(vals('cart','entrega')[0]||'').indexOf('Delivery')>-1, prog=(vals('cart','cuando')[0]||'').indexOf('Programar')>-1;
-    document.getElementById('addr-f').hidden=!del; document.getElementById('when-f').hidden=!prog;
-    document.getElementById('closed').hidden=cfg.open!==false; document.getElementById('o-send').disabled=cfg.open===false;
+    var H=cfg.hours||{},SC=cfg.sched||{},DV=cfg.delivery||{},closedNow=H.enabled&&H.openNow===false,canSched=SC.enabled&&SC.slots&&SC.slots.length;
+    if(closedNow&&canSched&&!prog){setWhen(true);prog=true;}
+    document.querySelector('.co-when').hidden=!canSched;
+    document.getElementById('addr-f').hidden=!del; document.getElementById('when-f').hidden=!prog; fillSlots();
+    var zOn=del&&DV.enabled&&DV.zones&&DV.zones.length;document.getElementById('zone-f').hidden=!zOn;fillZones();
+    var cl=document.getElementById('closed');
+    if(cfg.open===false){cl.hidden=false;cl.textContent='Ahora mismo no estamos recibiendo órdenes en línea. Puedes llamar al 787-690-3922.';}
+    else if(closedNow&&!prog){cl.hidden=false;cl.textContent=H.msg+(canSched?' Programa tu orden para cuando abramos.':'');}
+    else if(closedNow){cl.hidden=false;cl.textContent=H.msg+' Tu orden queda programada.';}
+    else cl.hidden=true;
+    document.getElementById('o-send').disabled=cfg.open===false||(closedNow&&!prog);
     var rr=document.getElementById('co-redeem'), canR=!!(me&&me.points>=me.rules.redeemPoints&&total()>0);
     rr.hidden=!canR; if(canR)document.getElementById('redeem-lbl').textContent='Usar '+me.rules.redeemPoints+' puntos: -$'+me.rules.redeemValue+' (tienes '+me.points.toLocaleString('es-PR')+')';
     var disc=canR&&document.getElementById('o-redeem').checked?Math.min(me.rules.redeemValue,total()):0;
-    document.getElementById('cart-total').textContent=money(total()-disc);
+    var cOff=0;if(CUP){cOff=CUP.type==='pct'?Math.round((total()-disc)*CUP.pct)/100:Math.min(CUP.amt,total()-disc);if(CUP.min&&total()-disc<CUP.min){cOff=0;}}
+    var zn=zOn?(DV.zones.filter(function(z){return z.name===document.getElementById('o-zona').value;})[0]):null,fee=zn?zn.fee:0;
+    var minLeft=zOn&&DV.minOrder&&total()<DV.minOrder?DV.minOrder-total():0;
+    document.getElementById('zone-h').textContent=minLeft?'El delivery es para órdenes de $'+DV.minOrder+' o más. Te faltan '+money(Math.round(minLeft*100)/100)+'.':(zn?'Delivery a '+zn.name+': '+money(fee):'');
+    var L=[];if(disc||cOff||fee){L.push(['Subtotal',money(total())]);if(disc)L.push(['Puntos','-'+money(disc),1]);if(cOff)L.push(['Cupón '+CUP.code,'-'+money(cOff),1]);if(fee)L.push(['Delivery',money(fee)]);}
+    document.getElementById('co-lines').innerHTML=L.map(function(x){return '<div'+(x[2]?' class="neg"':'')+'><span>'+x[0]+'</span><span>'+x[1]+'</span></div>';}).join('');
+    document.getElementById('cart-total').textContent=money(Math.round((total()-disc-cOff+fee)*100)/100);
     document.getElementById('co-acct').innerHTML=acct?'Ordenando como <b style="color:#fff">'+acct.name+'</b>. <a href="#cuenta" data-close>Ver mi cuenta</a>':'Tus puntos se guardan con tu teléfono. <a href="#cuenta" data-close>Crea tu cuenta</a> para verlos y canjearlos.';
     var tel=document.getElementById('o-tel'); if(me){tel.value=fmtPhone(me.phone);tel.readOnly=true;if(!document.getElementById('o-nombre').value)document.getElementById('o-nombre').value=me.name;}else tel.readOnly=false;
-    var pts=Math.floor((total()-disc)*(cfg.pointsPerDollar||0));
+    var pts=Math.floor((total()-disc-cOff)*(cfg.pointsPerDollar||0));
     document.getElementById('co-pts').innerHTML=pts?'<b>+'+pts.toLocaleString('es-PR')+'</b> puntos Brava con esta orden':'';
   }
+  var CUP=null;
+  function setWhen(prog){document.querySelectorAll('.co-when button').forEach(function(b,i){b.setAttribute('aria-pressed',(i===1)===prog);});}
+  function fillSlots(){var SC=cfg.sched||{},d=document.getElementById('o-dia'),h=document.getElementById('o-hora');if(!SC.slots)return;
+    var key=JSON.stringify(SC.slots.map(function(x){return x.date+x.times.length;}));if(d.dataset.k!==key){var cur=d.value;d.dataset.k=key;d.innerHTML=SC.slots.map(function(x){return '<option value="'+x.date+'">'+x.label+'</option>';}).join('');if(cur)d.value=cur;h.dataset.d='';}
+    if(h.dataset.d!==d.value){var cu=h.value,day=SC.slots.filter(function(x){return x.date===d.value;})[0];h.dataset.d=d.value;h.innerHTML=day?day.times.map(function(t){return '<option value="'+t+'">'+new Date('2000-01-01T'+t).toLocaleTimeString('es-PR',{hour:'numeric',minute:'2-digit'})+'</option>';}).join(''):'';if(cu)h.value=cu;}}
+  function fillZones(){var DV=cfg.delivery||{},z=document.getElementById('o-zona');if(!DV.zones)return;var key=JSON.stringify(DV.zones);if(z.dataset.k===key)return;var cur=z.value;z.dataset.k=key;
+    z.innerHTML='<option value="">Escoge tu barrio</option>'+DV.zones.map(function(x){return '<option value="'+esc(x.name)+'">'+esc(x.name)+' · '+money(x.fee)+'</option>';}).join('');if(cur)z.value=cur;}
+  ['o-dia','o-hora','o-zona'].forEach(function(id){document.getElementById(id).addEventListener('change',orderLink);});
+  document.getElementById('cup-go').addEventListener('click',function(){var c=v('o-cup').toUpperCase(),h=document.getElementById('cup-h');if(!c){CUP=null;h.textContent='';orderLink();return;}
+    fetch(API+'/api/coupon/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c,subtotal:total()})}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Cupón inválido');return d;});})
+      .then(function(d){var pct=/%/.test(d.label);CUP={code:d.code,pct:pct?parseFloat(d.label):0,amt:pct?0:d.off,type:pct?'pct':'amt',label:d.label};h.style.color='#4ADE80';h.textContent='✓ '+d.label;orderLink();})
+      .catch(function(x){CUP=null;h.style.color='#FF8A8A';h.textContent=x.message;orderLink();});});
   function waText(){var del=(vals('cart','entrega')[0]||'').indexOf('Delivery')>-1;
     return 'Hola, quiero hacer esta orden:\n'+cart.map(function(i){return '- '+i.q+' x '+i.n+' '+money(i.p*i.q);}).join('\n')+'\nTotal: '+money(total())+'\nEntrega: '+(del?'Delivery a '+v('o-dir'):'Recoger')+'\nNombre: '+v('o-nombre')+'\nTeléfono: '+v('o-tel')+(v('o-nota')?'\nNota: '+v('o-nota'):'');}
   document.getElementById('co').addEventListener('submit',function(e){
@@ -1766,17 +1850,20 @@ body.onform .cartbtn,body.onform .wa{display:none}
     if(!v('o-nombre'))return bad('o-nombre','Escribe tu nombre.');
     if(v('o-tel').replace(/\D/g,'').length<10)return bad('o-tel','Escribe un teléfono de 10 dígitos para avisarte.');
     if(del&&!v('o-dir'))return bad('o-dir','Escribe la dirección para el delivery.');
-    if(prog&&!v('o-hora'))return bad('o-hora','Escoge la hora.');
-    var hr=v('o-hora'), pickup=prog?('A las '+new Date('2000-01-01T'+hr).toLocaleTimeString('es-PR',{hour:'numeric',minute:'2-digit'})):'Lo antes posible';
+    if(prog&&(!v('o-dia')||!v('o-hora')))return bad('o-hora','Escoge el día y la hora.');
+    var zOn=del&&cfg.delivery&&cfg.delivery.enabled&&cfg.delivery.zones&&cfg.delivery.zones.length;
+    if(zOn&&!v('o-zona'))return bad('o-zona','Escoge tu barrio para el delivery.');
+    var pickup=prog?'Programada':'Lo antes posible';
     var btn=document.getElementById('o-send'); btn.disabled=true; btn.textContent='Enviando…';
     try{localStorage.setItem('pb-me',JSON.stringify({n:v('o-nombre'),t:v('o-tel')}));}catch(x){}
     var hd={'Content-Type':'application/json'};if(acct)hd.Authorization='Bearer '+acct.token;
-    fetch(API+'/api/orders',{method:'POST',headers:hd,body:JSON.stringify({items:cart,name:v('o-nombre'),phone:v('o-tel'),type:del?'delivery':'pickup',address:v('o-dir'),note:v('o-nota'),pickup:pickup,redeem:!!(acct&&document.getElementById('o-redeem').checked&&!document.getElementById('co-redeem').hidden)})})
+    fetch(API+'/api/orders',{method:'POST',headers:hd,body:JSON.stringify({items:cart,name:v('o-nombre'),phone:v('o-tel'),type:del?'delivery':'pickup',address:v('o-dir'),note:v('o-nota'),pickup:pickup,when:prog?{date:v('o-dia'),time:v('o-hora')}:null,zone:zOn?v('o-zona'):'',coupon:CUP?CUP.code:'',redeem:!!(acct&&document.getElementById('o-redeem').checked&&!document.getElementById('co-redeem').hidden)})})
     .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'No pudimos enviar la orden.');return d;});})
     .then(function(d){var o=d.order;if(window.bTrack)bTrack('order',del?'delivery':'pickup',o.code,o.total);cart=[];save();render();document.getElementById('o-redeem').checked=false;if(acct)loadMe();
       try{var h=JSON.parse(localStorage.getItem('pb-orders')||'[]');h.unshift(o.code);localStorage.setItem('pb-orders',JSON.stringify(h.slice(0,10)));}catch(x){}
       document.getElementById('cart-foot').hidden=true;
-      document.getElementById('cart-body').innerHTML='<div class="done-v"><div class="ok" aria-hidden="true">✓</div><div class="cd">#'+o.code+'</div><p>¡Recibimos tu orden, '+o.name+'! Estará lista en unos '+d.prepMinutes+' minutos. Total: '+money(o.total)+'. Ganaste <b style="color:var(--yellow)">'+o.points.toLocaleString('es-PR')+' puntos</b>.</p><a class="btn grad" href="'+TRACK+'/p/'+o.code+'">Seguir mi orden</a><button class="btn ghost" type="button" data-close>Cerrar</button></div>';
+      CUP=null;document.getElementById('o-cup').value='';document.getElementById('cup-h').textContent='';
+      document.getElementById('cart-body').innerHTML='<div class="done-v"><div class="ok" aria-hidden="true">✓</div><div class="cd">#'+o.code+'</div><p>¡Recibimos tu orden, '+o.name+'! '+(d.scheduled?'Quedó '+o.pickup.toLowerCase()+'.':'Estará lista en unos '+d.prepMinutes+' minutos.')+(d.birthday?' 🎂 ¡Puntos extra por tu mes de cumpleaños!':'')+' Total: '+money(o.total)+'. Ganaste <b style="color:var(--yellow)">'+o.points.toLocaleString('es-PR')+' puntos</b>.</p><a class="btn grad" href="'+TRACK+'/p/'+o.code+'">Seguir mi orden</a><button class="btn ghost" type="button" data-close>Cerrar</button></div>';
     })
     .catch(function(x){err.innerHTML=x.message+' <a href="https://wa.me/19392312872?text='+encodeURIComponent(waText())+'" style="color:#fff">Enviarla por WhatsApp</a>';})
     .then(function(){btn.disabled=false;btn.textContent='Enviar orden';orderLink();});
