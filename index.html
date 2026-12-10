@@ -712,6 +712,20 @@ body.onform .cartbtn,body.onform .wa{display:none}
 @media (max-width:760px){.bsl-slide.side .bsl-bg{width:100%;height:auto;top:0;bottom:auto;-webkit-mask-image:linear-gradient(0deg,transparent,#000 40%);mask-image:linear-gradient(0deg,transparent,#000 40%)}.bsl{margin:24px -20px 0}.bsl-track{border-radius:0;border-left:0;border-right:0}.bsl-slide{aspect-ratio:auto;min-height:440px;align-items:flex-end}.bsl-slide::after{background:linear-gradient(0deg,rgba(5,5,10,.96) 0%,rgba(5,5,10,.82) 42%,rgba(5,5,10,.1) 75%,transparent)}.bsl-tx{padding:24px 22px 26px}.bsl-tx p{font-size:15.5px;margin:10px 0 16px}.bsl-pz{top:6%;right:50%;transform:translateX(50%);width:62%;animation-name:bslspinm}.bsl-arr{display:none}}
 @keyframes bslspinm{from{transform:translateX(50%) rotate(0)}to{transform:translateX(50%) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.bsl-pz{animation:none}.bsl-track{scroll-behavior:auto}}
+
+.acct[hidden],.staff[hidden]{display:none!important}
+.who-seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--s1);border:1px solid var(--line);margin:6px auto 14px}
+.who-seg button{border:0;background:none;color:var(--mute);font:inherit;font-weight:800;font-size:15px;padding:11px 18px;border-radius:10px;cursor:pointer;min-height:44px}
+.who-seg button[aria-selected="true"]{background:var(--grad);color:#fff}
+.staff{padding-bottom:60px}.st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st-tile{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;background:var(--s1);border:1px solid var(--line);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
+.st-tile:hover{border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+.st-tile .st-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(123,47,247,.18);color:#A57BFF;margin-bottom:6px}.st-tile .st-ic svg{width:26px;height:26px}
+.st-tile b{font-family:var(--head);font-weight:900;font-style:italic;text-transform:uppercase;font-size:26px;line-height:1}
+.st-tile small{color:var(--mute);font-size:14px;font-weight:600}
+.st-tile.big{grid-column:1/-1;background:linear-gradient(120deg,rgba(30,91,255,.28),rgba(123,47,247,.28));border-color:rgba(123,47,247,.6)}.st-tile.big .st-ic{background:var(--yellow);color:#000}.st-tile.big b{font-size:34px}
+.st-note{color:var(--mute);font-size:14px;text-align:center;margin:18px auto 0;max-width:520px}
+@media (max-width:640px){.st-grid{grid-template-columns:1fr 1fr}.st-tile{padding:16px}.st-tile b{font-size:22px}.who-seg button{padding:10px 12px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.btn,.combo,.card{transition:none}}
 
 /* responsive */
@@ -1106,9 +1120,14 @@ body.onform .cartbtn,body.onform .wa{display:none}
   <div class="fp-hero"><div class="wrap">
     <a class="back" href="#parrilla">← Volver al inicio</a>
     <h1>Mi cuenta</h1>
+    <div class="who-seg" role="tablist" aria-label="Tipo de cuenta"><button type="button" role="tab" id="ws-cli" aria-selected="true" aria-controls="acct">Cliente</button><button type="button" role="tab" id="ws-eq" aria-selected="false" aria-controls="staff">Equipo y administración</button></div>
     <p id="acct-sub">Gana 10 puntos por cada $1. Con 500 puntos tienes $5 de descuento.</p>
   </div></div>
-  <div class="wrap acct" id="acct"></div>
+  <div class="wrap acct" id="acct" role="tabpanel" aria-labelledby="ws-cli"></div>
+  <div class="wrap staff" id="staff" role="tabpanel" aria-labelledby="ws-eq" hidden>
+    <div class="st-grid"><a class="st-tile big" href="https://parrillabrava.ample.run/admin"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><b>Administración</b><small>Dashboard, órdenes, catering, usuarios y turnos</small></a><a class="st-tile" href="https://parrillabrava.ample.run/cocina"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14a6 6 0 0 1 12 0v2H6z"/><path d="M4 18h16M12 4v4"/></svg></span><b>Cocina</b><small>Órdenes de comida</small></a><a class="st-tile" href="https://parrillabrava.ample.run/barra"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3z"/><path d="M12 14v6M8 21h8"/></svg></span><b>Barra</b><small>Bebidas y tragos</small></a><a class="st-tile" href="https://parrillabrava.ample.run/host"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Host</b><small>Mesas y reservaciones</small></a><a class="st-tile" href="https://parrillabrava.ample.run/mesero"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><b>Mesero</b><small>Tomar órdenes en la mesa</small></a><a class="st-tile" href="https://parrillabrava.ample.run/delivery"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h3l3-7h4l2 7M12 10 10 6H7"/></svg></span><b>Delivery</b><small>Aceptar órdenes y ruta</small></a><a class="st-tile" href="https://parrillabrava.ample.run/"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Ponchar</b><small>Entrada y salida de turno</small></a></div>
+    <p class="st-note">Entra con tu PIN o con tu usuario y contraseña. Cada empleado ve solo su pantalla. Si no tienes acceso, pídeselo al administrador.</p>
+  </div>
 </main>
 
 
@@ -1253,7 +1272,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
 <footer>
   <div class="wrap">
     <div class="l"><img src="img/logo.png" alt=""><span>Lechonera La Parrilla Brava y Club Brava Restaurant<br>Carr. 31, Barrio Peña Pobre, Naguabo, PR</span></div>
-    <span><a href="tel:+17876903922">787-690-3922</a> &nbsp; <a href="https://wa.me/19392312872">WhatsApp</a> &nbsp; <a href="https://www.facebook.com/share/1FL88EBeAF/">Facebook</a></span>
+    <span><a href="tel:+17876903922">787-690-3922</a> &nbsp; <a href="https://wa.me/19392312872">WhatsApp</a> &nbsp; <a href="https://www.facebook.com/share/1FL88EBeAF/">Facebook</a> &nbsp; <a href="#equipo">Acceso del equipo</a></span>
   </div>
 </footer>
 
@@ -1378,6 +1397,16 @@ body.onform .cartbtn,body.onform .wa{display:none}
   document.getElementById('pk-go').addEventListener('click',function(){pkDo(true);});
 
 
+
+  /* mi cuenta: cliente o equipo */
+  (function(){var c=document.getElementById('ws-cli'),e=document.getElementById('ws-eq');if(!c)return;
+    function set(eq){c.setAttribute('aria-selected',!eq);e.setAttribute('aria-selected',eq);document.getElementById('acct').hidden=eq;document.getElementById('staff').hidden=!eq;
+      document.getElementById('acct-sub').textContent=eq?'Escoge tu área para entrar con tu PIN o usuario.':'Gana 10 puntos por cada $1. Con 500 puntos tienes $5 de descuento.';
+      try{sessionStorage.setItem('brava-who',eq?'eq':'cli');}catch(x){}}
+    c.onclick=function(){set(false);};e.onclick=function(){set(true);};
+    window.__staffView=function(){set(true);};
+    try{if(sessionStorage.getItem('brava-who')==='eq')set(true);}catch(x){}
+  })();
   /* banner slider */
   (function(){var tr=document.getElementById('bsl-track');if(!tr)return;var sl=tr.children,dots=document.querySelectorAll('#bsl-dots button'),cur=0,timer=null,paused=false,
       reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1818,9 +1847,10 @@ body.onform .cartbtn,body.onform .wa{display:none}
       ['menu','temporada','eventos','visitanos','c-carta','c-menu','c-visit'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}
   })();
   function show(){
-    var h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase(),AL={'ordenar':'menu','pedir':'menu','order':'menu','eventos-salon':'salon','evento':'salon','club':'club-brava','reservacion':'reservar','reservaciones':'reservar','mesa':'reservar','carta':'c-carta','especiales':'temporada'};
+    var h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase(),AL={'equipo':'cuenta','admin':'cuenta','ordenar':'menu','pedir':'menu','order':'menu','eventos-salon':'salon','evento':'salon','club':'club-brava','reservacion':'reservar','reservaciones':'reservar','mesa':'reservar','carta':'c-carta','especiales':'temporada'};
     if(AL[h])h=AL[h]; var tgt=!views[h]&&h&&document.getElementById(h); var vw=tgt&&tgt.closest('.view');
-    current=views[h]?h:(vw?vw.id:'parrilla');
+    var wantStaff=/^#(equipo|admin)$/i.test(location.hash);
+    current=views[h]?h:(vw?vw.id:'parrilla');if(wantStaff&&window.__staffView)setTimeout(window.__staffView,0);
     Object.keys(views).forEach(function(k){views[k].hidden=k!==current;});
     document.body.classList.toggle('club',current==='club-brava'||current==='pizza'); document.body.classList.toggle('onform',current==='catering'||current==='salon'||current==='cuenta'||current==='reservar'||current==='pizza'); if(current==='cuenta'&&window.renderAcct)window.renderAcct();
     var sw=(current==='club-brava'||current==='pizza')?'club-brava':'parrilla'; document.querySelectorAll('.switch a').forEach(function(a){a.dataset.view===sw?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});

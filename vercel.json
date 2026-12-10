@@ -7,6 +7,41 @@
   ],
   "redirects": [
     {
+      "source": "/equipo",
+      "destination": "/#equipo",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "destination": "https://parrillabrava.ample.run/admin",
+      "permanent": false
+    },
+    {
+      "source": "/cocina",
+      "destination": "https://parrillabrava.ample.run/cocina",
+      "permanent": false
+    },
+    {
+      "source": "/barra",
+      "destination": "https://parrillabrava.ample.run/barra",
+      "permanent": false
+    },
+    {
+      "source": "/host",
+      "destination": "https://parrillabrava.ample.run/host",
+      "permanent": false
+    },
+    {
+      "source": "/mesero",
+      "destination": "https://parrillabrava.ample.run/mesero",
+      "permanent": false
+    },
+    {
+      "source": "/delivery",
+      "destination": "https://parrillabrava.ample.run/delivery",
+      "permanent": false
+    },
+    {
       "source": "/pizza",
       "destination": "/?src=pizza#pizza",
       "permanent": false
