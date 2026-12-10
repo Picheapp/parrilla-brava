@@ -8,6 +8,7 @@ const catering = require('./catering');
 const users = require('./users');
 const timeclock = require('./timeclock');
 const analytics = require('./analytics');
+const shop = require('./shop');
 const makeExtra = require('./extra');
 let extra;
 
@@ -44,8 +45,8 @@ if (process.env.DATABASE_URL) {
       await pool.query(`create table if not exists customers(phone text primary key, name text, pin_hash text not null, created_at timestamptz default now())`);
     },
     async insert(o) {
-      const r = await pool.query(`insert into orders(code,status,type,name,phone,address,note,pickup,subtotal,points,items,discount,redeemed) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) returning *`,
-        [o.code, o.status, o.type, o.name, o.phone, o.address, o.note, o.pickup, o.subtotal, o.points, JSON.stringify(o.items), o.discount || 0, o.redeemed || 0]);
+      const r = await pool.query(`insert into orders(code,status,type,name,phone,address,note,pickup,subtotal,points,items,discount,redeemed,delivery_fee,coupon,coupon_off,sched_date,zone) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18) returning *`,
+        [o.code, o.status, o.type, o.name, o.phone, o.address, o.note, o.pickup, o.subtotal, o.points, JSON.stringify(o.items), o.discount || 0, o.redeemed || 0, o.delivery_fee || 0, o.coupon || null, o.coupon_off || 0, o.sched_date || null, o.zone || null]);
       return row(r.rows[0]);
     },
     async byCode(code) { const r = await pool.query(`select * from orders where code=$1`, [code]); return r.rows[0] ? row(r.rows[0]) : null; },
@@ -72,7 +73,7 @@ if (process.env.DATABASE_URL) {
     async getSettings() { const r = await pool.query(`select value from settings where key='app'`); return Object.assign({}, DEFAULT_SETTINGS, r.rows[0] ? r.rows[0].value : {}); },
     async setSettings(v) { await pool.query(`insert into settings(key,value) values('app',$1) on conflict(key) do update set value=$1`, [JSON.stringify(v)]); return v; }
   };
-  function row(r) { return Object.assign({}, r, { subtotal: Number(r.subtotal), discount: Number(r.discount || 0) }); }
+  function row(r) { return Object.assign({}, r, { subtotal: Number(r.subtotal), discount: Number(r.discount || 0), delivery_fee: Number(r.delivery_fee || 0), coupon_off: Number(r.coupon_off || 0) }); }
 } else {
   console.warn('DATABASE_URL no está definido: usando memoria (solo para pruebas).');
   const mem = { orders: [], settings: Object.assign({}, DEFAULT_SETTINGS), seq: 0, customers: {} };
@@ -112,7 +113,7 @@ function verify(tok) {
 function cors(req, res) {
   const o = req.headers.origin;
   if (o && (ORIGINS.includes('*') || ORIGINS.includes(o))) { res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin'); }
-  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,PUT,OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,PUT,DELETE,OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
 }
 function send(res, code, data) { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(data)); }
@@ -125,7 +126,7 @@ function checkPin(pin, h) { const [salt, hex] = String(h).split(':'); const a = 
 const hits = new Map();
 function limited(ip) { const now = Date.now(), w = hits.get(ip) || []; const r = w.filter(t => now - t < 600e3); r.push(now); hits.set(ip, r); return r.length > 12; }
 function publicOrder(o) {
-  return { driver: o.driver ? String(o.driver).split(' ')[0] : null, out_at: o.out_at || null, code: o.code, status: o.status, type: o.type, name: (o.name || '').split(' ')[0], created_at: o.created_at, ready_at: o.ready_at, subtotal: o.subtotal, discount: o.discount || 0, redeemed: o.redeemed || 0, total: money(o.subtotal - (o.discount || 0)), points: o.points, pickup: o.pickup, items: o.items.map(i => ({ n: i.n, q: i.q, p: i.p })) };
+  return { driver: o.driver ? String(o.driver).split(' ')[0] : null, out_at: o.out_at || null, code: o.code, status: o.status, type: o.type, name: (o.name || '').split(' ')[0], created_at: o.created_at, ready_at: o.ready_at, subtotal: o.subtotal, discount: o.discount || 0, redeemed: o.redeemed || 0, delivery_fee: o.delivery_fee || 0, coupon: o.coupon || null, coupon_off: o.coupon_off || 0, sched_date: o.sched_date || null, zone: o.zone || null, total: money(o.subtotal - (o.discount || 0) + (o.delivery_fee || 0)), points: o.points, pickup: o.pickup, items: o.items.map(i => ({ n: i.n, q: i.q, p: i.p })) };
 }
 
 /* ---------------- routes ---------------- */
@@ -153,17 +154,25 @@ async function handle(req, res) {
   if (await catering.handle(req, res, { p, role, ip, send, body, limited })) return;
   if (await users.handle(req, res, { p, kind: role ? kind : null, uid, send, body })) return;
   if (await analytics.handle(req, res, { p, role, ip, send, body, limited: k => { const now = Date.now(), w = (hits.get(k) || []).filter(t => now - t < 60e3); w.push(now); hits.set(k, w); return w.length > 60; } })) return;
+  if (await shop.handle(req, res, { p, kind, role, send, body })) return;
   if (await timeclock.handle(req, res, { p, kind, uid, role, send, body, limited, ip })) return;
   if (await extra(req, res, { p, role, custPhone })) return;
 
-  if (p === '/api/config' && req.method === 'GET') { const s = await db.getSettings(); return send(res, 200, { open: s.open, prepMinutes: s.prepMinutes, pointsPerDollar: s.pointsPerDollar, redeemPoints: s.redeemPoints, redeemValue: s.redeemValue, modules: mods(s) }); }
+  if (p === '/api/config' && req.method === 'GET') { const s = await db.getSettings(); const sh = shop.publicConfig(); return send(res, 200, Object.assign({ open: s.open, prepMinutes: s.prepMinutes, pointsPerDollar: s.pointsPerDollar, redeemPoints: s.redeemPoints, redeemValue: s.redeemValue, modules: mods(s) }, sh)); }
 
   if (p === '/api/orders' && req.method === 'POST') {
     if (limited(ip)) return send(res, 429, { error: 'Demasiadas órdenes seguidas. Llama al 787-690-3922.' });
     let b; try { b = await body(req); } catch { return send(res, 400, { error: 'Orden inválida.' }); }
     const s = await db.getSettings();
     if (!s.open) return send(res, 409, { error: 'Ahora mismo no estamos recibiendo órdenes en línea. Llama al 787-690-3922.' });
-    const items = (Array.isArray(b.items) ? b.items : []).slice(0, 60).map(i => {
+    // ¿para cuándo?
+    let when = null;
+    if (b.when && b.when.date) {
+      const day = shop.slots().find(d => d.date === b.when.date);
+      if (!day || !day.times.includes(b.when.time)) return send(res, 400, { error: 'Esa hora ya no está disponible. Escoge otra.' });
+      when = { date: day.date, time: b.when.time, label: day.label };
+    } else if (!shop.status().openNow) return send(res, 409, { error: shop.status().msg + ' Puedes programar tu orden para cuando abramos.', closed: true });
+    let items = (Array.isArray(b.items) ? b.items : []).slice(0, 60).map(i => {
       const n = clean(i.n, 120), q = Math.max(1, Math.min(50, parseInt(i.q, 10) || 1)), pr = money(Math.max(0, Math.min(1000, Number(i.p) || 0)));
       return { n, q, p: pr, station: station(n), done: false };
     }).filter(i => i.n);
@@ -173,18 +182,33 @@ async function handle(req, res) {
     if (!name) return send(res, 400, { error: 'Escribe tu nombre.' });
     if (phone.length !== 10) return send(res, 400, { error: 'Escribe un teléfono de 10 dígitos.' });
     if (type === 'delivery' && !clean(b.address)) return send(res, 400, { error: 'Escribe la dirección para el delivery.' });
+    const ck = shop.checkItems(items); if (ck.error) return send(res, 409, { error: ck.error, soldOut: true }); items = ck.items;
+    const schedDate = when ? when.date : new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date());
+    const cap = await shop.checkCaps(items, schedDate, process.env.DATABASE_URL ? null : await db.list(24 * 40, 20000)); if (cap.error) return send(res, 409, { error: cap.error });
     const subtotal = money(items.reduce((a, i) => a + i.p * i.q, 0));
-    let discount = 0, redeemed = 0;
+    let fee = 0, zone = null;
+    if (type === 'delivery' && shop.S.delivery.enabled) {
+      const z = shop.zoneFor(clean(b.zone, 40)); if (!z) return send(res, 400, { error: 'Escoge tu barrio para el delivery.' });
+      zone = z.name; fee = money(z.fee);
+      if (shop.S.delivery.minOrder && subtotal < shop.S.delivery.minOrder) return send(res, 400, { error: 'El delivery es para órdenes de $' + shop.S.delivery.minOrder + ' o más.' });
+    }
+    let discount = 0, redeemed = 0, couponCode = null, couponOff = 0;
     if (b.redeem) {
       if (!custPhone) return send(res, 401, { error: 'Entra a tu cuenta para usar tus puntos.' });
-      const bal = await db.balance(custPhone), avail = bal.earned - bal.redeemed;
+      const bal = await db.balance(custPhone), avail = bal.earned - bal.redeemed + await shop.bonusTotal(custPhone);
       if (avail < s.redeemPoints) return send(res, 400, { error: 'No tienes puntos suficientes para canjear.' });
       redeemed = Number(s.redeemPoints); discount = money(Math.min(Number(s.redeemValue), subtotal));
     }
-    const o = { status: 'nuevo', type, name, phone, address: type === 'delivery' ? clean(b.address, 200) : '', note: clean(b.note, 300), pickup: clean(b.pickup, 40) || 'Lo antes posible', subtotal, discount, redeemed, points: Math.floor((subtotal - discount) * (Number(s.pointsPerDollar) || 0)), items };
+    if (b.coupon) { const c = shop.couponFor(b.coupon, subtotal - discount); if (c.error) return send(res, 400, { error: c.error }); couponCode = c.coupon.code; couponOff = c.off; discount = money(discount + c.off); }
+    const mult = await shop.pointsMult(phone);
+    const prevCount = process.env.DATABASE_URL ? await shop.orderCount(phone) : (await db.ordersByPhone(phone)).filter(o => o.status !== 'cancelado').length;
+    const pickup = when ? 'Programada: ' + when.label + ', ' + new Date('2000-01-01T' + when.time).toLocaleTimeString('es-PR', { hour: 'numeric', minute: '2-digit' }) : 'Lo antes posible';
+    const o = { status: 'nuevo', type, name, phone, address: type === 'delivery' ? clean(b.address, 200) : '', note: clean(b.note, 300), pickup, subtotal, discount, redeemed, points: Math.floor((subtotal - discount) * (Number(s.pointsPerDollar) || 0) * mult), items, delivery_fee: fee, coupon: couponCode, coupon_off: couponOff, sched_date: schedDate, zone };
     let saved, tries = 0;
     while (!saved && tries++ < 5) { o.code = newCode(); try { saved = await db.insert(o); } catch (e) { if (!/unique/i.test(e.message)) throw e; } }
-    return send(res, 201, { order: publicOrder(saved), prepMinutes: s.prepMinutes });
+    if (couponCode) shop.useCoupon(couponCode).catch(() => {});
+    shop.afterOrder(phone, prevCount).catch(e => console.error('referido', e.message));
+    return send(res, 201, { order: publicOrder(saved), prepMinutes: s.prepMinutes, scheduled: !!when, birthday: mult > 1 });
   }
 
   let m;
@@ -208,6 +232,7 @@ async function handle(req, res) {
       if (!past.some(o => o.code === code)) return send(res, 403, { error: 'Ese número de orden no es de este teléfono.', needCode: true });
     }
     await db.addCustomer({ phone, name, pin_hash: hashPin(pin) });
+    await shop.onRegister(phone, b).catch(e => console.error('registro', e.message));
     return send(res, 201, { token: sign('c' + phone), name });
   }
   if (p === '/api/account/login' && req.method === 'POST') {
@@ -221,11 +246,17 @@ async function handle(req, res) {
   if (p === '/api/account/me' && req.method === 'GET') {
     if (!custPhone) return send(res, 401, { error: 'Entra a tu cuenta.' });
     const c = await db.getCustomer(custPhone); if (!c) return send(res, 401, { error: 'Entra a tu cuenta.' });
-    const [bal, list, s] = await Promise.all([db.balance(custPhone), db.ordersByPhone(custPhone), db.getSettings()]);
-    return send(res, 200, { name: c.name, phone: custPhone, since: c.created_at, points: bal.earned - bal.redeemed, earned: bal.earned, redeemedTotal: bal.redeemed,
+    const [bal, list, s, bonus, bonuses, x, ref] = await Promise.all([db.balance(custPhone), db.ordersByPhone(custPhone), db.getSettings(), shop.bonusTotal(custPhone), shop.bonuses(custPhone), shop.custExtra(custPhone), shop.ensureRef(custPhone)]);
+    return send(res, 200, { name: c.name, phone: custPhone, since: c.created_at, points: bal.earned - bal.redeemed + bonus, earned: bal.earned + bonus, redeemedTotal: bal.redeemed, bonuses, birthday: x.birthday || '', refCode: ref, referralPoints: shop.S.rewards.referralPoints, birthdayMult: shop.S.rewards.birthdayMult,
       rules: { pointsPerDollar: s.pointsPerDollar, redeemPoints: s.redeemPoints, redeemValue: s.redeemValue }, orders: list.map(o => Object.assign(publicOrder(o), { id: undefined })) });
   }
 
+  if (p === '/api/account/me' && req.method === 'PATCH') {
+    if (!custPhone) return send(res, 401, { error: 'Entra a tu cuenta.' });
+    let b; try { b = await body(req); } catch { return send(res, 400, { error: 'Datos inválidos.' }); }
+    if (b.birthday !== undefined && !(await shop.setBirthday(custPhone, b.birthday))) return send(res, 400, { error: 'Escoge el mes y el día de tu cumpleaños.' });
+    return send(res, 200, { ok: true });
+  }
   if (p === '/api/login' && req.method === 'POST') {
     if (limited('login:' + ip)) return send(res, 429, { error: 'Demasiados intentos. Espera unos minutos.' });
     let b; try { b = await body(req); } catch { return send(res, 400, { error: 'PIN inválido.' }); }
@@ -318,7 +349,7 @@ async function handle(req, res) {
   });
 }
 
-db.init().then(() => floor.init()).then(() => catering.init()).then(() => users.init()).then(() => timeclock.init()).then(() => analytics.init()).then(() => {
+db.init().then(() => floor.init()).then(() => catering.init()).then(() => users.init()).then(() => timeclock.init()).then(() => analytics.init()).then(() => shop.init()).then(() => {
   extra = makeExtra({ db, floor, send, body, clean, normPhone, money, newCode, publicOrder });
   http.createServer((req, res) => handle(req, res).catch(e => { console.error(e); send(res, 500, { error: 'Error del servidor.' }); }))
     .listen(PORT, () => console.log('Brava Órdenes en puerto ' + PORT));

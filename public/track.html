@@ -29,7 +29,8 @@ body{background:radial-gradient(70% 50% at 50% 0%,rgba(30,91,255,.28),transparen
 </style></head><body><main class="w" id="w"><img src="/logo.png" alt="La Parrilla Brava"><p class="hi">Buscando tu orden…</p></main>
 <script src="/common.js"></script>
 <script>
-const code=location.pathname.split('/').pop().toUpperCase(); let last=null;
+const code=location.pathname.split('/').pop().toUpperCase(); let last=null,REV='';
+B.api('/api/config').then(c=>{REV=c.reviewUrl||'';}).catch(()=>{});
 const S={nuevo:0,preparando:1,listo:2,completado:3};
 function render(d){const o=d.order,s=S[o.status]===undefined?-1:S[o.status],w=document.getElementById('w');
   const mins=Math.max(0,d.prepMinutes-B.mins(o.created_at));
@@ -40,10 +41,11 @@ function render(d){const o=d.order,s=S[o.status]===undefined?-1:S[o.status],w=do
    '<div class="big">'+big+'</div><div class="eta">'+eta+'</div>'+
    (o.status==='cancelado'?'':'<div class="steps"><div class="st '+(s>=0?'on':'')+' '+(s===0?'now':'')+'"><i>🧾</i>Recibida</div><div class="st '+(s>=1?'on':'')+' '+(s===1?'now':'')+'"><i>🔥</i>Preparando</div><div class="st '+(s>=2?'on':'')+' '+(s===2?'now':'')+'"><i>'+(o.type==='delivery'?'🛵':'✅')+'</i>'+(o.type==='delivery'?'En camino':'Lista')+'</div></div><div class="track"><b style="width:'+pct+'%"></b></div>')+
    (o.points&&o.status!=='cancelado'?'<div class="box pts"><span class="n">+'+o.points.toLocaleString('es-PR')+'</span><div><b>Puntos Brava ganados</b><div style="color:#D6D6DE;font-size:14px">Se suman a tu teléfono. Míralos y canjéalos en tu cuenta Brava.</div></div></div>':'')+
-   '<div class="box"><h2>Tu orden</h2>'+o.items.map(i=>'<div class="li"><span>'+i.q+'× '+B.esc(i.n)+'</span><span>'+B.money(i.p*i.q)+'</span></div>').join('')+''+(o.discount?'<div class="li" style="color:#86EFAC"><span>Puntos canjeados ('+o.redeemed+')</span><span>-'+B.money(o.discount)+'</span></div>':'')+'<div class="tot"><span>Total</span><b>'+B.money(o.total!=null?o.total:o.subtotal)+'</b></div><p style="color:var(--mute);font-size:14px;margin:6px 0 0">'+(o.type==='delivery'?'Delivery':'Recoger')+' · '+B.esc(o.pickup||'')+' · Pagas al recibir (efectivo, tarjeta o ATH Móvil).</p></div>'+
+   '<div class="box"><h2>Tu orden</h2>'+o.items.map(i=>'<div class="li"><span>'+i.q+'× '+B.esc(i.n)+'</span><span>'+B.money(i.p*i.q)+'</span></div>').join('')+''+(o.discount&&o.discount>(o.coupon_off||0)?'<div class="li" style="color:#86EFAC"><span>Puntos canjeados ('+o.redeemed+')</span><span>-'+B.money(o.discount-(o.coupon_off||0))+'</span></div>':'')+(o.coupon_off?'<div class="li" style="color:#86EFAC"><span>Cupón '+B.esc(o.coupon)+'</span><span>-'+B.money(o.coupon_off)+'</span></div>':'')+(o.delivery_fee?'<div class="li"><span>Delivery'+(o.zone?' a '+B.esc(o.zone):'')+'</span><span>'+B.money(o.delivery_fee)+'</span></div>':'')+'<div class="tot"><span>Total</span><b>'+B.money(o.total!=null?o.total:o.subtotal)+'</b></div><p style="color:var(--mute);font-size:14px;margin:6px 0 0">'+(o.type==='delivery'?'Delivery':'Recoger')+' · '+B.esc(o.pickup||'')+' · Pagas al recibir (efectivo, tarjeta o ATH Móvil).</p></div>'+
+   (o.status==='completado'&&REV?'<div class="box" style="text-align:center"><h2>¿Cómo estuvo todo?</h2><p style="color:#D6D6DE;margin:0 0 12px">Tu reseña en Google nos ayuda muchísimo.</p><a class="btn grad" href="'+B.esc(REV)+'" target="_blank" rel="noopener">⭐ Dejar reseña en Google</a></div>':'')+
    '<div class="btns"><a class="btn" href="tel:+17876903922">Llamar</a><a class="btn grad" href="https://wa.me/19392312872?text='+encodeURIComponent('Hola, tengo una pregunta sobre mi orden #'+o.code)+'">WhatsApp</a></div>'+
-   '<p style="margin-top:22px"><a href="https://parrilla-brava-ten.vercel.app" style="color:var(--mute)">Volver al menú</a></p>';
+   '<p style="margin-top:22px"><a href="https://laparrillabrava.com" style="color:var(--mute)">Volver al menú</a></p>';
   if(last&&last!==o.status){B.beep();}last=o.status;}
-async function load(){try{render(await B.api('/api/track/'+code));}catch(e){document.getElementById('w').innerHTML='<img src="/logo.png" alt=""><p class="hi">'+B.esc(e.message)+'</p><a class="btn grad" href="https://parrilla-brava-ten.vercel.app">Volver al menú</a>';}}
+async function load(){try{render(await B.api('/api/track/'+code));}catch(e){document.getElementById('w').innerHTML='<img src="/logo.png" alt=""><p class="hi">'+B.esc(e.message)+'</p><a class="btn grad" href="https://laparrillabrava.com">Volver al menú</a>';}}
 load();setInterval(load,8000);
 </script></body></html>

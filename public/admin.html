@@ -99,6 +99,12 @@ table.t{width:100%;border-collapse:collapse}
 .mobile-only{display:none}
 .bn{display:none}
 .hint{color:var(--mute);font-size:13.5px}
+.hdays{display:grid;gap:8px;margin-top:12px}.hday{display:grid;grid-template-columns:110px 1fr 1fr auto;gap:8px;align-items:center}.hday b{font-size:14.5px}.hday input{min-height:40px}
+.zones{display:grid;gap:8px;margin-top:10px}.zone{display:grid;grid-template-columns:1fr 110px auto;gap:8px}
+.mrow.off td{opacity:.55}.mrow .pin{max-width:110px;min-height:38px}.mrow .cin{max-width:90px;min-height:38px}.tgl{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--s2);color:var(--text);font:inherit;font-size:13px;font-weight:800;cursor:pointer}.tgl.on{background:#B42318;border-color:#B42318;color:#fff}.tgl.hid.on{background:#555;border-color:#555}
+.grp{font-size:12px;color:var(--mute);font-weight:700}
+@media (max-width:700px){.hday{grid-template-columns:1fr 1fr;}.hday b{grid-column:1/-1}}
+
 .blist{display:grid;gap:9px}.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:14.5px}.brow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.brow b{font-variant-numeric:tabular-nums}.brow i{grid-column:1/-1;height:8px;border-radius:99px;background:var(--s3);overflow:hidden;display:block}.brow i em{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1E5BFF,#7B2FF7)}.brow small{color:var(--mute);font-weight:600}
 .funnel{display:grid;gap:10px}.fstep{position:relative;padding:12px 14px;border-radius:12px;background:var(--s2);border:1px solid var(--line);overflow:hidden}.fstep em{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(30,91,255,.35),rgba(123,47,247,.35))}.fstep div{position:relative;display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14.5px}.fstep small{color:var(--mute);font-weight:600}
 .livepill{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;padding:8px 14px;border-radius:99px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.45)}.livepill:before{content:"";width:9px;height:9px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.25)}.livepill:empty{display:none}
@@ -151,6 +157,8 @@ body.gerente .adm-only{display:none!important}
 <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
 <symbol id="i-clk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
 <symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7M17 15l2 2 3-4"/></symbol>
 </defs></svg>
 <div class="app" id="app">
@@ -160,6 +168,8 @@ body.gerente .adm-only{display:none!important}
 <p class="grp">Negocio</p>
 <a href="#inicio" data-pg="inicio"><svg><use href="#i-home"/></svg><span class="lbl">Inicio</span></a>
 <a href="#ordenes" data-pg="ordenes"><svg><use href="#i-rec"/></svg><span class="lbl">Órdenes</span><span class="bd" id="bd-ord"></span></a>
+<a href="#menu" data-pg="menu"><svg><use href="#i-book"/></svg><span class="lbl">Menú y agotados</span><span class="bd" id="bd-ag"></span></a>
+<a href="#cupones" data-pg="cupones"><svg><use href="#i-tag"/></svg><span class="lbl">Cupones</span></a>
 <a href="#catering" data-pg="catering"><svg><use href="#i-cat"/></svg><span class="lbl">Catering y eventos</span><span class="bd" id="bd-cat"></span></a>
 <a href="#mesas" data-pg="mesas"><svg><use href="#i-tab"/></svg><span class="lbl">Mesas y reservas</span><span class="bd" id="bd-res"></span></a>
 <a href="#clientes" data-pg="clientes"><svg><use href="#i-usr"/></svg><span class="lbl">Clientes y puntos</span></a>
@@ -301,6 +311,30 @@ body.gerente .adm-only{display:none!important}
 </div></div>
 </section>
 
+<section class="pg" id="pg-menu" hidden>
+<div class="card"><div class="hd"><h2>Especiales del día</h2><span class="sp"></span><span class="hint">Salen arriba del menú en la página</span></div>
+<div class="tw"><table class="t" id="sp-table"></table></div>
+<div class="g g4 spf" style="margin-top:12px;align-items:end"><div class="f"><label for="sp-n">Nombre</label><input id="sp-n" placeholder="Ej. Pastelón de amarillo"></div><div class="f"><label for="sp-p">Precio ($)</label><input id="sp-p" type="number" min="0" step="0.25"></div><div class="f"><label for="sp-d">Descripción (opcional)</label><input id="sp-d" placeholder="Ej. Solo hoy"></div><div class="f"><label for="sp-w">Dónde sale</label><select id="sp-w"><option value="parrilla">La Parrilla Brava</option><option value="club">Club Brava</option></select></div></div>
+<div class="tools" style="margin-top:10px"><button class="btn grad" id="sp-add" type="button">+ Añadir especial</button></div></div>
+<div class="card"><div class="hd"><h2>Menú</h2><span class="sp"></span><button class="btn sm" id="ag-reset" type="button">Quitar todos los agotados</button></div>
+<p class="hint" style="margin-bottom:12px">Toca <b>Agotado</b> cuando se acabe algo: en la página sale "Agotado" y nadie lo puede ordenar. Para cambiar un precio, escríbelo y sal de la cajita. <b>Cupo por día</b> limita cuántos se venden para un mismo día (por ejemplo, 20 Cenas Navideñas).</p>
+<div class="tools" style="margin-bottom:12px"><input class="inp" id="mq" placeholder="Buscar plato" style="max-width:280px" aria-label="Buscar plato"><select class="inp" id="mg" style="max-width:240px" aria-label="Sección"></select><label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="mso"> Solo agotados</label></div>
+<div class="tw"><table class="t" id="m-table"></table></div></div>
+</section>
+
+<section class="pg" id="pg-cupones" hidden>
+<div class="g g21">
+<div class="card"><div class="hd"><h2>Cupones</h2></div><div class="tw"><table class="t" id="cp-table"></table></div><p class="hint" style="margin-top:10px">Comparte el código en Instagram o WhatsApp. El cliente lo escribe al enviar su orden.</p></div>
+<div class="card"><div class="hd"><h2>Nuevo cupón</h2></div><div class="g" style="gap:12px">
+<div class="f"><label for="cp-c">Código</label><input id="cp-c" placeholder="Ej. NAVIDAD10" autocapitalize="characters"></div>
+<div class="g g2"><div class="f"><label for="cp-t">Tipo</label><select id="cp-t"><option value="pct">Porciento (%)</option><option value="amt">Dólares ($)</option></select></div><div class="f"><label for="cp-v">Descuento</label><input id="cp-v" type="number" min="0" step="0.5" placeholder="10"></div></div>
+<div class="g g2"><div class="f"><label for="cp-m">Orden mínima ($, opcional)</label><input id="cp-m" type="number" min="0"></div><div class="f"><label for="cp-u">Usos máximos (opcional)</label><input id="cp-u" type="number" min="0"></div></div>
+<div class="f"><label for="cp-e">Vence (opcional)</label><input id="cp-e" type="date"></div>
+<div class="f"><label for="cp-o">Nota (para ti)</label><input id="cp-o" placeholder="Ej. Promo de Instagram"></div>
+<button class="btn grad" id="cp-add" type="button">Crear cupón</button></div></div>
+</div>
+</section>
+
 <section class="pg" id="pg-ajustes" hidden>
 <div class="g g2">
 <div class="card"><div class="hd"><h2>Áreas activas</h2></div><p class="hint" style="margin-bottom:6px">Apaga las pantallas que no se están usando. Las órdenes siguen llegando aquí, a Órdenes, donde se pueden manejar completas.</p><div id="mods"></div></div>
@@ -313,6 +347,27 @@ body.gerente .adm-only{display:none!important}
 <p class="hint" id="rule" style="margin-top:10px"></p></div>
 <button class="btn grad" id="save" type="button" style="min-height:52px">Guardar ajustes</button>
 </div></div>
+<div class="g g2" style="margin-top:16px">
+<div class="card"><div class="hd"><h2>Horario</h2></div>
+<div class="sw"><div><b>Abrir y cerrar solo según el horario</b><small>Fuera de horario la página dice cuándo abren y solo deja programar órdenes.</small></div><button class="tg" type="button" role="switch" id="h-on" aria-label="Usar horario"></button></div>
+<div id="h-days" class="hdays"></div><p class="hint" id="h-now" style="margin-top:10px"></p></div>
+<div class="g" style="align-content:start">
+<div class="card"><div class="hd"><h2>Órdenes programadas</h2></div>
+<div class="sw"><div><b>Dejar programar día y hora</b><small>Para encargos como la Cena Navideña.</small></div><button class="tg" type="button" role="switch" id="s-on" aria-label="Órdenes programadas"></button></div>
+<div class="g g2" style="margin-top:10px"><div class="f"><label for="s-days">Días por adelantado</label><input id="s-days" type="number" min="1" max="30"></div><div class="f"><label for="s-slot">Cada cuántos minutos</label><select id="s-slot"><option value="15">15</option><option value="30">30</option><option value="60">60</option></select></div></div></div>
+<div class="card"><div class="hd"><h2>Delivery por barrio</h2></div>
+<div class="sw"><div><b>Cobrar delivery por barrio</b><small>El cliente escoge su barrio y se suma el cargo.</small></div><button class="tg" type="button" role="switch" id="d-on" aria-label="Delivery por barrio"></button></div>
+<div class="f" style="margin-top:10px"><label for="d-min">Orden mínima para delivery ($)</label><input id="d-min" type="number" min="0"></div>
+<div id="d-zones" class="zones"></div><button class="btn sm" id="d-addz" type="button" style="margin-top:8px">+ Añadir barrio</button></div>
+</div>
+<div class="card"><div class="hd"><h2>Puntos extra</h2></div>
+<div class="g g2"><div class="f"><label for="r-bd">Puntos en el mes del cumpleaños (multiplica)</label><select id="r-bd"><option value="1">Normal</option><option value="2">Dobles</option><option value="3">Triples</option></select></div><div class="f"><label for="r-ref">Puntos por recomendar (a cada uno)</label><input id="r-ref" type="number" min="0" step="50"></div></div>
+<p class="hint" style="margin-top:10px">Cada cliente tiene un código para recomendar. Cuando su amigo hace su primera orden, los dos reciben los puntos.</p></div>
+<div class="card"><div class="hd"><h2>Reseñas de Google</h2></div>
+<div class="f"><label for="rv-url">Enlace para dejar reseña</label><input id="rv-url" placeholder="https://g.page/r/.../review"></div>
+<p class="hint" style="margin-top:10px">Sale en la página y en el seguimiento de la orden cuando ya se entregó.</p></div>
+</div>
+<button class="btn grad" id="save-shop" type="button" style="min-height:52px;margin-top:16px;width:100%">Guardar horario, programadas, delivery, puntos y reseñas</button>
 </section>
 </main></div>
 <nav class="bn" aria-label="Secciones">
@@ -331,7 +386,7 @@ const $=id=>document.getElementById(id), esc=B.esc, money=n=>{n=Number(n)||0;ret
 const S={orders:[],now:new Date().toISOString(),stats:null,range:7,floor:null,events:[],methods:[],statuses:[],cust:[],settings:null,seen:null,otype:'all',cfilter:'act'};
 const TYPE={pickup:'Para llevar',delivery:'Delivery',mesa:'En mesa'}, TCOL={pickup:'#1E5BFF',delivery:'#7B2FF7',mesa:'#FFD21A'};
 const MODS=[['cocina','Cocina','Pantalla de la cocina. Apagada: la comida se marca aquí en Órdenes.'],['barra','Barra','Pantalla de bebidas. Apagada: las bebidas salen en la pantalla de cocina.'],['host','Host','Plano de mesas y reservaciones en la entrada.'],['mesero','Mesero','Los meseros toman órdenes desde el celular.'],['delivery','Delivery','Los repartidores aceptan órdenes y arman su ruta desde el celular. Apagado: el delivery se maneja aquí en Órdenes.'],['reservas','Reservas en línea','Los clientes reservan mesa desde la página. Apagado: la página les pide llamar.']];
-const TITLES={web:'Estadísticas de la página',turnos:'Turnos del equipo',enlaces:'Enlaces para compartir',usuarios:'Usuarios',inicio:'Inicio',ordenes:'Órdenes',catering:'Catering y eventos',mesas:'Mesas y reservas',clientes:'Clientes y puntos',historial:'Historial',ajustes:'Ajustes'};
+const TITLES={menu:'Menú y agotados',cupones:'Cupones',web:'Estadísticas de la página',turnos:'Turnos del equipo',enlaces:'Enlaces para compartir',usuarios:'Usuarios',inicio:'Inicio',ordenes:'Órdenes',catering:'Catering y eventos',mesas:'Mesas y reservas',clientes:'Clientes y puntos',historial:'Historial',ajustes:'Ajustes'};
 const dfmt=d=>new Date(d+'T12:00:00').toLocaleDateString('es-PR',{weekday:'short',day:'numeric',month:'short'});
 const pct=(a,b)=>b?Math.round((a-b)/b*100):(a?100:0);
 function delta(a,b){const p=pct(a,b);return '<span class="delta '+(p>0?'up':p<0?'dn':'eq')+'">'+(p>0?'+':'')+p+'%</span>';}
@@ -343,7 +398,7 @@ function go(){page=(location.hash||'#inicio').slice(1);if(!TITLES[page]||(B.kind
   document.querySelectorAll('section.pg').forEach(s=>s.hidden=s.id!=='pg-'+page);
   document.querySelectorAll('[data-pg]').forEach(a=>{if(a.dataset.pg===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   $('pg-title').textContent=TITLES[page];$('app').classList.remove('open');
-  ({web:loadWeb,turnos:loadShifts,enlaces:renderLinks,usuarios:loadUsers,inicio:loadDash,ordenes:renderOrders,catering:loadCat,mesas:loadFloor,clientes:loadCust,historial:loadHist,ajustes:loadSettings})[page]();}
+  ({menu:loadShop,cupones:loadShop,ajustes:()=>{loadSettings();loadShop();},web:loadWeb,turnos:loadShifts,enlaces:renderLinks,usuarios:loadUsers,inicio:loadDash,ordenes:renderOrders,catering:loadCat,mesas:loadFloor,clientes:loadCust,historial:loadHist})[page]();}
 window.addEventListener('hashchange',go);
 $('menu').onclick=()=>$('app').classList.toggle('open');$('more').onclick=()=>$('app').classList.toggle('open');
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('brava-theme',t)}catch(e){}if(page==='inicio')renderDash();};
@@ -508,6 +563,52 @@ function openUI(){const o=S.settings.open;$('open').setAttribute('aria-checked',
 async function toggleOpen(){const o=!S.settings.open;try{S.settings=(await B.api('/api/settings',{method:'PUT',body:{open:o}})).settings;openUI();B.toast(o?'Órdenes en línea activadas':'Órdenes en línea en pausa');}catch(x){B.toast(x.message);}}
 $('open').onclick=toggleOpen;$('open-chip').onclick=()=>{if(S.settings.open&&!$('open-chip').dataset.armed){arm($('open-chip'),'¿Pausar órdenes? Toca otra vez');return;}toggleOpen();};
 $('save').onclick=async()=>{try{S.settings=(await B.api('/api/settings',{method:'PUT',body:{prepMinutes:+$('prep').value,pointsPerDollar:+$('ppd').value,redeemPoints:+$('rp').value,redeemValue:+$('rv').value}})).settings;B.toast('Ajustes guardados');}catch(x){B.toast(x.message);}};
+
+/* ---------- menú, agotados, cupones y ajustes de tienda ---------- */
+let SHP=null;const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+async function loadShop(){try{SHP=await B.api('/api/shop');renderMenu();renderSpecials();renderCoupons();fillShop();}catch(x){B.toast(x.message);}}
+function eff(c){const o=SHP.config.menu[c.key]||{};return o;}
+function renderMenu(){if(!SHP)return;const gs=[...new Set(SHP.catalog.map(c=>(c.place==='club'?'Club Brava · ':'Parrilla · ')+c.group))];
+  if(!$('mg').options.length)$('mg').innerHTML='<option value="">Todas las secciones</option>'+gs.map(g=>'<option>'+esc(g)+'</option>').join('');
+  const q=($('mq').value||'').toLowerCase(),g=$('mg').value,so=$('mso').checked;
+  const l=SHP.catalog.filter(c=>{const gg=(c.place==='club'?'Club Brava · ':'Parrilla · ')+c.group,o=eff(c);return (!g||gg===g)&&(!q||c.name.toLowerCase().includes(q))&&(!so||o.soldOut);});
+  const n=SHP.catalog.filter(c=>eff(c).soldOut).length+SHP.config.specials.filter(x=>x.soldOut).length;$('bd-ag').textContent=n||'';
+  $('m-table').innerHTML='<thead><tr><th>Plato</th><th class="n">Precio</th><th>Agotado</th><th class="desk-only">Ocultar</th><th class="desk-only">Cupo por día</th></tr></thead><tbody>'+l.map(c=>{const o=eff(c),cap=(SHP.config.caps[c.key]||{}).perDay||'';
+    return '<tr class="mrow'+(o.soldOut||o.hidden?' off':'')+'" data-k="'+esc(c.key)+'"><td><b>'+esc(c.name)+'</b><div class="grp">'+(c.place==='club'?'Club Brava':'La Parrilla')+' · '+esc(c.group)+'</div></td><td class="n">'+(c.ingredient?'<span class="hint">—</span>':'<input class="inp pin" type="number" min="0" step="0.25" data-f="price" placeholder="'+(c.price!=null?c.price:'')+'" value="'+(o.price!=null?o.price:'')+'" aria-label="Precio de '+esc(c.name)+'">')+'</td><td><button class="tgl'+(o.soldOut?' on':'')+'" data-f="soldOut" type="button" aria-pressed="'+!!o.soldOut+'">'+(o.soldOut?'Agotado':'Disponible')+'</button></td><td class="desk-only"><button class="tgl hid'+(o.hidden?' on':'')+'" data-f="hidden" type="button" aria-pressed="'+!!o.hidden+'">'+(o.hidden?'Oculto':'Visible')+'</button></td><td class="desk-only">'+(c.ingredient?'':'<input class="inp cin" type="number" min="0" data-f="cap" value="'+cap+'" placeholder="Sin límite" aria-label="Cupo por día de '+esc(c.name)+'">')+'</td></tr>';}).join('')+'</tbody>';}
+['mq','mg','mso'].forEach(id=>$(id).addEventListener(id==='mq'?'input':'change',renderMenu));
+async function putItem(key,body){try{const r=await B.api('/api/shop/item',{method:'PUT',body:Object.assign({key},body)});SHP.config.menu[key]=r.item;if(r.cap)SHP.config.caps[key]=r.cap;else if('cap' in body)delete SHP.config.caps[key];renderMenu();return true;}catch(x){B.toast(x.message);}}
+$('m-table').addEventListener('click',async e=>{const b=e.target.closest('.tgl');if(!b)return;const k=b.closest('[data-k]').dataset.k,f=b.dataset.f,on=b.getAttribute('aria-pressed')!=='true';
+  if(await putItem(k,{[f]:on}))B.toast((SHP.catalog.find(c=>c.key===k)||{}).name+(f==='soldOut'?(on?' agotado':' disponible otra vez'):(on?' oculto':' visible')));});
+$('m-table').addEventListener('change',async e=>{const i=e.target.closest('input[data-f]');if(!i)return;const k=i.closest('[data-k]').dataset.k;
+  if(await putItem(k,{[i.dataset.f]:i.value===''?null:i.value}))B.toast(i.dataset.f==='price'?'Precio guardado':'Cupo guardado');});
+$('ag-reset').onclick=async e=>{if(!arm(e.target,'¿Seguro? Toca otra vez'))return;try{await B.api('/api/shop/soldout-reset',{method:'POST'});B.toast('Todo disponible otra vez');loadShop();}catch(x){B.toast(x.message);}};
+function renderSpecials(){const l=SHP.config.specials;$('sp-table').innerHTML=l.length?'<thead><tr><th>Especial</th><th class="n">Precio</th><th class="desk-only">Dónde</th><th>Agotado</th><th></th></tr></thead><tbody>'+l.map(x=>'<tr class="mrow'+(x.soldOut?' off':'')+'" data-sp="'+x.id+'"><td><b>'+esc(x.name)+'</b>'+(x.desc?'<div class="grp">'+esc(x.desc)+'</div>':'')+'</td><td class="n"><input class="inp pin" type="number" min="0" step="0.25" data-sf="price" value="'+x.price+'" aria-label="Precio"></td><td class="desk-only">'+(x.place==='club'?'Club Brava':'La Parrilla')+'</td><td><button class="tgl'+(x.soldOut?' on':'')+'" data-sf="soldOut" type="button" aria-pressed="'+x.soldOut+'">'+(x.soldOut?'Agotado':'Disponible')+'</button></td><td><button class="btn sm red" data-del="'+x.id+'" type="button">Quitar</button></td></tr>').join('')+'</tbody>':'<tbody><tr><td class="empty2">No hay especiales hoy. Añade uno abajo: sale arriba del menú en la página.</td></tr></tbody>';}
+$('sp-add').onclick=async()=>{try{await B.api('/api/shop/special',{method:'POST',body:{name:$('sp-n').value,price:$('sp-p').value,desc:$('sp-d').value,place:$('sp-w').value}});['sp-n','sp-p','sp-d'].forEach(i=>$(i).value='');B.toast('Especial añadido');loadShop();}catch(x){B.toast(x.message);}};
+$('sp-table').addEventListener('click',async e=>{let b;try{
+  if(b=e.target.closest('[data-del]')){if(!arm(b,'¿Quitar? Toca otra vez'))return;await B.api('/api/shop/special/'+b.dataset.del,{method:'DELETE'});B.toast('Especial quitado');return loadShop();}
+  if(b=e.target.closest('[data-sf="soldOut"]')){const id=b.closest('[data-sp]').dataset.sp,on=b.getAttribute('aria-pressed')!=='true';await B.api('/api/shop/special/'+id,{method:'PATCH',body:{soldOut:on}});B.toast(on?'Especial agotado':'Especial disponible');loadShop();}}catch(x){B.toast(x.message);}});
+$('sp-table').addEventListener('change',async e=>{const i=e.target.closest('[data-sf="price"]');if(!i)return;try{await B.api('/api/shop/special/'+i.closest('[data-sp]').dataset.sp,{method:'PATCH',body:{price:i.value}});B.toast('Precio guardado');}catch(x){B.toast(x.message);}});
+function renderCoupons(){const l=SHP.config.coupons;$('cp-table').innerHTML=l.length?'<thead><tr><th>Código</th><th>Descuento</th><th class="desk-only">Condiciones</th><th class="n">Usos</th><th>Estado</th><th></th></tr></thead><tbody>'+l.map(c=>'<tr class="mrow'+(c.active?'':' off')+'" data-cp="'+c.code+'"><td><b>'+esc(c.code)+'</b>'+(c.note?'<div class="grp">'+esc(c.note)+'</div>':'')+'</td><td>'+(c.type==='pct'?c.value+'%':'$'+c.value)+'</td><td class="desk-only grp">'+[c.minOrder?'Mínimo $'+c.minOrder:'',c.expires?'Vence '+c.expires:'',c.maxUses?'Hasta '+c.maxUses+' usos':''].filter(Boolean).join(' · ')+'</td><td class="n">'+(c.uses||0)+'</td><td><button class="tgl'+(c.active?'':' on')+'" data-cact type="button">'+(c.active?'Activo':'Pausado')+'</button></td><td><button class="btn sm red" data-cdel type="button">Borrar</button></td></tr>').join('')+'</tbody>':'<tbody><tr><td class="empty2">Todavía no hay cupones. Crea el primero.</td></tr></tbody>';}
+$('cp-add').onclick=async()=>{try{await B.api('/api/shop/coupon',{method:'POST',body:{code:$('cp-c').value,type:$('cp-t').value,value:$('cp-v').value,minOrder:$('cp-m').value,maxUses:$('cp-u').value,expires:$('cp-e').value,note:$('cp-o').value}});['cp-c','cp-v','cp-m','cp-u','cp-e','cp-o'].forEach(i=>$(i).value='');B.toast('Cupón creado');loadShop();}catch(x){B.toast(x.message);}};
+$('cp-table').addEventListener('click',async e=>{const r=e.target.closest('[data-cp]');if(!r)return;const c=SHP.config.coupons.find(x=>x.code===r.dataset.cp);try{
+  if(e.target.closest('[data-cact]')){await B.api('/api/shop/coupon/'+c.code,{method:'PATCH',body:{active:!c.active}});B.toast(c.active?'Cupón pausado':'Cupón activo');loadShop();}
+  if(e.target.closest('[data-cdel]')){if(!arm(e.target,'¿Borrar? Toca otra vez'))return;await B.api('/api/shop/coupon/'+c.code,{method:'DELETE'});B.toast('Cupón borrado');loadShop();}}catch(x){B.toast(x.message);}});
+function zoneRow(z){return '<div class="zone"><input class="inp" data-zn value="'+esc(z.name||'')+'" placeholder="Barrio (ej. Peña Pobre)" aria-label="Barrio"><input class="inp" data-zf type="number" min="0" step="0.5" value="'+(z.fee!=null?z.fee:'')+'" placeholder="$ cargo" aria-label="Cargo"><button class="btn sm red" type="button" data-zdel aria-label="Quitar barrio">✕</button></div>';}
+function fillShop(){if(!SHP||!$('h-days'))return;const c=SHP.config;
+  $('h-on').setAttribute('aria-checked',!!c.hours.enabled);$('h-days').innerHTML=DN.map((d,i)=>{const v=c.hours.days[i]||['',''];return '<div class="hday"><b>'+d+'</b><input class="inp" type="time" data-ho="'+i+'" value="'+(v[0]||'')+'" aria-label="'+d+' abre"><input class="inp" type="time" data-hc="'+i+'" value="'+(v[1]||'')+'" aria-label="'+d+' cierra"><span class="grp">'+(v[0]&&v[1]?'':'Cerrado')+'</span></div>';}).join('');
+  $('h-now').textContent=SHP.status.msg||'';
+  $('s-on').setAttribute('aria-checked',!!c.sched.enabled);$('s-days').value=c.sched.maxDays;$('s-slot').value=c.sched.slot;
+  $('d-on').setAttribute('aria-checked',!!c.delivery.enabled);$('d-min').value=c.delivery.minOrder||'';$('d-zones').innerHTML=(c.delivery.zones.length?c.delivery.zones:[{}]).map(zoneRow).join('');
+  $('r-bd').value=c.rewards.birthdayMult;$('r-ref').value=c.rewards.referralPoints;$('rv-url').value=c.reviewUrl||'';}
+['h-on','s-on','d-on'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');}));
+$('d-addz').onclick=()=>$('d-zones').insertAdjacentHTML('beforeend',zoneRow({}));
+$('d-zones').addEventListener('click',e=>{const b=e.target.closest('[data-zdel]');if(b)b.closest('.zone').remove();});
+$('save-shop').onclick=async()=>{const on=id=>$(id).getAttribute('aria-checked')==='true';
+  const body={hours:{enabled:on('h-on'),days:DN.map((d,i)=>[document.querySelector('[data-ho="'+i+'"]').value,document.querySelector('[data-hc="'+i+'"]').value])},
+    sched:{enabled:on('s-on'),maxDays:$('s-days').value,slot:$('s-slot').value},
+    delivery:{enabled:on('d-on'),minOrder:$('d-min').value,zones:[...document.querySelectorAll('#d-zones .zone')].map(z=>({name:z.querySelector('[data-zn]').value,fee:z.querySelector('[data-zf]').value}))},
+    rewards:{birthdayMult:$('r-bd').value,referralPoints:$('r-ref').value},reviewUrl:$('rv-url').value};
+  try{const r=await B.api('/api/shop/config',{method:'PUT',body});SHP.config=r.config;SHP.status=r.status;fillShop();B.toast('Guardado');}catch(x){B.toast(x.message);}};
 
 /* ---------- estadísticas de la página ---------- */
 let WD=7,WS=null;
