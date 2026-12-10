@@ -161,6 +161,15 @@ section{padding:88px 0;scroll-margin-top:72px}
 /* specials */
 .season{background:linear-gradient(180deg,#000,#07070C)}
 .rail{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.promos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}.club-promos{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 24px}
+.promo{background:var(--s1);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.promo .flyer{display:block;padding:0;border:0;background:#000;cursor:zoom-in}.promo .flyer img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top}
+.promo .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}.promo h3{font-size:28px;font-style:italic;margin:0}.promo p{margin:0;color:#C9C9D6;font-size:15px;line-height:1.45}
+.promo .foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.promo .foot .price{font-size:34px;margin-right:2px}.promo .foot small{color:var(--mute);font-weight:700;margin-right:auto}.promo .foot .btn{min-height:46px}
+.promo .adds{display:grid;gap:8px;margin-top:auto}.promo .adds .add-p{width:100%;text-align:left;justify-content:flex-start}
+.zoom[hidden]{display:none!important}.zoom{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:20px}.zoom img{max-width:min(100%,900px);max-height:calc(100vh - 90px);border-radius:14px}.zoom button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;font-weight:800;cursor:pointer}
+@media (max-width:980px){.club-promos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.promos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 6px}.promos .promo{flex:0 0 82%;scroll-snap-align:start}}
 .offer{background:var(--s1);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .offer .img{position:relative;aspect-ratio:16/9;overflow:hidden}
 .offer .img img{width:100%;height:100%;object-fit:cover}
@@ -176,7 +185,7 @@ section{padding:88px 0;scroll-margin-top:72px}
 .offer .btn{margin-top:auto;align-self:flex-start}
 .offer.navy{background:linear-gradient(160deg,#16124A,#0C0C11 70%)}
 .offer.navy .xmas{aspect-ratio:16/9;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,rgba(255,210,26,.25),transparent 50%),radial-gradient(circle at 70% 70%,rgba(123,47,247,.4),transparent 55%),#0B0B1A;font-family:var(--head);font-weight:900;font-style:italic;font-size:clamp(48px,7vw,88px);color:rgba(255,255,255,.9);text-transform:uppercase}
-.minis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.minis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}.xmas-minis{margin-top:0}
 .mini{border-radius:18px;padding:24px 26px;border:1px solid var(--line);background:var(--s1);display:flex;justify-content:space-between;gap:16px;align-items:center}
 .mini h3{font-size:30px;font-style:italic}
 .mini p{margin:4px 0 0;color:var(--mute);font-size:15px}
@@ -311,7 +320,7 @@ footer a{color:var(--text)}
 .sheet .field[hidden]{display:none}
 .sheet .btn.grad{width:100%}
 .pick.pkl{grid-template-columns:1fr 1fr}
-#pickc footer{position:sticky;bottom:0;z-index:1}#pickc .btn{color:#fff;font:inherit;font-weight:800;cursor:pointer}
+#pickc footer,#pickx footer{position:sticky;bottom:0;z-index:1}#pickx .btn{color:#fff;font:inherit;font-weight:800;cursor:pointer}#pickx .pick{grid-template-columns:1fr 1fr!important;margin-bottom:18px}#pickx .pick button{min-height:52px}#pickc .btn{color:#fff;font:inherit;font-weight:800;cursor:pointer}
 #pickc .pick.pkl{grid-template-columns:1fr 1fr!important}#pickc .pick.pkl button{min-height:54px}
 .pkrow{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:70;background:#fff;color:#000;font-weight:700;padding:12px 18px;border-radius:999px;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
@@ -842,30 +851,25 @@ body.onform .cartbtn,body.onform .wa{display:none}
     <div class="wrap">
       <div class="head-row">
         <div>
-          <h2 class="big" data-t="Temporada">Temporada</h2>
-          <p class="sub">Encarga con tiempo y llega a la mesa sin cocinar.</p>
+          <h2 class="big" data-t="Navidad">Navidad</h2>
+          <p class="sub">Especiales de temporada. Encarga con tiempo y llega a la mesa sin cocinar. Toca un arte para verlo en grande.</p>
         </div>
       </div>
-      <div class="rail">
-        <article class="offer navy">
-          <div class="xmas" aria-hidden="true">Navidad</div>
-          <div class="in">
-            <h3>Cena Navideña</h3>
-            <div class="meta"><span class="price">$159</span><small>+ tax · 10 a 12 personas</small></div>
-            <ul>
-              <li>Lechón asado y arroz con gandules</li>
-              <li>Escoge: ensalada de coditos, guineos en escabeche o yuca en escabeche</li>
-              <li>Botellón de refresco</li>
-            </ul>
-            <p class="addon">Añade pasteles ($5 yunta), morcillas ($10 lb), tembleque familiar ($10) o arroz con dulce familiar ($10).</p>
-            <button class="btn add sm" type="button" data-add="Cena Navideña (10 a 12 personas, + tax)" data-price="159"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button>
-          </div>
-        </article>
-        <div class="minis side">
+      <div class="promos">
+        <article class="promo"><button class="flyer" type="button" data-zoom="img/promo/cena-menu.jpg" aria-label="Ver arte de la Cena Navideña en grande"><img src="img/promo/cena-menu.jpg" alt="Cena Navideña: lechón asado, arroz con gandules, complemento y postre a escoger. 10 a 12 personas, $159.95 + IVU" loading="lazy"></button>
+          <div class="in"><h3>Cena Navideña</h3><p>Lechón asado, arroz con gandules, un complemento y un postre a escoger. Para 10 a 12 personas.</p>
+          <div class="foot"><span class="price">$159.95</span><small>+ IVU</small><button class="btn add sm" type="button" data-special="cena"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ordenar</button></div></div></article>
+        <article class="promo"><button class="flyer" type="button" data-zoom="img/promo/cerdo-vara.jpg" aria-label="Ver arte del Cerdo a la vara en grande"><img src="img/promo/cerdo-vara.jpg" alt="Cerdo a la vara para tu actividad con arroz con gandules, ensalada, morcillas y postres. $1,100, delivery disponible" loading="lazy"></button>
+          <div class="in"><h3>Cerdo a la vara</h3><p>Cerdo entero para tu actividad, con arroz con gandules, ensalada a escoger (coditos, papa o guineo en escabeche), morcillas y postres. Delivery disponible.</p>
+          <div class="foot"><span class="price">$1,100</span><a class="btn add sm" href="#catering" data-pre="Cerdo a la vara">Separar fecha</a><a class="btn ghost sm" href="tel:+17876903922">Llamar</a></div></div></article>
+        <article class="promo"><button class="flyer" type="button" data-zoom="img/promo/cena-bandejas.jpg" aria-label="Ver foto de las bandejas de la Cena Navideña en grande"><img src="img/promo/cena-bandejas.jpg" alt="Bandejas de la Cena Navideña: arroz con gandules, lechón, ensalada de coditos, morcillas, ensalada de papa y pasteles" loading="lazy"></button>
+          <div class="in"><h3>Añade a tu cena</h3><p>Ordena con tiempo y complétala con lo que más te gusta.</p>
+          <div class="adds"><button class="add-p" type="button" data-add="Pasteles (yunta)" data-price="5">Pasteles, yunta · $5</button><button class="add-p" type="button" data-add="Morcillas (lb)" data-price="10">Morcillas, lb · $10</button><button class="add-p" type="button" data-add="Tembleque familiar" data-price="10">Tembleque familiar · $10</button><button class="add-p" type="button" data-add="Arroz con dulce familiar" data-price="10">Arroz con dulce familiar · $10</button></div></div></article>
+      </div>
+      <div class="minis xmas-minis">
         <div class="mini"><div><h3>No cocines</h3><p>Nosotros asamos tu pavo o pernil.</p></div><span class="price">$2.50 lb</span></div>
         <div class="mini"><div><h3>Cuajito</h3><p>De temporada. Envases de ½ lb, 1 lb y 2 lbs.</p></div><a class="btn ghost sm" href="https://wa.me/19392312872?text=Hola%2C%20quiero%20pedir%20cuajito">Pídelo</a></div>
       </div>
-</div>
     </div>
   </section>
 
@@ -873,7 +877,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     <div class="wrap">
       <div class="head-row"><div><h2 class="big" data-t="Eventos">Eventos</h2><p class="sub">Catering para tu actividad o alquila nuestro salón. Cada uno tiene su formulario.</p></div></div>
       <div class="ev-grid">
-        <a class="ev" href="#catering"><img src="img/m/paella.jpg" alt="" loading="lazy"><div class="in"><h3>Catering</h3><p>De 10 a 500 personas. Lechonera, parrilladas, paellas y estaciones.</p><span class="btn grad">Cotizar catering</span></div></a>
+        <a class="ev" href="#catering"><img src="img/m/buffet.jpg" alt="" loading="lazy"><div class="in"><h3>Catering</h3><p>De 10 a 500 personas. Lechonera, parrilladas, paellas y estaciones.</p><span class="btn grad">Cotizar catering</span></div></a>
         <a class="ev" href="#salon"><img src="img/m/salon-interior.jpg" alt="" loading="lazy"><div class="in"><h3>Salón de eventos</h3><p>Escoge el área: salón, barra y lounge o terraza.</p><span class="btn grad">Reservar el salón</span></div></a>
       </div>
     </div>
@@ -925,7 +929,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
       <fieldset class="step"><legend id="l-menu"><span>2</span>¿Qué quieres servir?</legend>
         <p class="step-sub">Puedes escoger más de uno.</p>
         <div class="pick tiles" role="group" aria-labelledby="l-menu" data-name="menu">
-          <button type="button" class="tile" aria-pressed="true"><img src="img/bandeja.jpg" alt="" loading="lazy"><span class="tl">Lechón asado</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/parrillada.jpg" alt="" loading="lazy"><span class="tl">Parrillada</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/paella.jpg" alt="" loading="lazy"><span class="tl">Paella</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/pastas.jpg" alt="" loading="lazy"><span class="tl">Estación de pastas</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/mofongo.jpg" alt="" loading="lazy"><span class="tl">Mofongos</span></button><button type="button" class="tile noimg" aria-pressed="false"><span class="ti-ic" aria-hidden="true">🌮</span><span class="tl">Estación mexicana</span></button>
+          <button type="button" class="tile" aria-pressed="true"><img src="img/bandeja.jpg" alt="" loading="lazy"><span class="tl">Lechón asado</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/buffet.jpg" alt="" loading="lazy"><span class="tl">Cerdo a la vara</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/parrillada.jpg" alt="" loading="lazy"><span class="tl">Parrillada</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/paella.jpg" alt="" loading="lazy"><span class="tl">Paella</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/pastas.jpg" alt="" loading="lazy"><span class="tl">Estación de pastas</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/mofongo.jpg" alt="" loading="lazy"><span class="tl">Mofongos</span></button><button type="button" class="tile noimg" aria-pressed="false"><span class="ti-ic" aria-hidden="true">🌮</span><span class="tl">Estación mexicana</span></button>
         </div>
       </fieldset>
       <fieldset class="step"><legend id="l-extras"><span>3</span>Servicios adicionales</legend>
@@ -1056,6 +1060,12 @@ body.onform .cartbtn,body.onform .wa{display:none}
       <div class="head-row"><div><h2 class="big" data-t="Menú">Menú</h2><p class="sub">Aperitivos, mofongos, platos principales, pastas y pizzas. Toca un precio o Agregar y envía tu orden desde el botón Ordenar.</p></div>
         <div class="tabs" role="tablist" aria-label="Menú de Club Brava" id="ctabs"></div>
       </div>
+      <div class="promos club-promos">
+        <article class="promo"><button class="flyer" type="button" data-zoom="img/promo/mofongo-camarones.jpg" aria-label="Ver arte del Mofongo relleno de camarones en grande"><img src="img/promo/mofongo-camarones.jpg" alt="Mofongo relleno de camarones, $20.25" loading="lazy"></button><div class="in"><h3>Mofongo relleno de camarones</h3><div class="foot"><span class="price">$20.25</span><button class="btn add sm" type="button" data-add="Mofongo relleno de camarones (Club Brava)" data-price="20.25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div></div></article>
+        <article class="promo"><button class="flyer" type="button" data-zoom="img/promo/pizzas.jpg" aria-label="Ver arte de las pizzas en grande"><img src="img/promo/pizzas.jpg" alt="Pizzas de Club Brava con delivery en todo Naguabo" loading="lazy"></button><div class="in"><h3>Pizzas</h3><p>Delivery en todo Naguabo.</p><div class="foot"><span class="price">desde $10</span><button class="btn add sm" type="button" data-tabgo="ct-pz">Escoger pizza</button></div></div></article>
+        <article class="promo"><button class="flyer" type="button" data-zoom="img/promo/pina-colada.jpg" aria-label="Ver arte de la Piña colada en grande"><img src="img/promo/pina-colada.jpg" alt="Piña colada" loading="lazy"></button><div class="in"><h3>Piña colada</h3><div class="foot"><span class="price">$7</span><button class="btn add sm" type="button" data-add="Piña colada (Club Brava)" data-price="7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div></div></article>
+        <article class="promo"><button class="flyer" type="button" data-zoom="img/promo/blue-mojito.jpg" aria-label="Ver arte del Blue Mojito en grande"><img src="img/promo/blue-mojito.jpg" alt="Blue Mojito" loading="lazy"></button><div class="in"><h3>Blue Mojito</h3><p>Trago de la casa. Pídelo en la barra.</p></div></article>
+      </div>
       <div id="cpanels"></div>
     </div>
   </section>
@@ -1105,6 +1115,15 @@ body.onform .cartbtn,body.onform .wa{display:none}
 
 <button class="cartbtn" type="button" data-cart aria-label="Ver tu orden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-bag"/></svg>Ordenar <span class="badge" data-n="0">0</span></button>
 
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Arte en grande"><img id="zoom-img" src="" alt=""><button type="button" id="zoom-x" aria-label="Cerrar">✕</button></div>
+<div class="sheet" id="pickx" hidden role="dialog" aria-modal="true" aria-labelledby="px-t"><div class="bd" data-pxclose></div><div class="pn">
+<header><h2 id="px-t">Cena Navideña</h2><button class="x" type="button" data-pxclose aria-label="Cerrar">✕</button></header>
+<div class="body"><p class="sub" id="px-s" style="margin:0 0 16px"></p><div id="px-g"></div>
+<div class="pkrow"><span style="font-weight:700">Cantidad</span><div class="qty"><button type="button" id="px-m" aria-label="Menos">−</button><span id="px-q">1</span><button type="button" id="px-pl" aria-label="Más">+</button></div></div>
+<div class="field" style="margin-top:14px"><label for="px-n">Para qué día y hora (y otras instrucciones)</label><input id="px-n" type="text" maxlength="100" placeholder="Ej. 24 de diciembre, 3:00 pm"></div>
+<p class="err" id="px-e" role="alert" style="color:#FF8A8A;font-weight:600;min-height:22px;margin-top:12px"></p></div>
+<footer><div class="total"><span>Precio</span><b id="px-p">$0</b></div><button class="btn grad" type="button" id="px-go">Agregar e ir a mi orden</button><button class="btn ghost" type="button" id="px-add" style="width:100%;margin-top:8px">Agregar y seguir ordenando</button></footer>
+</div></div>
 <div class="sheet" id="pickc" hidden role="dialog" aria-modal="true" aria-labelledby="pk-t"><div class="bd" data-pkclose></div><div class="pn">
 <header><h2 id="pk-t">Almuerzo</h2><button class="x" type="button" data-pkclose aria-label="Cerrar">✕</button></header>
 <div class="body"><p class="sub" id="pk-s" style="margin:0 0 16px"></p><div id="pk-cw"><p style="font-weight:700;margin:0 0 10px">Escoge tu complemento</p><div class="pick chipsbig pkl" id="pk-l" role="group" aria-label="Complemento" data-single></div></div><div class="pkrow"><span style="font-weight:700">Cantidad</span><div class="qty"><button type="button" id="pk-m" aria-label="Menos">−</button><span id="pk-q">1</span><button type="button" id="pk-pl" aria-label="Más">+</button></div></div><div class="field" style="margin-top:14px"><label for="pk-n">Instrucciones (opcional)</label><input id="pk-n" type="text" maxlength="80" placeholder="Ej. sin cebolla, poco arroz"></div><p class="err" id="pk-e" role="alert" style="color:#FF8A8A;font-weight:600;min-height:22px;margin-top:12px"></p></div>
@@ -1204,6 +1223,28 @@ body.onform .cartbtn,body.onform .wa{display:none}
     pkClose();for(var k=0;k<pkQ;k++)window.__addItem(name,c.p);if(go&&window.__openCart)setTimeout(window.__openCart,120);}
   document.getElementById('pk-add').addEventListener('click',function(){pkDo(false);});
   document.getElementById('pk-go').addEventListener('click',function(){pkDo(true);});
+  /* especiales con opciones (Cena Navideña) */
+  var SPECIAL={cena:{t:'Cena Navideña',s:'Lechón asado y arroz con gandules para 10 a 12 personas, + IVU. Escoge el complemento y el postre.',p:159.95,name:'Cena Navideña 10-12 personas',groups:[['Complemento',['Ensalada de coditos','Guineos en escabeche','Yuca en escabeche','Ensalada de papa']],['Postre',['Tembleque','Arroz con dulce','Majarete','Flan de queso','Flan de guayaba','Flan de calabaza','Flan de coco']]]}};
+  var px=document.getElementById('pickx'),pxS=null,pxQ=1;
+  function pxPrice(){document.getElementById('px-q').textContent=pxQ;document.getElementById('px-p').textContent='$'+(SPECIAL[pxS].p*pxQ).toFixed(2);}
+  function pxOpen(k){pxS=k;pxQ=1;var S=SPECIAL[k];document.getElementById('px-t').textContent=S.t;document.getElementById('px-s').textContent=S.s;document.getElementById('px-n').value='';document.getElementById('px-e').textContent='';
+    document.getElementById('px-g').innerHTML=S.groups.map(function(g,gi){return '<p style="font-weight:700;margin:0 0 10px">'+g[0]+'</p><div class="pick chipsbig" role="group" aria-label="'+g[0]+'" data-g="'+gi+'">'+g[1].map(function(o){return '<button type="button" aria-pressed="false">'+o+'</button>';}).join('')+'</div>';}).join('');
+    pxPrice();px.hidden=false;setTimeout(function(){var b=px.querySelector('#px-g button');if(b)b.focus();},50);}
+  document.getElementById('px-g').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});document.getElementById('px-e').textContent='';});
+  px.querySelectorAll('[data-pxclose]').forEach(function(b){b.addEventListener('click',function(){px.hidden=true;});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!px.hidden)px.hidden=true;});
+  document.getElementById('px-m').onclick=function(){if(pxQ>1){pxQ--;pxPrice();}};document.getElementById('px-pl').onclick=function(){if(pxQ<10){pxQ++;pxPrice();}};
+  function pxDo(go){var S=SPECIAL[pxS],ch=[],miss=null;S.groups.forEach(function(g,gi){var b=px.querySelector('[data-g="'+gi+'"] [aria-pressed="true"]');if(b)ch.push(b.textContent);else if(!miss)miss=g[0];});
+    if(miss){document.getElementById('px-e').textContent='Escoge el '+miss.toLowerCase()+'.';return;}
+    var nt=document.getElementById('px-n').value.trim(),name=S.name+' ('+ch.join(', ')+')'+(nt?' — '+nt:'');px.hidden=true;for(var k=0;k<pxQ;k++)window.__addItem(name,S.p);if(go&&window.__openCart)setTimeout(window.__openCart,120);}
+  document.getElementById('px-add').onclick=function(){pxDo(false);};document.getElementById('px-go').onclick=function(){pxDo(true);};
+  var zm=document.getElementById('zoom');function zClose(){zm.hidden=true;}document.getElementById('zoom-x').onclick=zClose;zm.addEventListener('click',function(e){if(e.target===zm)zClose();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!zm.hidden)zClose();});
+  document.addEventListener('click',function(e){var b;
+    if(b=e.target.closest('[data-special]')){pxOpen(b.dataset.special);return;}
+    if(b=e.target.closest('[data-zoom]')){var im=b.querySelector('img');document.getElementById('zoom-img').src=b.dataset.zoom;document.getElementById('zoom-img').alt=im?im.alt:'';zm.hidden=false;document.getElementById('zoom-x').focus();return;}
+    if(b=e.target.closest('[data-tabgo]')){var t=document.getElementById(b.dataset.tabgo);if(t){t.click();t.scrollIntoView({block:'center'});}return;}
+    if(b=e.target.closest('[data-pre]')){var pre=b.dataset.pre;setTimeout(function(){document.querySelectorAll('#f-cater [data-name="menu"] .tile').forEach(function(x){if(x.querySelector('.tl').textContent===pre)x.setAttribute('aria-pressed','true');});if(window.__catUpd)window.__catUpd();},150);}
+  });
   box.addEventListener('click',function(e){var b=e.target.closest('[data-combo]');if(b){e.stopPropagation();pkOpen(+b.dataset.combo);}});
 
 
@@ -1217,7 +1258,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     {id:'pa',t:'Pastas',img:'c-pasta',items:[['Pasta Alfredo con pollo',11.95,'c-pasta'],['Pasta Alfredo con churrasco',16.95],['Pasta Alfredo con camarones',17.95],['Lasaña salsa roja',11.95]]},
     {id:'pz',t:'Pizzas',img:'c-pizza',pizza:true},
     {id:'po',t:'Postres',img:'c-cheesecake',items:[['Cheesecake al plato',7.95,'c-cheesecake'],['Flan de queso',3],['Tembleque',3],['Arroz con dulce',3]]},
-    {id:'be',t:'Bebidas',img:'c-bebidas',items:[['Piña colada',7],['Frappé de fresa',7],['Frappé de frutas',7],['Cervezas',4],['Refrescos',2],['Agua',2],['Tragos',null,null,'Desde $7 hasta $10']]}
+    {id:'be',t:'Bebidas',img:'c-bebidas',items:[['Piña colada',7],['Blue Mojito',null,null,'Trago de la casa · pídelo en la barra'],['Frappé de fresa',7],['Frappé de frutas',7],['Cervezas',4],['Refrescos',2],['Agua',2],['Tragos',null,null,'Desde $7 hasta $10']]}
   ];
   var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   function m2(n){return '$'+(n%1?n.toFixed(2):n);}
@@ -1267,6 +1308,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
   function v(id){return (document.getElementById(id).value||'').trim();}
   function paxVal(){var n=parseInt(v('c-pax'),10);if(n>0)return String(Math.min(Math.max(n,1),5000));return vals('f-cater','pax')[0]||'';}
   function fdate(d){if(!d)return 'por definir';var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+  window.__catUpd=function(){update();};
   function update(){
     var m='Hola, quiero cotizar un catering con La Parrilla Brava.\n'+
       '- Personas: '+paxVal()+'\n'+
