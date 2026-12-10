@@ -638,6 +638,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
 .pz-tops{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(10px)}
 .pz-light{position:absolute;inset:0;border-radius:50%;transform:translateZ(16px);pointer-events:none;background:radial-gradient(60% 50% at 32% 28%,rgba(255,240,210,.28),transparent 70%),radial-gradient(80% 80% at 70% 80%,rgba(0,0,0,.22),transparent 70%);mix-blend-mode:soft-light}
 .pz-piece{position:absolute;width:var(--w);aspect-ratio:1/1;margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);background:var(--img) center/contain no-repeat;transform:translateZ(var(--z,2px)) rotate(var(--r));filter:drop-shadow(1px 3px 2px rgba(0,0,0,.45)) saturate(1.05);animation:pzdrop .75s cubic-bezier(.25,1.45,.5,1) both;animation-delay:var(--dl)}
+.pz-piece.pz-pollo{filter:drop-shadow(1px 3px 2px rgba(0,0,0,.55)) saturate(1.25) contrast(1.12) brightness(.93)}
 .pz-piece.out{animation:pzout .35s ease-in both}
 @keyframes pzdrop{0%{transform:translateZ(420px) rotate(calc(var(--r) - 140deg)) scale(1.25);opacity:0;filter:drop-shadow(30px 60px 18px rgba(0,0,0,.15))}25%{opacity:1}100%{transform:translateZ(var(--z,2px)) rotate(var(--r)) scale(1);opacity:1}}
 @keyframes pzout{to{transform:translateZ(200px) rotate(var(--r)) scale(.7);opacity:0}}
@@ -1301,7 +1302,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     var REG=[1.5,2,3,3],PREM=[2.5,3.5,3,5],ZORD={doblequeso:0,tomate:1,pepperoni:2,chorizo:2,salchicha:2,cebolla:4,pimiento:5,vegetales:5,setas:4,pollo:3,carne:3,pernil:3,bacon:4,camarones:5,amarillo:4,mofongo:3,pina:4};
     var INGS=[
       {k:'pimiento',n:'Pimiento',t:REG,c:10,w:16},{k:'cebolla',n:'Cebolla',t:REG,c:9,w:14},{k:'amarillo',n:'Amarillo',t:REG,c:8,w:13,full:'Maduro (amarillo)'},
-      {k:'pollo',n:'Pollo',t:PREM,c:10,w:12},{k:'carne',n:'Carne',t:REG,c:12,w:10,full:'Carne molida'},{k:'pernil',n:'Pernil',t:PREM,c:9,w:13},
+      {k:'pollo',n:'Pollo',t:PREM,c:11,w:14},{k:'carne',n:'Carne',t:REG,c:12,w:10,full:'Carne molida'},{k:'pernil',n:'Pernil',t:PREM,c:9,w:13},
       {more:1},
       {k:'pepperoni',n:'Pepperoni',t:REG,c:12,w:14},{k:'salchicha',n:'Salchicha italiana',t:REG,c:11,w:12},{k:'chorizo',n:'Chorizo',t:REG,c:10,w:13},
       {k:'setas',n:'Setas',t:REG,c:10,w:13},{k:'tomate',n:'Tomate',t:REG,c:7,w:16},{k:'pina',n:'Piña',t:REG,c:10,w:10},
@@ -1312,13 +1313,28 @@ body.onform .cartbtn,body.onform .wa{display:none}
     var sz=1,sel=[],qty=1,tops=document.getElementById('pz-tops'),pie=document.getElementById('pz-pie');
     function money(n){return '$'+(Math.round(n*100)%100?n.toFixed(2):Math.round(n));}
     function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
-    function pieces(ing){var r=rng(ing.k.split('').reduce(function(a,c){return a+c.charCodeAt(0)*31;},7)),n=Math.round(ing.c*(0.7+sz*0.25)),out=[],tries=0;
-      while(out.length<n&&tries<800){tries++;var a=r()*Math.PI*2,d=Math.sqrt(r())*(ing.k==='vegetales'?36:34),x=50+Math.cos(a)*d,y=50+Math.sin(a)*d;if(out.every(function(p){return Math.hypot(p.x-x,p.y-y)>(ing.gap||7);}))out.push({x:x,y:y,rot:Math.round(r()*360),v:Math.floor(r()*9)});}
+    var placed=[];
+    /* reparte los pedazos parejo por toda la pizza: cada pedazo busca el hueco más grande entre todo lo que ya está puesto */
+    function pieces(ing){var r=rng(ing.k.split('').reduce(function(a,c){return a+c.charCodeAt(0)*31;},7)+sz*101),n=Math.round(ing.c*(0.7+sz*0.25)),out=[],
+        rad=ing.w*0.36,R=41.5-ing.w*0.42,mine=[];
+      /* empieza con un patrón de girasol (parejo) y lo ajusta buscando huecos */
+      var off=r()*Math.PI*2;
+      for(var q=0;q<n;q++){var best=null,bs=-1e9,golden=2.39996;
+        for(var t=0;t<36;t++){var a,d;
+          if(t===0){a=off+q*golden;d=R*Math.sqrt((q+0.5)/n);}else{a=r()*Math.PI*2;d=R*Math.sqrt(r());}
+          var x=50+Math.cos(a)*d,y=50+Math.sin(a)*d,sc=1e9;
+          for(var m=0;m<placed.length;m++){var p=placed[m],g=Math.hypot(p.x-x,p.y-y)-(p.rad+rad)*(p.k===ing.k?1.15:0.8);if(g<sc)sc=g;}
+          for(m=0;m<mine.length;m++){var p2=mine[m],g2=Math.hypot(p2.x-x,p2.y-y)-rad*2.3;if(g2<sc)sc=g2;}
+          sc=Math.min(sc,(R-d)*1.6+4);   /* no pegarse al borde */
+          if(t===0)sc+=1.2;               /* preferir el patrón parejo si cabe */
+          if(sc>bs){bs=sc;best={x:x,y:y};}}
+        var it={x:best.x,y:best.y,rot:Math.round(r()*360),v:Math.floor(r()*9)};mine.push({x:it.x,y:it.y});out.push(it);}
+      out.forEach(function(p){placed.push({x:p.x,y:p.y,rad:rad,k:ing.k});});
       return out;}
     function drop(ing,anim){var ps=pieces(ing);ps.forEach(function(p,i){var e=document.createElement('i');e.className='pz-piece';e.dataset.p=ing.k;
-      e.style.cssText='left:'+p.x+'%;top:'+p.y+'%;--w:'+ing.w+'%;--r:'+p.rot+'deg;--z:'+(2+ (ZORD[ing.k]||0))+'px;--img:url(img/pz/'+ing.k+'-'+p.v+'.webp);--dl:'+(anim?i*45:0)+'ms'+(anim?'':';animation:none');tops.appendChild(e);});}
-    function lift(k){tops.querySelectorAll('[data-p="'+k+'"]').forEach(function(e,i){e.style.setProperty('--dl',i*20+'ms');e.classList.add('out');setTimeout(function(){e.remove();},450+i*20);});}
-    function redraw(){tops.innerHTML='';sel.forEach(function(k){drop(INGS.filter(function(x){return x.k===k;})[0],false);});}
+      if(ing.k==='pollo')e.classList.add('pz-pollo');e.style.cssText='left:'+p.x+'%;top:'+p.y+'%;--w:'+ing.w+'%;--r:'+p.rot+'deg;--z:'+(2+ (ZORD[ing.k]||0))+'px;--img:url(img/pz/'+ing.k+'-'+p.v+'.webp);--dl:'+(anim?i*45:0)+'ms'+(anim?'':';animation:none');tops.appendChild(e);});}
+    function lift(k){placed=placed.filter(function(p){return p.k!==k;});tops.querySelectorAll('[data-p="'+k+'"]').forEach(function(e,i){e.style.setProperty('--dl',i*20+'ms');e.classList.add('out');setTimeout(function(){e.remove();},450+i*20);});}
+    function redraw(){tops.innerHTML='';placed=[];sel.forEach(function(k){drop(INGS.filter(function(x){return x.k===k;})[0],false);});}
     function total(){return SIZES[sz].p+sel.reduce(function(a,k){return a+INGS.filter(function(x){return x.k===k;})[0].t[sz];},0);}
     function desc(){var names=sel.map(function(k){return INGS.filter(function(x){return x.k===k;})[0].n;});return 'Pizza '+SIZES[sz].n+(names.length?' con '+names.join(', '):' de queso');}
     function sum(){document.getElementById('pz-desc').textContent=desc();document.getElementById('pz-price').textContent=money(total()*qty);document.getElementById('pz-q').textContent=qty;
