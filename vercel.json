@@ -7,6 +7,11 @@
   ],
   "redirects": [
     {
+      "source": "/pizza",
+      "destination": "/?src=pizza#pizza",
+      "permanent": false
+    },
+    {
       "source": "/ordenar",
       "destination": "/?src=ordenar#menu",
       "permanent": false
