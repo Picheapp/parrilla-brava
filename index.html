@@ -1820,7 +1820,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     var cOff=0;if(CUP){cOff=CUP.type==='pct'?Math.round((total()-disc)*CUP.pct)/100:Math.min(CUP.amt,total()-disc);if(CUP.min&&total()-disc<CUP.min){cOff=0;}}
     var zn=zOn?(DV.zones.filter(function(z){return z.name===document.getElementById('o-zona').value;})[0]):null,fee=zn?zn.fee:0;
     var minLeft=zOn&&DV.minOrder&&total()<DV.minOrder?DV.minOrder-total():0;
-    document.getElementById('zone-h').textContent=minLeft?'El delivery es para órdenes de $'+DV.minOrder+' o más. Te faltan '+money(Math.round(minLeft*100)/100)+'.':(zn?'Delivery a '+zn.name+': '+money(fee):'');
+    document.getElementById('zone-h').textContent=minLeft?'El delivery es para órdenes de $'+DV.minOrder+' o más. Te faltan '+money(Math.round(minLeft*100)/100)+'.':(zn?(fee?'Delivery a '+zn.name+': '+money(fee):'Llevamos a todo Naguabo.'):'Llevamos a todo Naguabo.');
     var L=[];if(disc||cOff||fee){L.push(['Subtotal',money(total())]);if(disc)L.push(['Puntos','-'+money(disc),1]);if(cOff)L.push(['Cupón '+CUP.code,'-'+money(cOff),1]);if(fee)L.push(['Delivery',money(fee)]);}
     document.getElementById('co-lines').innerHTML=L.map(function(x){return '<div'+(x[2]?' class="neg"':'')+'><span>'+x[0]+'</span><span>'+x[1]+'</span></div>';}).join('');
     document.getElementById('cart-total').textContent=money(Math.round((total()-disc-cOff+fee)*100)/100);
@@ -1835,7 +1835,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
     var key=JSON.stringify(SC.slots.map(function(x){return x.date+x.times.length;}));if(d.dataset.k!==key){var cur=d.value;d.dataset.k=key;d.innerHTML=SC.slots.map(function(x){return '<option value="'+x.date+'">'+x.label+'</option>';}).join('');if(cur)d.value=cur;h.dataset.d='';}
     if(h.dataset.d!==d.value){var cu=h.value,day=SC.slots.filter(function(x){return x.date===d.value;})[0];h.dataset.d=d.value;h.innerHTML=day?day.times.map(function(t){return '<option value="'+t+'">'+new Date('2000-01-01T'+t).toLocaleTimeString('es-PR',{hour:'numeric',minute:'2-digit'})+'</option>';}).join(''):'';if(cu)h.value=cu;}}
   function fillZones(){var DV=cfg.delivery||{},z=document.getElementById('o-zona');if(!DV.zones)return;var key=JSON.stringify(DV.zones);if(z.dataset.k===key)return;var cur=z.value;z.dataset.k=key;
-    z.innerHTML='<option value="">Escoge tu barrio</option>'+DV.zones.map(function(x){return '<option value="'+esc(x.name)+'">'+esc(x.name)+' · '+money(x.fee)+'</option>';}).join('');if(cur)z.value=cur;}
+    z.innerHTML='<option value="">Escoge tu barrio</option>'+DV.zones.map(function(x){return '<option value="'+esc(x.name)+'">'+esc(x.name)+(x.fee?' · '+money(x.fee):'')+'</option>';}).join('');if(cur)z.value=cur;}
   ['o-dia','o-hora','o-zona'].forEach(function(id){document.getElementById(id).addEventListener('change',orderLink);});
   document.getElementById('cup-go').addEventListener('click',function(){var c=v('o-cup').toUpperCase(),h=document.getElementById('cup-h');if(!c){CUP=null;h.textContent='';orderLink();return;}
     fetch(API+'/api/coupon/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c,subtotal:total()})}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Cupón inválido');return d;});})
