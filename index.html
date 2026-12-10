@@ -740,6 +740,38 @@ body.onform .cartbtn,body.onform .wa{display:none}
 .nmap text{fill:#fff;font:700 11.5px var(--body,system-ui);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
 .nmap text.on{fill:#1A1200;stroke:none}
 .nmap .cap{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute);padding:4px 6px 2px}.nmap .cap a{color:#A9C1FF}
+
+.tmap{position:relative;aspect-ratio:16/10;border-radius:20px;background:radial-gradient(120% 90% at 50% 0,#17173A,#0B0B14);border:1px solid var(--line);overflow:hidden;min-height:260px}
+.tmap::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px}
+.tmap .tm-area{position:absolute;left:14px;top:12px;font-family:var(--head);font-weight:900;font-style:italic;font-size:18px;color:rgba(255,255,255,.55)}
+.tmap .tm-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#C9C9D6}
+.tmt{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;align-content:center;gap:1px;border:2px solid #6E8FFF;background:rgba(46,108,255,.22);color:#fff;font:800 13px var(--body);cursor:pointer;border-radius:12px;width:62px;height:62px;padding:0;transition:background .15s,transform .15s}
+.tmt small{font-weight:600;font-size:11px;color:#C9D4FF}
+.tmt.redonda{border-radius:50%}.tmt.larga{width:104px;height:56px}.tmt.barra{width:150px;height:44px;border-radius:22px}.tmt.taburete{width:40px;height:40px;border-radius:50%;font-size:11px}.tmt.taburete small{display:none}
+.tmt:hover:not(:disabled){background:rgba(46,108,255,.45)}
+.tmt.on{background:#FFC42E;border-color:#fff;color:#1A1200;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 0 0 6px rgba(255,196,46,.25)}.tmt.on small{color:#3A2A00}
+.tmt.taken{background:repeating-linear-gradient(45deg,#2A2A33 0 6px,#23232B 6px 12px);border-color:#4A4A55;color:#8A8A98;cursor:not-allowed}.tmt.taken small{color:#8A8A98}
+.tmt.small{opacity:.4;cursor:not-allowed}
+.tm-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13.5px;color:#C9C9D6}.tm-leg span{display:inline-flex;align-items:center;gap:6px}
+.lg{width:14px;height:14px;border-radius:4px;border:2px solid #6E8FFF;background:rgba(46,108,255,.22)}.lg.on{background:#FFC42E;border-color:#fff}.lg.taken{background:#2A2A33;border-color:#4A4A55}.lg.small{opacity:.4}
+.tm-pick{margin:10px 0 0;font-weight:700;min-height:1.4em}
+@media (max-width:600px){.tmap{aspect-ratio:4/5}.tmt{width:52px;height:52px;font-size:12px}.tmt.larga{width:46px;height:84px}.tmt.barra{width:44px;height:130px;border-radius:22px}}
+
+/* página dedicada de la orden */
+#cart .bd{display:none}
+#cart{align-items:stretch}#cart .pn{height:100%!important;max-height:none!important;border-radius:0!important;margin:0!important;border:0!important}
+#when-f[hidden],#zone-f[hidden],#addr-f[hidden]{display:none!important}
+#cart .pn{width:100%;border-left:0;background:radial-gradient(90% 50% at 50% 0,rgba(46,108,255,.14),transparent 70%),#08080C}
+#cart header,#cart .body,#cart footer{padding-left:max(22px,calc((100% - 720px)/2));padding-right:max(22px,calc((100% - 720px)/2))}
+#cart header{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;background:rgba(8,8,12,.92);backdrop-filter:blur(10px)}
+#cart header h2{text-align:center;font-size:clamp(30px,5vw,44px)}
+#cart .x{display:none}
+#cart .cp-back{justify-self:start;background:none;border:1px solid var(--line);color:#fff;border-radius:999px;padding:10px 16px;font:700 15px var(--body);cursor:pointer;min-height:44px}
+#cart .cp-back:hover{border-color:rgba(255,255,255,.4)}
+#cart .cp-logo{justify-self:end;width:46px;height:46px;object-fit:contain}
+#cart footer{background:transparent;border-top:0}
+#cart .body{flex:0 0 auto;padding-top:22px}
+@media (max-width:600px){#cart header{grid-template-columns:auto 1fr auto}#cart .cp-back{padding:8px 12px;font-size:14px}#cart header h2{font-size:28px}#cart .cp-logo{width:38px;height:38px}}
 .cup-row{display:flex;gap:8px}.cup-row input{flex:1}.cup-row .btn{min-height:48px}
 .co-lines{display:grid;gap:4px;margin:6px 0 4px;font-size:14.5px;color:#D6D6DE}.co-lines div{display:flex;justify-content:space-between}.co-lines .neg{color:#4ADE80}
 .soldout-b,[data-add].sold,[data-combo].sold,[data-special].sold{background:#2A2A33!important;color:#9C9CAD!important;border-color:transparent!important;box-shadow:none!important;cursor:not-allowed;pointer-events:none}
@@ -1208,7 +1240,13 @@ body.onform .cartbtn,body.onform .wa{display:none}
       <fieldset class="step"><legend id="l-rarea"><span>3</span>¿Dónde te quieres sentar?</legend>
         <div class="pick tiles areas" role="group" aria-labelledby="l-rarea" data-name="rarea" data-single><button type="button" class="tile" aria-pressed="true"><img src="img/m/salon-interior.jpg" alt="" loading="lazy"><span class="tl">Salón interior</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/salon-barra.jpg" alt="" loading="lazy"><span class="tl">Barra y lounge</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/terraza.jpg" alt="" loading="lazy"><span class="tl">Terraza</span></button><button type="button" class="tile" aria-pressed="false"><img src="img/m/club-entrada.jpg" alt="" loading="lazy"><span class="tl">Donde haya espacio</span></button></div>
       </fieldset>
-      <fieldset class="step"><legend><span>4</span>Tus datos</legend>
+      <fieldset class="step" id="r-mesa-st"><legend id="l-rmesa"><span>4</span>Escoge tu mesa <small style="color:var(--mute);font-weight:500;font-family:var(--body);font-size:15px;font-style:normal;letter-spacing:0">(opcional)</small></legend>
+        <p class="step-sub" id="tm-hint" style="margin:0 0 10px">Toca la mesa donde te quieres sentar.</p>
+        <div class="tmap" id="tmap" role="group" aria-labelledby="l-rmesa"></div>
+        <div class="tm-leg"><span><i class="lg free"></i>Disponible</span><span><i class="lg on"></i>Tu mesa</span><span><i class="lg taken"></i>Reservada</span><span><i class="lg small"></i>Muy pequeña</span></div>
+        <p class="tm-pick" id="tm-pick" role="status"></p>
+      </fieldset>
+      <fieldset class="step"><legend><span>5</span>Tus datos</legend>
         <div class="row2"><div class="field"><label for="r-nombre">Nombre</label><input id="r-nombre" type="text" autocomplete="name"></div><div class="field"><label for="r-tel">Teléfono</label><input id="r-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="787-000-0000"></div></div>
         <div class="field"><label for="r-nota">Nota <span style="color:var(--mute);font-weight:500">(opcional)</span></label><input id="r-nota" type="text" placeholder="Ej. cumpleaños, silla de bebé"></div>
       </fieldset>
@@ -1330,7 +1368,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
 <div class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-t" hidden>
   <div class="bd" data-close></div>
   <div class="pn">
-    <header><h2 id="cart-t">Tu orden</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></header>
+    <header><button class="cp-back" type="button" data-close>← Seguir ordenando</button><h2 id="cart-t">Tu orden</h2><img class="cp-logo" src="img/logo.png" alt="" onerror="this.remove()"><button class="x" type="button" data-close aria-label="Cerrar">×</button></header>
     <div class="body" id="cart-body"></div>
     <footer id="cart-foot">
       <div class="closed" id="closed" hidden>Ahora mismo no estamos recibiendo órdenes en línea. Puedes llamar al 787-690-3922.</div>
@@ -1786,20 +1824,44 @@ body.onform .cartbtn,body.onform .wa{display:none}
     var fe=document.getElementById('r-fecha'); fe.min=iso(d); fe.value=iso(d);
     try{var mp=JSON.parse(localStorage.getItem('pb-me')||'{}');if(mp.n)document.getElementById('r-nombre').value=mp.n;if(mp.t)document.getElementById('r-tel').value=mp.t;}catch(e){}
     function sum(){var p=vals('f-res','rpax')[0]||'4',h=document.getElementById('r-hora'),dt=fe.value?new Date(fe.value+'T12:00'):null;
-      document.getElementById('r-sum').textContent=p+' personas'+(dt?' · '+dt.toLocaleDateString('es-PR',{weekday:'short',day:'numeric',month:'short'}):'')+' · '+h.options[h.selectedIndex].text;
+      document.getElementById('r-sum').textContent=p+' personas'+(dt?' · '+dt.toLocaleDateString('es-PR',{weekday:'short',day:'numeric',month:'short'}):'')+' · '+h.options[h.selectedIndex].text+(typeof TSEL!=='undefined'&&TSEL?' · Mesa '+TSEL.name:'');
       var wd=dt?dt.getDay():0, late=(wd===5||wd===6);document.getElementById('r-hint').textContent='Horario: '+(late?'viernes y sábado de 11:00 AM a 12:00 AM.':'domingo a jueves de 11:00 AM a 9:00 PM.');}
-    f.addEventListener('click',function(){setTimeout(sum,0);}); fe.addEventListener('change',sum); document.getElementById('r-hora').addEventListener('change',sum); sum();
+    f.addEventListener('click',function(){setTimeout(sum,0);}); fe.addEventListener('change',sum);
+    /* plano de mesas */
+    var FL=null,TSEL=null,tmap=document.getElementById('tmap');
+    function curArea(){var a=vals('f-res','rarea')[0]||'';return a==='Donde haya espacio'?'':a;}
+    function paxN(){var p=vals('f-res','rpax')[0]||'4';return parseInt(p,10)||8;}
+    var FQ=0;function loadFloor(){var q=++FQ;fetch(API+'/api/floor/public?date='+fe.value+'&time='+document.getElementById('r-hora').value,{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){if(q!==FQ)return;FL=d;drawMap();}).catch(function(){document.getElementById('r-mesa-st').hidden=true;});}
+    function drawMap(){if(!FL)return;var st=document.getElementById('r-mesa-st');if(!FL.tables.length){st.hidden=true;return;}st.hidden=false;
+      var a=curArea(),mob=window.innerWidth<=600,pax=paxN();
+      if(!a){tmap.innerHTML='<div class="tm-empty"><p>Escogiste <b>donde haya espacio</b>: te asignamos la mejor mesa libre.<br>Si quieres escoger tu mesa, escoge un área arriba.</p></div>';TSEL=null;pickTxt();return;}
+      var ts=FL.tables.filter(function(t){return t.area===a;});
+      if(!ts.length){tmap.innerHTML='<div class="tm-empty"><p>En esta área te asignamos la mesa al llegar.</p></div>';TSEL=null;pickTxt();return;}
+      if(TSEL){var c=ts.filter(function(t){return t.id===TSEL.id;})[0];if(!c||c.taken||pax>c.seats+1)TSEL=null;}
+      tmap.innerHTML='<span class="tm-area">'+esc(a)+'</span>'+ts.map(function(t){var x=t.x==null?50:t.x,y=t.y==null?50:t.y;if(mob){var q=x;x=y;y=q;}
+        var small=pax>t.seats+1,cls='tmt '+(t.shape||'cuadrada')+(t.taken?' taken':small?' small':'')+(TSEL&&TSEL.id===t.id?' on':'');
+        return '<button type="button" class="'+cls+'" data-tid="'+t.id+'" style="left:'+(10+x*.8).toFixed(1)+'%;top:'+((mob?20:18)+y*(mob?.72:.72)).toFixed(1)+'%"'+(t.taken||small?' disabled':'')+' aria-pressed="'+(TSEL&&TSEL.id===t.id)+'" aria-label="Mesa '+esc(t.name)+', '+t.seats+' personas'+(t.taken?', reservada':small?', muy pequeña':'')+'">'+esc(t.name)+'<small>'+t.seats+' 🪑</small></button>';}).join('');
+      var free=ts.filter(function(t){return !t.taken&&pax<=t.seats+1;}).length;
+      document.getElementById('tm-hint').textContent=free?'Toca la mesa donde te quieres sentar. Te la guardamos por 2 horas.':'No quedan mesas para '+pax+' en esta área a esa hora. Prueba otra hora u otra área, o envía la reservación y te buscamos espacio.';
+      pickTxt();}
+    function pickTxt(){document.getElementById('tm-pick').textContent=TSEL?'✓ Escogiste la mesa '+TSEL.name+' ('+TSEL.seats+' personas)':'';sum();}
+    tmap.addEventListener('click',function(e){var b=e.target.closest('[data-tid]');if(!b||b.disabled)return;var t=FL.tables.filter(function(x){return x.id===+b.dataset.tid;})[0];TSEL=TSEL&&TSEL.id===t.id?null:t;drawMap();});
+    f.addEventListener('click',function(e){if(e.target.closest('[data-name="rarea"],[data-name="rpax"]'))setTimeout(drawMap,0);});
+    fe.addEventListener('change',loadFloor);document.getElementById('r-hora').addEventListener('change',loadFloor);
+    var mq=window.matchMedia('(max-width:600px)');(mq.addEventListener?mq.addEventListener('change',drawMap):mq.addListener(drawMap));
+    loadFloor();window.addEventListener('hashchange',function(){if(location.hash==='#reservar')loadFloor();});
+ document.getElementById('r-hora').addEventListener('change',sum); sum();
     f.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('r-err');er.textContent='';
       var nm=document.getElementById('r-nombre').value.trim(), tel=document.getElementById('r-tel').value;
       if(!nm){er.textContent='Escribe tu nombre.';document.getElementById('r-nombre').focus();return;}
       if(tel.replace(/\D/g,'').length<10){er.textContent='Escribe un teléfono de 10 dígitos para confirmarte.';document.getElementById('r-tel').focus();return;}
       var area=vals('f-res','rarea')[0]||'', pax=vals('f-res','rpax')[0]||'4', btn=document.getElementById('r-send'); btn.disabled=true;
-      fetch(API+'/api/reservations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,phone:tel,party_size:parseInt(pax,10)||8,date:fe.value,time:document.getElementById('r-hora').value,area:area==='Donde haya espacio'?'':area,note:(pax==='8+'?'Grupo de 8 o más. ':'')+document.getElementById('r-nota').value})})
+      fetch(API+'/api/reservations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,phone:tel,party_size:parseInt(pax,10)||8,date:fe.value,time:document.getElementById('r-hora').value,area:area==='Donde haya espacio'?'':area,table_id:TSEL?TSEL.id:null,note:(pax==='8+'?'Grupo de 8 o más. ':'')+document.getElementById('r-nota').value})})
         .then(function(r){return r.json().then(function(x){if(!r.ok)throw new Error(x.error||'No pudimos guardar la reservación.');return x;});})
         .then(function(x){var rv=x.reservation;if(window.bTrack)bTrack('reserva','reservar',area,rv.party_size);f.hidden=true;var dn=document.getElementById('r-done');dn.hidden=false;
           dn.innerHTML='<div class="ok" aria-hidden="true">✓</div><div class="cd">#'+rv.code+'</div><p>¡Recibimos tu reservación, '+esc(nm.split(' ')[0])+'! '+rv.party_size+' personas · '+document.getElementById('r-sum').textContent.split(' · ').slice(1).join(' · ')+'. Te confirmamos por WhatsApp.</p><a class="btn grad" href="#parrilla">Volver al inicio</a>';
           try{localStorage.setItem('pb-me',JSON.stringify({n:nm,t:tel}));}catch(z){}})
-        .catch(function(x){er.innerHTML=x.message+' <a style="color:#fff" href="https://wa.me/19392312872?text='+encodeURIComponent('Hola, quiero reservar mesa para '+pax+' personas el '+fe.value+' a las '+document.getElementById('r-hora').value+'. Nombre: '+nm)+'">Reservar por WhatsApp</a>';})
+        .catch(function(x){if(TSEL&&/acaba de reservar/.test(x.message)){TSEL=null;loadFloor();}er.innerHTML=x.message+' <a style="color:#fff" href="https://wa.me/19392312872?text='+encodeURIComponent('Hola, quiero reservar mesa para '+pax+' personas el '+fe.value+' a las '+document.getElementById('r-hora').value+'. Nombre: '+nm)+'">Reservar por WhatsApp</a>';})
         .then(function(){btn.disabled=false;});
     });
   })();
@@ -1917,8 +1979,12 @@ body.onform .cartbtn,body.onform .wa{display:none}
   });
   var sheet=document.getElementById('cart'), lastFocus;
   window.__openCart=function(){openCart();};
-  function openCart(){if(window.bTrack)bTrack('cart',window.__view,'',cart.reduce(function(a,i){return a+i.p*i.q;},0));document.getElementById('toast').classList.remove('on');lastFocus=document.activeElement;sheet.hidden=false;document.body.style.overflow='hidden';sheet.querySelector('.x').focus();}
-  function closeCart(){sheet.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+  var cartRoute=false,cartPrev=null,cartY=0;
+  function openCart(){if(location.hash!=='#orden'){cartPrev=location.hash||'#';cartY=window.scrollY;location.hash='orden';return;}showCart();}
+  window.__cartRoute=function(h){if(h==='orden'){showCart();return true;}if(cartRoute){cartRoute=false;hideCart();if(cartPrev!==null&&(location.hash||'#')===cartPrev){var y=cartY;setTimeout(function(){window.scrollTo(0,y);},0);cartPrev=null;return true;}cartPrev=null;}return false;};
+  function showCart(){cartRoute=true;if(window.bTrack)bTrack('cart',window.__view,'',cart.reduce(function(a,i){return a+i.p*i.q;},0));document.getElementById('toast').classList.remove('on');lastFocus=document.activeElement;sheet.hidden=false;sheet.querySelector('.pn').scrollTop=0;document.body.style.overflow='hidden';document.title='Tu orden · La Parrilla Brava';sheet.querySelector('.cp-back').focus();}
+  function hideCart(){sheet.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});}
+  function closeCart(){if(location.hash==='#orden'){if(cartPrev!==null)history.back();else location.hash='menu';}else hideCart();}
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-add]'); if(a){add(a.dataset.add,parseFloat(a.dataset.price));return;}
     if(e.target.closest('[data-cart]')){openCart();return;}
@@ -1982,6 +2048,8 @@ body.onform .cartbtn,body.onform .wa{display:none}
   })();
   function show(){
     var h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase(),AL={'equipo':'cuenta','admin':'cuenta','ordenar':'menu','pedir':'menu','order':'menu','eventos-salon':'salon','evento':'salon','club':'club-brava','reservacion':'reservar','reservaciones':'reservar','mesa':'reservar','carta':'c-carta','especiales':'temporada'};
+    if(h==='mi-orden'||h==='carrito')h='orden';
+    if(window.__cartRoute&&window.__cartRoute(h))return;
     if(AL[h])h=AL[h]; var tgt=!views[h]&&h&&document.getElementById(h); var vw=tgt&&tgt.closest('.view');
     var wantStaff=/^#(equipo|admin)$/i.test(location.hash);
     current=views[h]?h:(vw?vw.id:'parrilla');if(wantStaff&&window.__staffView)setTimeout(window.__staffView,0);

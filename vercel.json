@@ -7,6 +7,11 @@
   ],
   "redirects": [
     {
+      "source": "/orden",
+      "destination": "/?src=orden#orden",
+      "permanent": false
+    },
+    {
       "source": "/equipo",
       "destination": "/#equipo",
       "permanent": false
