@@ -728,6 +728,14 @@ body.onform .cartbtn,body.onform .wa{display:none}
 @media (max-width:640px){.st-grid{grid-template-columns:1fr 1fr}.st-tile{padding:16px}.st-tile b{font-size:22px}.who-seg button{padding:10px 12px;font-size:14px}}
 
 .pz-ings button.sold{opacity:.45;cursor:not-allowed}
+
+.nmap{margin:2px 0 8px;border-radius:16px;background:linear-gradient(160deg,#0E1A3A,#12122A);border:1px solid var(--line);padding:8px 6px 4px}
+.nmap svg{display:block;width:100%;height:auto;max-height:240px}
+.nmap path{fill:rgba(46,108,255,.32);stroke:#8FB0FF;stroke-width:1.6;stroke-linejoin:round;cursor:pointer;transition:fill .15s}
+.nmap path:hover{fill:rgba(46,108,255,.55)}.nmap path.on{fill:#FFC42E;stroke:#fff}
+.nmap text{fill:#fff;font:700 11.5px var(--body,system-ui);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
+.nmap text.on{fill:#1A1200;stroke:none}
+.nmap .cap{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute);padding:4px 6px 2px}.nmap .cap a{color:#A9C1FF}
 .cup-row{display:flex;gap:8px}.cup-row input{flex:1}.cup-row .btn{min-height:48px}
 .co-lines{display:grid;gap:4px;margin:6px 0 4px;font-size:14.5px;color:#D6D6DE}.co-lines div{display:flex;justify-content:space-between}.co-lines .neg{color:#4ADE80}
 .soldout-b,[data-add].sold,[data-combo].sold,[data-special].sold{background:#2A2A33!important;color:#9C9CAD!important;border-color:transparent!important;box-shadow:none!important;cursor:not-allowed;pointer-events:none}
@@ -1333,7 +1341,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
             <button type="button" aria-pressed="true">Lo antes posible</button><button type="button" aria-pressed="false">Programar hora</button>
           </div>
           <div class="row2" id="when-f" hidden><div class="field"><label for="o-dia">Día</label><select id="o-dia"></select></div><div class="field"><label for="o-hora">Hora</label><select id="o-hora"></select></div></div></div>
-        <div class="field" id="zone-f" hidden><label for="o-zona">Tu barrio</label><select id="o-zona"></select><small class="hint" id="zone-h"></small></div>
+        <div class="field" id="zone-f" hidden><label for="o-zona">Tu barrio</label><div class="nmap" id="nmap" aria-hidden="true"></div><select id="o-zona"></select><small class="hint" id="zone-h"></small></div>
         <div class="field" id="addr-f" hidden><label for="o-dir">Dirección para el delivery</label><input id="o-dir" type="text" autocomplete="street-address" placeholder="Calle, número, barrio y pueblo"></div>
         <div class="row2">
           <div class="field"><label for="o-nombre">Nombre</label><input id="o-nombre" type="text" autocomplete="name" placeholder="Tu nombre"></div>
@@ -1837,6 +1845,25 @@ body.onform .cartbtn,body.onform .wa{display:none}
   function fillZones(){var DV=cfg.delivery||{},z=document.getElementById('o-zona');if(!DV.zones)return;var key=JSON.stringify(DV.zones);if(z.dataset.k===key)return;var cur=z.value;z.dataset.k=key;
     z.innerHTML='<option value="">Escoge tu barrio</option>'+DV.zones.map(function(x){return '<option value="'+esc(x.name)+'">'+esc(x.name)+(x.fee?' · '+money(x.fee):'')+'</option>';}).join('');if(cur)z.value=cur;}
   ['o-dia','o-hora','o-zona'].forEach(function(id){document.getElementById(id).addEventListener('change',orderLink);});
+  (function(){var B=[
+    ['Peña Pobre','40,340 95,350 110,460 70,470 30,450 25,370',66,410],
+    ['Río Blanco','40,340 60,300 75,240 90,205 120,205 150,235 215,290 180,330 170,440 110,460 95,350',132,320],
+    ['Maizales','215,290 255,282 240,320 235,435 175,440 180,330',208,385],
+    ['Duque','240,320 255,282 285,300 300,330 295,430 265,435 235,435',268,370],
+    ['Mariana','285,300 330,275 375,300 400,320 375,385 380,440 345,445 295,440 295,430 300,330',340,350],
+    ['Daguao','375,385 400,320 430,350 470,400 460,450 430,470 400,450 380,440',425,410],
+    ['Naguabo Pueblo','265,435 295,430 300,465 275,470 260,460',280,452],
+    ['Río','175,440 235,435 265,435 260,460 275,470 270,515 230,525 205,500',230,482],
+    ['Húcares','275,470 300,465 295,440 345,445 350,500 300,505 270,515',318,484],
+    ['Santiago y Lima','345,445 380,440 400,450 420,480 400,500 350,500',382,474]];
+    var el=document.getElementById('nmap'),sel=document.getElementById('o-zona');
+    el.innerHTML='<svg viewBox="18 195 460 340" role="img" aria-label="Mapa de los barrios de Naguabo">'+B.map(function(b,i){return '<path data-z="'+b[0]+'" d="M'+b[1].split(' ').join(' L')+' Z"/>';}).join('')+
+      B.map(function(b){var n=b[0]==='Naguabo Pueblo'?'Pueblo':b[0];return n==='Santiago y Lima'?'<text data-t="'+b[0]+'" x="'+b[2]+'" y="'+(b[3]-6)+'">Santiago</text><text data-t="'+b[0]+'" x="'+b[2]+'" y="'+(b[3]+8)+'">y Lima</text>':'<text data-t="'+b[0]+'" x="'+b[2]+'" y="'+b[3]+'">'+n+'</text>';}).join('')+'</svg>'+
+      '<div class="cap"><span>Toca tu barrio · llevamos a todo Naguabo</span><a href="https://maps.google.com/?q=Naguabo,+Puerto+Rico" target="_blank" rel="noopener">Abrir en Maps</a></div>';
+    function paint(){var v=sel.value;el.querySelectorAll('[data-z]').forEach(function(p){p.classList.toggle('on',p.dataset.z===v);});el.querySelectorAll('[data-t]').forEach(function(t){t.classList.toggle('on',t.dataset.t===v);});}
+    el.addEventListener('click',function(e){var z=e.target.closest('[data-z]');if(!z)return;if(![].some.call(sel.options,function(o){return o.value===z.dataset.z;}))return;sel.value=z.dataset.z;sel.dispatchEvent(new Event('change'));});
+    sel.addEventListener('change',paint);
+  })();
   document.getElementById('cup-go').addEventListener('click',function(){var c=v('o-cup').toUpperCase(),h=document.getElementById('cup-h');if(!c){CUP=null;h.textContent='';orderLink();return;}
     fetch(API+'/api/coupon/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c,subtotal:total()})}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Cupón inválido');return d;});})
       .then(function(d){var pct=/%/.test(d.label);CUP={code:d.code,pct:pct?parseFloat(d.label):0,amt:pct?0:d.off,type:pct?'pct':'amt',label:d.label};h.style.color='#4ADE80';h.textContent='✓ '+d.label;orderLink();})
