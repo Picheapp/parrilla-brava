@@ -181,6 +181,7 @@ body.gerente .adm-only{display:none!important}
 <a href="/cocina" data-mod="cocina" target="_blank" rel="noopener"><svg><use href="#i-fire"/></svg><span class="lbl">Cocina</span><i class="dot"></i></a>
 <a href="/barra" data-mod="barra" target="_blank" rel="noopener"><svg><use href="#i-gls"/></svg><span class="lbl">Barra</span><i class="dot"></i></a>
 <a href="/host" data-mod="host" target="_blank" rel="noopener"><svg><use href="#i-door"/></svg><span class="lbl">Host</span><i class="dot"></i></a>
+<a href="/host?editar=1" target="_blank" rel="noopener"><svg><use href="#i-door"/></svg><span class="lbl">Plano del restaurante</span></a>
 <a href="/mesero" data-mod="mesero" target="_blank" rel="noopener"><svg><use href="#i-pad"/></svg><span class="lbl">Mesero</span><i class="dot"></i></a>
 <a href="/delivery" data-mod="delivery" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span class="lbl">Delivery</span><i class="dot"></i></a>
 <p class="grp">Sistema</p>
@@ -236,7 +237,7 @@ body.gerente .adm-only{display:none!important}
 <section class="pg" id="pg-mesas" hidden>
 <div class="g g4" id="m-kpis"></div>
 <div class="g g21">
-<div class="card"><div class="hd"><h2>Mesas</h2><span class="sp"></span><a class="btn sm" id="host-link" href="/host" target="_blank" rel="noopener">Abrir plano del Host</a></div><div id="m-areas"></div><p class="hint" style="margin-top:12px">Toca una mesa para sentar, liberar o marcarla por limpiar. Para cambiar el plano usa la pantalla del Host.</p></div>
+<div class="card"><div class="hd"><h2>Mesas</h2><span class="sp"></span><a class="btn sm" href="/host?editar=1" target="_blank" rel="noopener">Editar plano del restaurante</a><a class="btn sm ghost" id="host-link" href="/host" target="_blank" rel="noopener">Abrir Host</a></div><div id="m-areas"></div><p class="hint" style="margin-top:12px">Toca una mesa para sentar, liberar o marcarla por limpiar. Para cambiar el plano usa la pantalla del Host.</p></div>
 <div class="card"><div class="hd"><h2>Reservaciones</h2><span class="sp"></span><input class="inp" id="m-date" type="date" style="width:auto;min-height:38px" aria-label="Fecha"></div><div class="list" id="m-res"></div></div>
 </div>
 </section>

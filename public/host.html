@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Host · La Parrilla Brava</title><link rel="icon" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css">
+<style>
+.tabs{display:flex;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;color:var(--mute)}
+.tabs a[aria-current]{background:var(--grad);color:#fff}
+.lay{display:grid;grid-template-columns:1fr 380px;gap:16px;padding:16px 18px 40px;align-items:start}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sum span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--s1);border:1px solid var(--line);font-weight:700}
+.sum i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.atabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.atabs button{border:1px solid var(--line);background:var(--s1);padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}
+.atabs button[aria-pressed="true"]{background:var(--grad);border-color:transparent}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;padding:10px;border-radius:16px;background:rgba(255,210,26,.07);border:1px dashed rgba(255,210,26,.45)}
+.tools[hidden]{display:none}
+.tools b{align-self:center;margin-right:6px;color:var(--yellow)}
+.tools .btn{min-height:40px;font-size:14px;padding:0 12px}
+.map{position:relative;width:100%;aspect-ratio:16/10;border-radius:22px;border:1px solid var(--line);overflow:hidden;touch-action:none;
+  background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0) 0 0/24px 24px,linear-gradient(160deg,#0f0f17,#08080c)}
+.map .lbl{position:absolute;left:14px;top:10px;font-family:var(--head);font-weight:900;font-style:italic;text-transform:uppercase;font-size:20px;color:rgba(255,255,255,.18);pointer-events:none}
+.mt{position:absolute;transform:translate(-50%,-50%);border:2px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:var(--text);font:inherit;padding:2px;user-select:none;-webkit-user-select:none;touch-action:none}
+.mt .n{font-family:var(--head);font-weight:900;font-size:clamp(14px,2vw,26px);line-height:1}
+.mt .w{font-size:clamp(9px,1vw,12px);font-weight:700;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 4px}
+.mt .tm{position:absolute;top:-10px;right:-10px;font-family:var(--head);font-weight:900;font-size:13px;padding:1px 6px;border-radius:999px;background:#000;border:1px solid rgba(255,255,255,.25)}
+.mt.cuadrada{width:10%;aspect-ratio:1/1;border-radius:14px}
+.mt.redonda{width:10%;aspect-ratio:1/1;border-radius:50%}
+.mt.larga{width:20%;aspect-ratio:2/1;border-radius:14px}
+.mt.barra{width:56%;aspect-ratio:7/1;border-radius:999px}
+.mt.taburete{width:5%;aspect-ratio:1/1;border-radius:50%}
+.mt.taburete .w,.mt.taburete .s{display:none}.mt.taburete .n{font-size:clamp(10px,1.2vw,14px)}
+.mt .s{font-size:clamp(9px,.9vw,11px);color:rgba(255,255,255,.65);font-weight:700}
+.mt.libre{border-color:rgba(34,197,94,.7);background:rgba(34,197,94,.16)}
+.mt.ocupada{border-color:#8E4DFF;background:linear-gradient(140deg,rgba(123,47,247,.55),rgba(30,91,255,.35));box-shadow:0 0 18px rgba(123,47,247,.45)}
+.mt.reservada{border-color:rgba(255,210,26,.85);background:rgba(255,210,26,.2)}
+.mt.sucia{border-color:rgba(255,255,255,.25);background:repeating-linear-gradient(135deg,#1a1a22 0 6px,#23232d 6px 12px)}
+.editing .mt{outline:2px dashed rgba(255,210,26,.6);outline-offset:3px;cursor:grab}
+.mt.drag{cursor:grabbing;z-index:5;opacity:.9}
+.area{margin-bottom:22px}.area h2{font-size:26px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.area h2 small{font-family:var(--body);font-style:normal;font-size:13px;color:var(--mute);text-transform:none}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.tb{position:relative;aspect-ratio:1/1;border-radius:20px;border:2px solid;padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;background:var(--s1);color:var(--text);font:inherit}
+.tb .n{font-family:var(--head);font-weight:900;font-size:40px;line-height:1}
+.tb .s{font-size:13px;font-weight:700;color:var(--mute)}
+.tb .who{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .tm{position:absolute;top:10px;right:10px;font-family:var(--head);font-weight:900;font-size:20px;padding:2px 8px;border-radius:8px;background:rgba(0,0,0,.35)}
+.tb.libre{border-color:rgba(34,197,94,.55);background:linear-gradient(160deg,rgba(34,197,94,.14),var(--s1) 70%)}
+.tb.ocupada{border-color:rgba(123,47,247,.8);background:linear-gradient(160deg,rgba(123,47,247,.35),rgba(30,91,255,.18) 60%,var(--s1))}
+.tb.reservada{border-color:rgba(255,210,26,.7);background:linear-gradient(160deg,rgba(255,210,26,.18),var(--s1) 70%)}
+.tb.sucia{border-color:rgba(255,255,255,.2);background:repeating-linear-gradient(135deg,#15151c 0 10px,#1b1b24 10px 20px)}
+.tb.add{border-style:dashed;border-color:rgba(255,255,255,.25);align-items:center;justify-content:center;color:var(--mute);font-weight:800}
+.side{position:sticky;top:76px;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:16px;max-height:calc(100vh - 96px);overflow:auto}
+.side h2{font-size:28px;margin-bottom:10px}
+.side .ctr{display:flex;gap:8px;margin-bottom:12px}
+.side input[type=date]{flex:1;min-height:44px;padding:0 10px;background:var(--s2);border:1px solid rgba(255,255,255,.16);border-radius:12px;color-scheme:dark}
+.rv{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.rv .h{display:flex;align-items:center;gap:10px}.rv .t{font-family:var(--head);font-weight:900;font-size:26px;color:var(--yellow)}
+.rv .nm{font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv .meta{color:var(--mute);font-size:13.5px;margin:4px 0 8px}
+.rv .act{display:flex;gap:6px;flex-wrap:wrap}.rv .act .btn{min-height:38px;padding:0 12px;font-size:13.5px}
+.pill.pendiente{background:rgba(255,210,26,.18);color:var(--yellow)}.pill.confirmada{background:rgba(30,91,255,.25);color:#A9C1FF}.pill.sentada{background:rgba(34,197,94,.2);color:#86EFAC}.pill.no-vino,.pill.cancelada{background:rgba(239,68,68,.18);color:#FCA5A5}
+.dlg{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(0,0,0,.65);padding:16px}
+.dlg[hidden]{display:none}
+.box{width:min(460px,100%);background:#0D0D14;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:20px;display:grid;gap:12px;max-height:92vh;overflow:auto}
+.box h3{font-size:34px}.box .sub{color:var(--mute);margin:-6px 0 4px}
+.box label{font-weight:700;font-size:14px;color:#D6D6DE}
+.box input,.box select{width:100%;min-height:50px;padding:0 14px;background:var(--s2);border:1px solid rgba(255,255,255,.16);border-radius:12px;font-size:17px;color-scheme:dark}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.nums button{min-height:50px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--s2);font-family:var(--head);font-weight:900;font-size:22px;cursor:pointer}
+.nums button[aria-pressed="true"]{background:var(--grad);border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box .btn{min-height:52px}
+.edit-on{border-color:rgba(255,210,26,.6)!important;color:var(--yellow)}
+@media (max-width:760px){.map{aspect-ratio:4/5}.mt.cuadrada,.mt.redonda{width:17%}.mt.larga{width:30%}.mt.barra{width:80%}.mt.taburete{width:9%}.mt .w,.mt .s{display:none}.mt .n{font-size:16px}}
+@media (max-width:980px){.lay{grid-template-columns:1fr}.side{position:static;max-height:none}.top .meta{display:none}}
+@media (max-width:560px){.tgrid{grid-template-columns:repeat(3,1fr);gap:8px}.tb{border-radius:14px;padding:8px}.tb .n{font-size:28px}.tb .tm{font-size:15px;top:6px;right:6px}.tb .who{font-size:12px}.top{flex-wrap:wrap}}
+</style></head><body>
+<header class="top"><img src="/logo.png" alt=""><h1>Host</h1>
+<nav class="tabs" aria-label="Pantallas"><a href="/cocina">Cocina</a><a href="/barra">Barra</a><a href="/host" aria-current="page">Host</a><a href="/mesero">Mesero</a></nav>
+<span class="sp"></span><button class="btn" id="edit" type="button">✏️ Editar plano</button><a class="btn ghost" href="/admin">Admin</a><button class="btn ghost" type="button" onclick="B.logout()">Salir</button></header>
+<div class="lay"><main><div class="sum" id="sum"></div><div class="atabs" id="atabs" role="group" aria-label="Áreas"></div><div class="tools" id="tools" hidden><b>Añadir:</b><button class="btn" data-new="cuadrada">▢ Mesa cuadrada</button><button class="btn" data-new="redonda">◯ Mesa redonda</button><button class="btn" data-new="larga">▭ Mesa larga</button><button class="btn" data-new="barra">▬ Barra</button><button class="btn" data-new="taburete">• Taburete</button><button class="btn" id="newarea">+ Nueva área</button></div><div id="floor" aria-live="polite"></div><p class="hint" id="ehint" style="color:var(--mute)"></p></main>
+<aside class="side"><h2>Reservaciones</h2><div class="ctr"><input type="date" id="date" aria-label="Fecha"><button class="btn grad" id="newres" type="button">+ Nueva</button></div><div id="res"></div></aside></div>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
+<script src="/common.js"></script>
+<script>
+let F={tables:[],reservations:[],areas:[]},editing=false,day=null,now=new Date().toISOString(),area=null,drag=null,dragging=false;
+const COL={libre:'#22C55E',ocupada:'#7B2FF7',reservada:'#FFD21A',sucia:'#6B6B7B'},LBL={libre:'Libre',ocupada:'Ocupada',reservada:'Reservada',sucia:'Por limpiar'};
+const RLBL={pendiente:'Pendiente',confirmada:'Confirmada',sentada:'Sentada','no-vino':'No vino',cancelada:'Cancelada'};
+function t12(t){const [h,m]=t.split(':');return ((+h%12)||12)+':'+m+(+h<12?' AM':' PM');}
+function render(){
+  const c={libre:0,ocupada:0,reservada:0,sucia:0};F.tables.forEach(t=>c[t.status]++);
+  const seated=F.tables.filter(t=>t.status==='ocupada').reduce((a,t)=>a+(t.party_size||0),0);
+  document.getElementById('sum').innerHTML=Object.keys(c).map(k=>'<span><i style="background:'+COL[k]+'"></i>'+LBL[k]+': '+c[k]+'</span>').join('')+'<span>👥 '+seated+' sentados</span>';
+  if(!area||F.areas.indexOf(area)<0)area=F.areas[0];
+  document.getElementById('atabs').innerHTML=F.areas.map(a=>{const ts=F.tables.filter(t=>t.area===a);return '<button type="button" data-area="'+B.esc(a)+'" aria-pressed="'+(a===area)+'">'+B.esc(a)+' · '+ts.filter(t=>t.status==='libre').length+'/'+ts.length+'</button>';}).join('');
+  if(dragging)return;
+  const ts=F.tables.filter(t=>t.area===area);
+  document.getElementById('floor').innerHTML='<div class="map'+(editing?' editing':'')+'" id="map"><span class="lbl">'+B.esc(area)+'</span>'+ts.map(t=>{const m=t.seated_at?B.mins(t.seated_at,now):null;
+    return '<button class="mt '+(t.shape||'cuadrada')+' '+t.status+'" type="button" data-t="'+t.id+'" style="left:'+(t.x==null?50:t.x)+'%;top:'+(t.y==null?50:t.y)+'%" aria-label="'+B.esc(t.name)+', '+LBL[t.status]+'">'+(m!=null?'<span class="tm">'+m+'m</span>':'')+'<span class="n">'+B.esc(t.name)+'</span><span class="w">'+(t.party?B.esc(t.party)+(t.party_size?' · '+t.party_size:''):'')+'</span><span class="s">🪑'+t.seats+'</span></button>';}).join('')+'</div>';
+  document.getElementById('ehint').textContent=editing?'Arrastra las mesas para acomodarlas. Toca una mesa para cambiar nombre, sillas, forma o quitarla.':'Toca una mesa para sentar, reservar o liberar.';
+  const rs=F.reservations;
+  document.getElementById('res').innerHTML=rs.length?rs.map(r=>{const tb=F.tables.find(t=>t.id===r.table_id);
+    let a='';if(r.status==='pendiente')a+='<button class="btn grad" data-r="'+r.id+'" data-s="confirmada">Confirmar</button>';
+    if(r.status==='pendiente'||r.status==='confirmada')a+='<button class="btn green" data-seat="'+r.id+'">Sentar</button><button class="btn" data-r="'+r.id+'" data-s="no-vino">No vino</button><button class="btn red" data-r="'+r.id+'" data-s="cancelada">Cancelar</button>';
+    if(r.phone)a+='<a class="btn" href="https://wa.me/1'+r.phone+'?text='+encodeURIComponent('Hola '+r.name.split(' ')[0]+', confirmamos tu reservación en La Parrilla Brava para '+r.party_size+' personas el '+r.date+' a las '+t12(r.time)+'.')+'">WhatsApp</a>';
+    return '<article class="rv"><div class="h"><span class="t">'+t12(r.time)+'</span><span class="nm">'+B.esc(r.name)+'</span><span class="pill '+r.status+'">'+RLBL[r.status]+'</span></div><div class="meta">👥 '+r.party_size+(r.area?' · '+B.esc(r.area):'')+(tb?' · Mesa '+B.esc(tb.name):'')+(r.phone?' · '+r.phone:'')+(r.note?'<br>📝 '+B.esc(r.note):'')+'</div><div class="act">'+a+'</div></article>';}).join(''):'<p class="hint" style="color:var(--mute)">No hay reservaciones para este día.</p>';
+}
+async function load(){try{const d=await B.api('/api/floor'+(day?'?date='+day:''));F=d;now=d.now;if(!day){day=d.today;document.getElementById('date').value=day;}render();}catch(e){}}
+const dlg=document.getElementById('dlg'),box=document.getElementById('box');
+function open(html){box.innerHTML=html;dlg.hidden=false;const f=box.querySelector('input,button');if(f)f.focus();}
+function close(){dlg.hidden=true;}
+dlg.addEventListener('click',e=>{if(e.target===dlg)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+function nums(max,sel){let h='<div class="nums" role="group" aria-label="Personas">';for(let i=1;i<=Math.max(6,max);i++)h+='<button type="button" data-n="'+i+'" aria-pressed="'+(i===sel)+'">'+i+'</button>';return h+'</div>';}
+box.addEventListener('click',e=>{const n=e.target.closest('[data-n]');if(n){box.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',b===n));}});
+function picked(){const b=box.querySelector('[data-n][aria-pressed="true"]');return b?+b.dataset.n:null;}
+async function patchT(id,b){await B.api('/api/tables/'+id,{method:'PATCH',body:b});close();load();}
+function tableDlg(t){
+  if(editing){open('<h3>Mesa '+B.esc(t.name)+'</h3><label>Nombre<input id="e-n" value="'+B.esc(t.name)+'" maxlength="12"></label><div class="row2"><label>Sillas<input id="e-s" type="number" min="1" max="30" value="'+t.seats+'"></label><label>Área<select id="e-a">'+F.areas.map(a=>'<option'+(a===t.area?' selected':'')+'>'+a+'</option>').join('')+'</select></label></div><label>Forma<select id="e-f">'+[['cuadrada','Mesa cuadrada'],['redonda','Mesa redonda'],['larga','Mesa larga'],['barra','Barra'],['taburete','Taburete']].map(x=>'<option value="'+x[0]+'"'+(x[0]===(t.shape||'cuadrada')?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></label><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input id="e-w" type="checkbox" style="width:22px;height:22px"'+((t.web==null?!['barra','taburete'].includes(t.shape):t.web)?' checked':'')+'> Los clientes la pueden escoger al reservar en la página</label><button class="btn grad" id="e-save">Guardar</button><button class="btn red" id="e-del">Quitar mesa</button><button class="btn ghost" id="x">Cerrar</button>');
+    box.querySelector('#e-save').onclick=()=>patchT(t.id,{name:box.querySelector('#e-n').value,seats:box.querySelector('#e-s').value,area:box.querySelector('#e-a').value,shape:box.querySelector('#e-f').value,web:box.querySelector('#e-w').checked});
+    box.querySelector('#e-del').onclick=async function(){if(!this.dataset.a){this.dataset.a=1;this.textContent='¿Seguro? Toca otra vez';return;}await B.api('/api/tables/'+t.id,{method:'DELETE'});close();load();};
+    box.querySelector('#x').onclick=close;return;}
+  const head='<h3>'+(t.shape==='barra'?'':t.shape==='taburete'?'Taburete ':'Mesa ')+B.esc(t.name)+'</h3><p class="sub">'+t.area+' · 🪑 '+t.seats+' sillas · '+LBL[t.status]+(t.party?' · '+B.esc(t.party)+' ('+(t.party_size||'?')+')':'')+(t.seated_at?' · hace '+B.mins(t.seated_at,now)+' min':'')+'</p>';
+  if(t.status==='libre'){
+    const conf=F.reservations.filter(r=>(r.status==='confirmada'||r.status==='pendiente')&&!r.table_id);
+    open(head+'<label>Nombre del cliente (opcional)<input id="p-n" placeholder="Ej. Familia Rivera"></label><label>Personas</label>'+nums(t.seats+2,t.seats)+'<button class="btn green" id="seat">Sentar ahora</button>'+
+      (conf.length?'<label>O asignar una reservación de hoy<select id="p-r"><option value="">Escoge…</option>'+conf.map(r=>'<option value="'+r.id+'">'+t12(r.time)+' · '+B.esc(r.name)+' ('+r.party_size+')</option>').join('')+'</select></label><button class="btn" id="assign">Reservar esta mesa</button>':'')+
+      '<button class="btn" id="dirty">Marcar por limpiar</button><button class="btn ghost" id="x">Cerrar</button>');
+    box.querySelector('#seat').onclick=()=>patchT(t.id,{status:'ocupada',party:box.querySelector('#p-n').value,party_size:picked()});
+    const as=box.querySelector('#assign');if(as)as.onclick=async()=>{const r=box.querySelector('#p-r').value;if(!r)return;await B.api('/api/reservations/'+r,{method:'PATCH',body:{status:'confirmada',table_id:t.id}});close();load();};
+    box.querySelector('#dirty').onclick=()=>patchT(t.id,{status:'sucia'});
+  }else if(t.status==='ocupada'){
+    open(head+'<button class="btn" id="dirty">Se fueron, por limpiar</button><button class="btn green" id="free">Liberar (ya está limpia)</button><button class="btn ghost" id="x">Cerrar</button>');
+    box.querySelector('#dirty').onclick=()=>patchT(t.id,{status:'sucia'});box.querySelector('#free').onclick=()=>patchT(t.id,{status:'libre'});
+  }else if(t.status==='reservada'){
+    open(head+'<button class="btn green" id="seat">Llegaron, sentar ahora</button><button class="btn red" id="free">Quitar reserva</button><button class="btn ghost" id="x">Cerrar</button>');
+    box.querySelector('#seat').onclick=async()=>{if(t.res_id)await B.api('/api/reservations/'+t.res_id,{method:'PATCH',body:{status:'sentada',table_id:t.id}});else await B.api('/api/tables/'+t.id,{method:'PATCH',body:{status:'ocupada'}});close();load();};
+    box.querySelector('#free').onclick=()=>patchT(t.id,{status:'libre'});
+  }else{
+    open(head+'<button class="btn green" id="free">Limpia, lista para sentar</button><button class="btn ghost" id="x">Cerrar</button>');box.querySelector('#free').onclick=()=>patchT(t.id,{status:'libre'});
+  }
+  box.querySelector('#x').onclick=close;
+}
+function seatDlg(r){const fit=F.tables.filter(t=>t.status==='libre'||(t.status==='reservada'&&t.res_id===r.id));
+  open('<h3>Sentar a '+B.esc(r.name.split(' ')[0])+'</h3><p class="sub">'+r.party_size+' personas'+(r.area?' · prefiere '+r.area:'')+'</p><label>Mesa<select id="s-t">'+fit.sort((a,b)=>(a.seats>=r.party_size?0:1)-(b.seats>=r.party_size?0:1)||a.seats-b.seats).map(t=>'<option value="'+t.id+'"'+(t.id===r.table_id?' selected':'')+'>'+B.esc(t.name)+' · '+t.area+' · '+t.seats+' sillas'+(t.seats<r.party_size?' (pequeña)':'')+'</option>').join('')+'</select></label>'+
+    (fit.length?'<button class="btn green" id="go">Sentar</button>':'<p class="sub">No hay mesas libres ahora.</p>')+'<button class="btn ghost" id="x">Cerrar</button>');
+  const g=box.querySelector('#go');if(g)g.onclick=async()=>{await B.api('/api/reservations/'+r.id,{method:'PATCH',body:{status:'sentada',table_id:+box.querySelector('#s-t').value}});close();load();};
+  box.querySelector('#x').onclick=close;}
+function newResDlg(){
+  open('<h3>Nueva reservación</h3><label>Nombre<input id="n-n" autocomplete="off"></label><label>Teléfono<input id="n-p" type="tel" placeholder="787-000-0000"></label><div class="row2"><label>Fecha<input id="n-d" type="date" value="'+day+'"></label><label>Hora<input id="n-h" type="time" value="19:00"></label></div><label>Personas</label>'+nums(12,4)+'<label>Área<select id="n-a"><option value="">Cualquiera</option>'+F.areas.map(a=>'<option>'+a+'</option>').join('')+'</select></label><label>Nota<input id="n-o" placeholder="Ej. cumpleaños, silla de bebé"></label><div class="err" id="n-e" style="color:#FCA5A5;font-weight:600"></div><button class="btn grad" id="n-go">Guardar reservación</button><button class="btn ghost" id="x">Cerrar</button>');
+  box.querySelector('#n-go').onclick=async()=>{try{await B.api('/api/reservations',{method:'POST',body:{name:box.querySelector('#n-n').value,phone:box.querySelector('#n-p').value,date:box.querySelector('#n-d').value,time:box.querySelector('#n-h').value,party_size:picked(),area:box.querySelector('#n-a').value,note:box.querySelector('#n-o').value}});close();load();B.toast('Reservación guardada');}catch(x){box.querySelector('#n-e').textContent=x.message;}};
+  box.querySelector('#x').onclick=close;}
+document.addEventListener('click',async e=>{
+  if(!dlg.hidden&&box.contains(e.target))return;
+  const t=e.target.closest('[data-t]');if(t){if(moved){moved=false;return;}tableDlg(F.tables.find(x=>x.id===+t.dataset.t));return;}
+  const ar=e.target.closest('[data-area]');if(ar){area=ar.dataset.area;render();return;}
+  const nw=e.target.closest('[data-new]');if(nw){const sh=nw.dataset.new,cnt=F.tables.filter(x=>x.area===area).length+1,pre={cuadrada:'M',redonda:'R',larga:'L',barra:'BARRA ',taburete:'B'}[sh];
+    await B.api('/api/tables',{method:'POST',body:{area:area,shape:sh,name:pre+(sh==='barra'?'':cnt),seats:{cuadrada:4,redonda:4,larga:6,barra:8,taburete:1}[sh],x:50,y:50}});load();return;}
+  if(e.target.closest('#newarea')){open('<h3>Nueva área</h3><label>Nombre del área<input id="na" placeholder="Ej. Club Brava, Salón VIP" maxlength="30"></label><button class="btn grad" id="na-go">Crear y añadir primera mesa</button><button class="btn ghost" id="x">Cerrar</button>');
+    box.querySelector('#na-go').onclick=async()=>{const n=box.querySelector('#na').value.trim();if(!n)return;await B.api('/api/tables',{method:'POST',body:{area:n,shape:'cuadrada',name:'M1',seats:4,x:50,y:50}});area=n;close();load();};box.querySelector('#x').onclick=close;return;}
+  const r=e.target.closest('[data-r]');if(r){try{await B.api('/api/reservations/'+r.dataset.r,{method:'PATCH',body:{status:r.dataset.s}});load();}catch(x){B.toast(x.message);}return;}
+  const st=e.target.closest('[data-seat]');if(st){seatDlg(F.reservations.find(x=>x.id===+st.dataset.seat));return;}
+});
+document.getElementById('newres').onclick=newResDlg;
+document.getElementById('date').onchange=e=>{day=e.target.value;load();};
+document.getElementById('edit').onclick=function(){editing=!editing;this.classList.toggle('edit-on',editing);this.textContent=editing?'✓ Terminar edición':'✏️ Editar plano';document.getElementById('tools').hidden=!editing;render();};
+if(/editar=1/.test(location.search))setTimeout(function(){document.getElementById('edit').click();},400);
+let moved=false,sx=0,sy=0;
+document.addEventListener('pointerdown',e=>{if(!editing)return;const el=e.target.closest('.mt');if(!el)return;const map=document.getElementById('map');drag={el:el,id:+el.dataset.t,r:map.getBoundingClientRect()};sx=e.clientX;sy=e.clientY;moved=false;el.setPointerCapture(e.pointerId);});
+document.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>5){moved=true;dragging=true;drag.el.classList.add('drag');}
+  if(!moved)return;const x=Math.max(2,Math.min(98,(e.clientX-drag.r.left)/drag.r.width*100)),y=Math.max(2,Math.min(98,(e.clientY-drag.r.top)/drag.r.height*100));drag.el.style.left=x+'%';drag.el.style.top=y+'%';drag.x=x;drag.y=y;});
+document.addEventListener('pointerup',async e=>{if(!drag)return;const d=drag;drag=null;d.el.classList.remove('drag');
+  if(moved&&d.x!=null){const t=F.tables.find(x=>x.id===d.id);if(t){t.x=d.x;t.y=d.y;}try{await B.api('/api/tables/'+d.id,{method:'PATCH',body:{x:Math.round(d.x*10)/10,y:Math.round(d.y*10)/10}});}catch(x){B.toast(x.message);}}
+  dragging=false;});
+B.login('staff',()=>{load();setInterval(load,6000);});
+</script></body></html>
