@@ -627,30 +627,31 @@ body.onform .cartbtn,body.onform .wa{display:none}
 /* ---- arma tu pizza ---- */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pzb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start;padding-bottom:80px}
-.pz-stage{position:sticky;top:90px;aspect-ratio:1/1;perspective:1200px;display:grid;place-items:center}
-.pz-board{width:96%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#8A5A33,#5C3A1F 70%,#3E2614);box-shadow:inset 0 0 0 10px #6B4325,inset 0 0 0 12px #4A2D17;transform:rotateX(52deg) rotateZ(0deg);transform-style:preserve-3d;display:grid;place-items:center;animation:pzspin 60s linear infinite}
-@keyframes pzspin{to{transform:rotateX(52deg) rotateZ(360deg)}}
-.pz-shadow{position:absolute;bottom:6%;left:12%;right:12%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(8px);z-index:-1}
-.pz-pie{position:relative;width:var(--d,76%);aspect-ratio:1/1;transform-style:preserve-3d;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
-.pz-crust{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#F1C27D,#D99A4E 55%,#B8722F 75%,#8F5424);box-shadow:0 6px 0 #7A4519,0 10px 18px rgba(0,0,0,.45);transform:translateZ(1px)}
-.pz-sauce{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 45% 40%,#E0492B,#B92E17 80%);transform:translateZ(2px)}
-.pz-cheese{position:absolute;inset:9%;border-radius:47% 53% 49% 51%/52% 48% 52% 48%;background:radial-gradient(circle at 30% 30%,rgba(214,140,48,.55) 0 3%,transparent 4%),radial-gradient(circle at 68% 58%,rgba(214,140,48,.5) 0 2.5%,transparent 3.5%),radial-gradient(circle at 52% 78%,rgba(214,140,48,.5) 0 3%,transparent 4%),radial-gradient(circle at 22% 64%,rgba(214,140,48,.45) 0 2%,transparent 3%),radial-gradient(circle at 76% 26%,rgba(214,140,48,.45) 0 2.5%,transparent 3.5%),radial-gradient(circle at 50% 45%,#FFE7A3,#F7D27A 60%,#EDBE5C);transform:translateZ(3px)}
-.pz-tops{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(4px)}
-.pz-piece{position:absolute;width:var(--w);height:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);background:var(--img) center/contain no-repeat;transform:translateZ(1px) rotate(var(--r));filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));animation:pzdrop .7s cubic-bezier(.25,1.5,.5,1) both;animation-delay:var(--dl)}
+.pz-stage{position:sticky;top:90px;aspect-ratio:1/1;perspective:1200px;display:grid;place-items:center;background:radial-gradient(55% 50% at 50% 45%,rgba(255,170,80,.16),transparent 70%)}
+.pz-board{position:relative;width:96%;aspect-ratio:1/1;border-radius:50%;background:#2A1A0E url(img/pz/board.webp) center/cover;box-shadow:0 0 0 2px #3B2412,0 30px 60px -20px rgba(0,0,0,.9);transform:rotateX(38deg) rotateZ(0deg);transform-style:preserve-3d;display:grid;place-items:center;animation:pzspin 70s linear infinite}
+@keyframes pzspin{to{transform:rotateX(38deg) rotateZ(360deg)}}
+.pz-shadow{position:absolute;bottom:4%;left:10%;right:10%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(10px);z-index:-1}
+.pz-pie{position:relative;width:var(--d,76%);aspect-ratio:1/1;transform-style:preserve-3d;transition:width .55s cubic-bezier(.3,1.35,.5,1)}
+.pz-edge{position:absolute;inset:.6%;border-radius:50%;background:radial-gradient(circle,#A8652A 60%,#7A4317);box-shadow:0 0 18px rgba(0,0,0,.55)}
+.pz-edge.e1{transform:translateZ(1px)}.pz-edge.e2{transform:translateZ(4px)}.pz-edge.e3{transform:translateZ(7px)}
+.pz-base{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(9px);filter:saturate(1.08) contrast(1.04)}
+.pz-tops{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(10px)}
+.pz-light{position:absolute;inset:0;border-radius:50%;transform:translateZ(16px);pointer-events:none;background:radial-gradient(60% 50% at 32% 28%,rgba(255,240,210,.28),transparent 70%),radial-gradient(80% 80% at 70% 80%,rgba(0,0,0,.22),transparent 70%);mix-blend-mode:soft-light}
+.pz-piece{position:absolute;width:var(--w);aspect-ratio:1/1;margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);background:var(--img) center/contain no-repeat;transform:translateZ(var(--z,2px)) rotate(var(--r));filter:drop-shadow(1px 3px 2px rgba(0,0,0,.45)) saturate(1.05);animation:pzdrop .75s cubic-bezier(.25,1.45,.5,1) both;animation-delay:var(--dl)}
 .pz-piece.out{animation:pzout .35s ease-in both}
-@keyframes pzdrop{0%{transform:translateZ(340px) rotate(calc(var(--r) - 120deg)) scale(1.3);opacity:0}25%{opacity:1}100%{transform:translateZ(1px) rotate(var(--r)) scale(1);opacity:1}}
-@keyframes pzout{to{transform:translateZ(160px) rotate(var(--r)) scale(.6);opacity:0}}
+@keyframes pzdrop{0%{transform:translateZ(420px) rotate(calc(var(--r) - 140deg)) scale(1.25);opacity:0;filter:drop-shadow(30px 60px 18px rgba(0,0,0,.15))}25%{opacity:1}100%{transform:translateZ(var(--z,2px)) rotate(var(--r)) scale(1);opacity:1}}
+@keyframes pzout{to{transform:translateZ(200px) rotate(var(--r)) scale(.7);opacity:0}}
 .pz-step{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:14px}
 .pz-step h2{display:flex;align-items:center;gap:12px;font-size:28px;font-style:italic;margin:0 0 14px}.pz-step h2 span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--grad);font-size:20px;font-style:normal;flex:none}
 .pz-sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pz-sizes button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:var(--s2);color:var(--text);font:inherit;font-weight:700;cursor:pointer;min-height:44px}
-.pz-sizes button i{display:block;border-radius:50%;background:radial-gradient(circle,#F7D27A 55%,#D99A4E 58%);width:var(--i)}
+.pz-sizes button i{display:block;border-radius:50%;background:url(img/pz/base.webp) center/cover;width:var(--i);box-shadow:0 3px 6px rgba(0,0,0,.5)}
 .pz-sizes button small{color:var(--yellow);font-family:var(--head);font-size:20px;font-weight:900}
 .pz-sizes button[aria-pressed="true"]{border-color:transparent;background:var(--grad);box-shadow:0 8px 24px -10px rgba(123,47,247,.8)}.pz-sizes button[aria-pressed="true"] small{color:#fff}
 .pz-ings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pz-ings button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 9px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:var(--s2);color:var(--text);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px;transition:transform .15s}
 .pz-ings button:active{transform:scale(.96)}
-.pz-ings button img{width:44px;height:44px}
+.pz-ings button img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .pz-ings button small{color:var(--mute);font-weight:600;font-size:12.5px}
 .pz-ings button[aria-pressed="true"]{border-color:var(--yellow);background:rgba(255,210,26,.1)}.pz-ings button[aria-pressed="true"]::after{content:"✓";position:absolute;top:6px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--yellow);color:#000;font-size:12px;font-weight:900;display:grid;place-items:center}
 .pz-ings .pz-more{grid-column:1/-1;font-weight:800;color:var(--mute);font-size:13px;margin:8px 0 0;text-align:left}
@@ -658,7 +659,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
 .pz-sum{position:sticky;bottom:12px;background:#0E0E16;border:1px solid rgba(255,210,26,.35);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;box-shadow:0 20px 40px -20px #000}
 .pz-tot small{display:block;color:#C9C9D6;font-weight:600;font-size:14px;line-height:1.3}.pz-tot b{font-family:var(--head);font-weight:900;font-size:44px;color:var(--yellow);line-height:1}
 .pz-sum .btn{grid-column:1/-1;width:100%;color:#fff;font:inherit;font-weight:800;cursor:pointer}
-@media (max-width:860px){.pzb{grid-template-columns:1fr;gap:12px}.pz-stage{position:sticky;top:112px;z-index:4;aspect-ratio:auto;height:180px;margin:-6px -20px 0;background:#000;border-bottom:1px solid var(--line);box-shadow:0 12px 20px -12px #000}.pz-board{width:190px}.pz-shadow{display:none}.pz-tot small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}.pz-sum{grid-template-columns:1fr auto;padding:12px 14px;bottom:84px;gap:10px}.pz-tot b{font-size:34px}.pz-sum .btn{grid-column:auto;min-height:46px;font-size:14px;padding:0 10px}.pz-sum #pz-go{grid-column:1/-1}.pz-sum #pz-add{display:none}.pz-ings{grid-template-columns:repeat(3,minmax(0,1fr))}.pz-sizes button small{font-size:17px}}
+@media (max-width:860px){.pzb{grid-template-columns:1fr;gap:12px}.pz-stage{position:sticky;top:112px;z-index:4;aspect-ratio:auto;height:200px;margin:-6px -20px 0;background:#000;border-bottom:1px solid var(--line);box-shadow:0 12px 20px -12px #000}.pz-board{width:205px}.pz-stage{overflow:hidden}.pz-shadow{display:none}.pz-tot small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}.pz-sum{grid-template-columns:1fr auto;padding:12px 14px;bottom:84px;gap:10px}.pz-tot b{font-size:34px}.pz-sum .btn{grid-column:auto;min-height:46px;font-size:14px;padding:0 10px}.pz-sum #pz-go{grid-column:1/-1}.pz-sum #pz-add{display:none}.pz-ings{grid-template-columns:repeat(3,minmax(0,1fr))}.pz-sizes button small{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.pz-board{animation:none}.pz-piece{animation-duration:.01s}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.btn,.combo,.card{transition:none}}
 
@@ -1050,7 +1051,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
   </div></div>
   <div class="wrap pzb">
     <div class="pz-stage" aria-hidden="true">
-      <div class="pz-board" id="pz-board"><div class="pz-pie" id="pz-pie"><div class="pz-crust"></div><div class="pz-sauce"></div><div class="pz-cheese"></div><div class="pz-tops" id="pz-tops"></div></div></div>
+      <div class="pz-board" id="pz-board"><div class="pz-pie" id="pz-pie"><div class="pz-edge e1"></div><div class="pz-edge e2"></div><div class="pz-edge e3"></div><img class="pz-base" src="img/pz/base.webp" alt=""><div class="pz-tops" id="pz-tops"></div><div class="pz-light"></div></div></div>
       <div class="pz-shadow"></div>
     </div>
     <div class="pz-side">
@@ -1295,45 +1296,25 @@ body.onform .cartbtn,body.onform .wa{display:none}
 
   /* ---- arma tu pizza ---- */
   (function(){
-    var SV=function(b){return 'url("data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">'+b+'</svg>')+'")';};
-    var ART={
-      pimiento:'<path d="M6 30 C10 12 30 8 35 14" fill="none" stroke="#1F7A2E" stroke-width="7" stroke-linecap="round"/><path d="M7 29 C11 13 29 10 34 15" fill="none" stroke="#3DBA4E" stroke-width="3.5" stroke-linecap="round"/>',
-      cebolla:'<ellipse cx="20" cy="20" rx="14" ry="12" fill="none" stroke="#E9D8F2" stroke-width="3.5"/><ellipse cx="20" cy="20" rx="14" ry="12" fill="none" stroke="#B48BCB" stroke-width="1" opacity=".7"/>',
-      amarillo:'<ellipse cx="20" cy="20" rx="16" ry="11" fill="#8B4A12"/><ellipse cx="20" cy="20" rx="14" ry="9" fill="#F2A93B"/><ellipse cx="17" cy="17" rx="7" ry="3.5" fill="#FFD27A" opacity=".8"/>',
-      pollo:'<path d="M8 14 L22 7 L34 15 L31 30 L14 33 L6 24Z" fill="#E7C18A"/><path d="M8 14 L22 7 L34 15 L31 30 L14 33 L6 24Z" fill="none" stroke="#C99A5C" stroke-width="1.5"/><path d="M12 18 L28 13 M11 25 L30 20" stroke="#8C5A2B" stroke-width="2.4" stroke-linecap="round"/>',
-      carne:'<circle cx="14" cy="16" r="6" fill="#6B3A22"/><circle cx="24" cy="13" r="5" fill="#5A2F1A"/><circle cx="26" cy="24" r="6.5" fill="#6E3C23"/><circle cx="15" cy="27" r="5" fill="#5A2F1A"/><circle cx="20" cy="20" r="4" fill="#7E4729"/>',
-      pernil:'<path d="M5 12 C14 9 24 14 35 10" stroke="#B5552E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 21 C16 18 25 24 34 19" stroke="#C86A3A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 30 C17 27 24 32 33 28" stroke="#9E4524" stroke-width="5" fill="none" stroke-linecap="round"/>',
-      pepperoni:'<circle cx="20" cy="20" r="15" fill="#B3261E"/><circle cx="20" cy="20" r="13" fill="#D63A2C"/><circle cx="14" cy="15" r="2" fill="#8E1C15"/><circle cx="25" cy="17" r="1.6" fill="#8E1C15"/><circle cx="18" cy="26" r="1.8" fill="#8E1C15"/><circle cx="26" cy="25" r="1.4" fill="#8E1C15"/>',
-      salchicha:'<circle cx="20" cy="20" r="13" fill="#9A5B3C"/><circle cx="20" cy="20" r="11" fill="#C98A64"/><circle cx="16" cy="17" r="1.3" fill="#7A3F25"/><circle cx="23" cy="22" r="1.3" fill="#7A3F25"/><circle cx="21" cy="15" r="1" fill="#F0D2B4"/>',
-      chorizo:'<path d="M6 22 A14 14 0 0 1 34 22Z" fill="#7E1E14"/><path d="M8.5 21 A11.5 11.5 0 0 1 31.5 21Z" fill="#B23524"/><circle cx="16" cy="17" r="1.5" fill="#F3C9A8"/><circle cx="24" cy="16" r="1.3" fill="#F3C9A8"/>',
-      setas:'<path d="M7 19 C7 9 33 9 33 19 C33 22 28 22 24 21 L24 31 C24 33 16 33 16 31 L16 21 C12 22 7 22 7 19Z" fill="#E9DCC8" stroke="#B9A48A" stroke-width="1.5"/>',
-      tomate:'<circle cx="20" cy="20" r="15" fill="#C9261C"/><circle cx="20" cy="20" r="12" fill="#E8483A"/><path d="M20 9 V31 M9 20 H31" stroke="#F7A39A" stroke-width="1.5"/><circle cx="15" cy="15" r="1.6" fill="#FCE3A0"/><circle cx="25" cy="15" r="1.6" fill="#FCE3A0"/><circle cx="15" cy="25" r="1.6" fill="#FCE3A0"/><circle cx="25" cy="25" r="1.6" fill="#FCE3A0"/>',
-      pina:'<path d="M8 30 L20 7 L32 30Z" fill="#F7C531" stroke="#D99A12" stroke-width="2"/><path d="M14 24 L26 24 M17 18 L23 18" stroke="#E6A817" stroke-width="1.5"/>',
-      doblequeso:'<path d="M8 20 C6 10 18 6 24 9 C33 11 35 22 29 29 C22 35 10 31 8 20Z" fill="#FFF1C4" opacity=".95"/><circle cx="17" cy="18" r="2.5" fill="#F1C45E" opacity=".7"/>',
-      bacon:'<path d="M4 16 C10 10 14 22 20 16 S30 10 36 16 L36 24 C30 18 26 30 20 24 S10 18 4 24Z" fill="#C2564A"/><path d="M4 19 C10 13 14 25 20 19 S30 13 36 19" fill="none" stroke="#F2C9B8" stroke-width="2"/>',
-      camarones:'<path d="M28 10 C16 4 6 14 10 24 C13 32 24 34 30 28" fill="none" stroke="#F27A3A" stroke-width="7" stroke-linecap="round"/><path d="M28 10 C16 4 6 14 10 24 C13 32 24 34 30 28" fill="none" stroke="#FFB07A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 3"/>',
-      vegetales:'<circle cx="13" cy="14" r="5" fill="#2F8F3A"/><rect x="21" y="9" width="10" height="8" rx="2" fill="#F2C230"/><circle cx="25" cy="27" r="5.5" fill="#D23A2A"/><path d="M8 28 C12 22 16 26 18 30" stroke="#E9D8F2" stroke-width="3" fill="none"/>',
-      mofongo:'<circle cx="20" cy="20" r="13" fill="#C8963F"/><circle cx="16" cy="16" r="3" fill="#A87428"/><circle cx="24" cy="22" r="3.5" fill="#A87428"/><circle cx="17" cy="25" r="2" fill="#E2B660"/>'
-    };
-    var REG=[1.5,2,3,3],PREM=[2.5,3.5,3,5];
+    var REG=[1.5,2,3,3],PREM=[2.5,3.5,3,5],ZORD={doblequeso:0,tomate:1,pepperoni:2,chorizo:2,salchicha:2,cebolla:4,pimiento:5,vegetales:5,setas:4,pollo:3,carne:3,pernil:3,bacon:4,camarones:5,amarillo:4,mofongo:3,pina:4};
     var INGS=[
-      {k:'pimiento',n:'Pimiento',t:REG,c:10,w:14},{k:'cebolla',n:'Cebolla',t:REG,c:9,w:13},{k:'amarillo',n:'Amarillo',t:REG,c:8,w:13,full:'Maduro (amarillo)'},
-      {k:'pollo',n:'Pollo',t:PREM,c:10,w:11},{k:'carne',n:'Carne',t:REG,c:12,w:10,full:'Carne molida'},{k:'pernil',n:'Pernil',t:PREM,c:9,w:13},
+      {k:'pimiento',n:'Pimiento',t:REG,c:10,w:16},{k:'cebolla',n:'Cebolla',t:REG,c:9,w:14},{k:'amarillo',n:'Amarillo',t:REG,c:8,w:13,full:'Maduro (amarillo)'},
+      {k:'pollo',n:'Pollo',t:PREM,c:10,w:12},{k:'carne',n:'Carne',t:REG,c:12,w:10,full:'Carne molida'},{k:'pernil',n:'Pernil',t:PREM,c:9,w:13},
       {more:1},
-      {k:'pepperoni',n:'Pepperoni',t:REG,c:12,w:12},{k:'salchicha',n:'Salchicha italiana',t:REG,c:11,w:10},{k:'chorizo',n:'Chorizo',t:REG,c:10,w:11},
-      {k:'setas',n:'Setas',t:REG,c:10,w:11},{k:'tomate',n:'Tomate',t:REG,c:7,w:13},{k:'pina',n:'Piña',t:REG,c:10,w:10},
-      {k:'doblequeso',n:'Doble queso',t:REG,c:9,w:15},{k:'bacon',n:'Bacon',t:PREM,c:8,w:14},{k:'camarones',n:'Camarones',t:PREM,c:8,w:12},
-      {k:'vegetales',n:'Vegetales mixtos',t:PREM,c:9,w:12},{k:'mofongo',n:'Mofongo',t:PREM,c:8,w:11}
+      {k:'pepperoni',n:'Pepperoni',t:REG,c:12,w:14},{k:'salchicha',n:'Salchicha italiana',t:REG,c:11,w:12},{k:'chorizo',n:'Chorizo',t:REG,c:10,w:13},
+      {k:'setas',n:'Setas',t:REG,c:10,w:13},{k:'tomate',n:'Tomate',t:REG,c:7,w:16},{k:'pina',n:'Piña',t:REG,c:10,w:10},
+      {k:'doblequeso',n:'Doble queso',t:REG,c:9,w:16},{k:'bacon',n:'Bacon',t:PREM,c:8,w:14},{k:'camarones',n:'Camarones',t:PREM,c:8,w:13},
+      {k:'vegetales',n:'Vegetales mixtos',t:PREM,c:22,w:6,gap:4},{k:'mofongo',n:'Mofongo',t:PREM,c:8,w:12}
     ];
     var SIZES=[{n:'Personal',p:10,d:'60%',i:'22px'},{n:'Mediana',p:15,d:'74%',i:'30px'},{n:'Grande',p:20,d:'86%',i:'38px'},{n:'Sportman',p:25,d:'96%',i:'46px'}];
     var sz=1,sel=[],qty=1,tops=document.getElementById('pz-tops'),pie=document.getElementById('pz-pie');
     function money(n){return '$'+(Math.round(n*100)%100?n.toFixed(2):Math.round(n));}
     function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
     function pieces(ing){var r=rng(ing.k.split('').reduce(function(a,c){return a+c.charCodeAt(0)*31;},7)),n=Math.round(ing.c*(0.7+sz*0.25)),out=[],tries=0;
-      while(out.length<n&&tries<600){tries++;var a=r()*Math.PI*2,d=Math.sqrt(r())*35,x=50+Math.cos(a)*d,y=50+Math.sin(a)*d;if(out.every(function(p){return Math.hypot(p.x-x,p.y-y)>7;}))out.push({x:x,y:y,rot:Math.round(r()*360)});}
+      while(out.length<n&&tries<800){tries++;var a=r()*Math.PI*2,d=Math.sqrt(r())*(ing.k==='vegetales'?36:34),x=50+Math.cos(a)*d,y=50+Math.sin(a)*d;if(out.every(function(p){return Math.hypot(p.x-x,p.y-y)>(ing.gap||7);}))out.push({x:x,y:y,rot:Math.round(r()*360),v:Math.floor(r()*9)});}
       return out;}
-    function drop(ing,anim){var ps=pieces(ing),img=SV(ART[ing.k]);ps.forEach(function(p,i){var e=document.createElement('i');e.className='pz-piece';e.dataset.p=ing.k;
-      e.style.cssText='left:'+p.x+'%;top:'+p.y+'%;--w:'+ing.w+'%;--r:'+p.rot+'deg;--img:'+img+';--dl:'+(anim?i*45:0)+'ms'+(anim?'':';animation:none');tops.appendChild(e);});}
+    function drop(ing,anim){var ps=pieces(ing);ps.forEach(function(p,i){var e=document.createElement('i');e.className='pz-piece';e.dataset.p=ing.k;
+      e.style.cssText='left:'+p.x+'%;top:'+p.y+'%;--w:'+ing.w+'%;--r:'+p.rot+'deg;--z:'+(2+ (ZORD[ing.k]||0))+'px;--img:url(img/pz/'+ing.k+'-'+p.v+'.webp);--dl:'+(anim?i*45:0)+'ms'+(anim?'':';animation:none');tops.appendChild(e);});}
     function lift(k){tops.querySelectorAll('[data-p="'+k+'"]').forEach(function(e,i){e.style.setProperty('--dl',i*20+'ms');e.classList.add('out');setTimeout(function(){e.remove();},450+i*20);});}
     function redraw(){tops.innerHTML='';sel.forEach(function(k){drop(INGS.filter(function(x){return x.k===k;})[0],false);});}
     function total(){return SIZES[sz].p+sel.reduce(function(a,k){return a+INGS.filter(function(x){return x.k===k;})[0].t[sz];},0);}
@@ -1342,7 +1323,7 @@ body.onform .cartbtn,body.onform .wa{display:none}
       document.getElementById('pz-prices').textContent='Ingredientes en '+SIZES[sz].n.toLowerCase()+': regulares '+money(REG[sz])+', premium '+money(PREM[sz])+' cada uno.';
       document.querySelectorAll('#pz-ings [data-k]').forEach(function(b){var ing=INGS.filter(function(x){return x.k===b.dataset.k;})[0];b.querySelector('small').textContent='+'+money(ing.t[sz]);});}
     document.getElementById('pz-sizes').innerHTML=SIZES.map(function(z,i){return '<button type="button" data-s="'+i+'" aria-pressed="'+(i===sz)+'"><i style="--i:'+z.i+';height:'+z.i+'"></i>'+z.n+'<small>'+money(z.p)+'</small></button>';}).join('');
-    document.getElementById('pz-ings').innerHTML=INGS.map(function(g){if(g.more)return '<p class="pz-more">Más ingredientes</p>';return '<button type="button" data-k="'+g.k+'" aria-pressed="false"><img src=\''+SV(ART[g.k]).slice(5,-2)+'\' alt="">'+g.n+'<small></small></button>';}).join('');
+    document.getElementById('pz-ings').innerHTML=INGS.map(function(g){if(g.more)return '<p class="pz-more">Más ingredientes</p>';return '<button type="button" data-k="'+g.k+'" aria-pressed="false"><img src="img/pz/'+g.k+'-0.webp" alt="" loading="lazy">'+g.n+'<small></small></button>';}).join('');
     document.getElementById('pz-sizes').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;sz=+b.dataset.s;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});pie.style.setProperty('--d',SIZES[sz].d);redraw();sum();});
     document.getElementById('pz-ings').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.dataset.k,on=sel.indexOf(k)<0;
       if(on){sel.push(k);drop(INGS.filter(function(x){return x.k===k;})[0],true);}else{sel=sel.filter(function(x){return x!==k;});lift(k);}b.setAttribute('aria-pressed',on);sum();});
@@ -1353,6 +1334,9 @@ body.onform .cartbtn,body.onform .wa{display:none}
       if(go&&window.__openCart)setTimeout(window.__openCart,120);}
     document.getElementById('pz-go').onclick=function(){addIt(true);};document.getElementById('pz-add').onclick=function(){addIt(false);};
     pie.style.setProperty('--d',SIZES[sz].d);sum();
+    var pre=false;window.addEventListener('hashchange',function(){if(pre||location.hash!=='#pizza')return;pre=true;['pimiento','cebolla','amarillo','pollo','carne','pernil'].forEach(function(k){for(var i=0;i<9;i++){var im=new Image();im.src='img/pz/'+k+'-'+i+'.webp';}});});
+    if(location.hash==='#pizza')window.dispatchEvent(new Event('hashchange'));
+    document.getElementById('pz-ings').addEventListener('pointerenter',function(e){var b=e.target.closest&&e.target.closest('[data-k]');if(b&&!b.dataset.pl){b.dataset.pl=1;for(var i=0;i<9;i++){var im=new Image();im.src='img/pz/'+b.dataset.k+'-'+i+'.webp';}}},true);
   })();
   /* especiales con opciones (Cena Navideña) */
   var SPECIAL={cena:{t:'Cena Navideña',s:'Lechón asado y arroz con gandules para 10 a 12 personas, + IVU. Escoge el complemento y el postre.',p:159.95,name:'Cena Navideña 10-12 personas',groups:[['Complemento',['Ensalada de coditos','Guineos en escabeche','Yuca en escabeche','Ensalada de papa']],['Postre',['Tembleque','Arroz con dulce','Majarete','Flan de queso','Flan de guayaba','Flan de calabaza','Flan de coco']]]}};
